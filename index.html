@@ -1,0 +1,4702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puhekieli — Spoken Finnish Speaking Studio (A1–B2)</title>
+  <meta
+    name="description"
+    content="Practice authentic Spoken Finnish (puhekieli) from A1 to B2 with interactive step-by-step situational calls, live microphone waveform & voice shadowing, spoken word tiles, and AI conversation coaching."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+:root {
+  /* Nordic Fjord, Birch & Lingonberry Palette — High-Contrast Tactile Studio */
+  --bg-page: hsl(210, 24%, 95%);
+  --bg-surface: hsl(0, 0%, 100%);
+  --bg-subtle: hsl(210, 20%, 91%);
+  --bg-elevated: hsl(0, 0%, 100%);
+  --bg-stage-dock: hsl(210, 33%, 98%);
+  --bg-puhekieli: hsl(16, 65%, 96%);
+  --bg-kirjakieli: hsl(210, 32%, 96%);
+  --bg-navy: hsl(211, 58%, 16%);
+
+  --text-primary: hsl(212, 42%, 12%);
+  --text-secondary: hsl(212, 20%, 34%);
+  --text-muted: hsl(212, 14%, 48%);
+  --text-on-accent: hsl(0, 0%, 100%);
+
+  --border-subtle: hsl(210, 18%, 85%);
+  --border-strong: hsl(210, 18%, 72%);
+
+  /* Functional Accents */
+  --accent-primary: hsl(211, 74%, 32%);
+  --accent-primary-hover: hsl(211, 78%, 25%);
+  --accent-primary-soft: hsl(210, 68%, 92%);
+
+  --accent-spoken: hsl(12, 76%, 46%);
+  --accent-spoken-hover: hsl(12, 80%, 39%);
+  --accent-spoken-soft: hsl(14, 75%, 93%);
+
+  --accent-success: hsl(154, 58%, 28%);
+  --accent-success-soft: hsl(152, 48%, 90%);
+
+  --accent-warning: hsl(34, 84%, 36%);
+  --accent-warning-soft: hsl(38, 82%, 90%);
+
+  /* Elevation & Geometry */
+  --shadow-xs: 0 1px 2px hsla(212, 38%, 12%, 0.05);
+  --shadow-sm: 0 4px 12px -2px hsla(212, 38%, 12%, 0.08), 0 1px 3px hsla(212, 38%, 12%, 0.05);
+  --shadow-md: 0 14px 34px -8px hsla(212, 38%, 12%, 0.12), 0 3px 8px hsla(212, 38%, 12%, 0.05);
+  --shadow-mic: 0 8px 24px -4px hsla(12, 76%, 46%, 0.35);
+
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --transition-fast: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  /* Kaamos (Polar Night) — Deep Fjord Slate, Crisp Snow & Warm Lingonberry (Zero purple) */
+  --bg-page: hsl(213, 30%, 9%);
+  --bg-surface: hsl(213, 26%, 13%);
+  --bg-subtle: hsl(213, 22%, 18%);
+  --bg-elevated: hsl(213, 24%, 16%);
+  --bg-stage-dock: hsl(213, 28%, 11%);
+  --bg-puhekieli: hsl(14, 30%, 16%);
+  --bg-kirjakieli: hsl(210, 28%, 17%);
+  --bg-navy: hsl(213, 34%, 7%);
+
+  --text-primary: hsl(210, 25%, 95%);
+  --text-secondary: hsl(210, 16%, 74%);
+  --text-muted: hsl(212, 14%, 56%);
+  --text-on-accent: hsl(213, 32%, 9%);
+
+  --border-subtle: hsl(213, 18%, 22%);
+  --border-strong: hsl(213, 16%, 32%);
+
+  --accent-primary: hsl(203, 82%, 66%);
+  --accent-primary-hover: hsl(203, 86%, 74%);
+  --accent-primary-soft: hsl(206, 42%, 21%);
+
+  --accent-spoken: hsl(14, 84%, 64%);
+  --accent-spoken-hover: hsl(14, 88%, 70%);
+  --accent-spoken-soft: hsl(14, 36%, 22%);
+
+  --accent-success: hsl(152, 58%, 60%);
+  --accent-success-soft: hsl(152, 34%, 20%);
+
+  --accent-warning: hsl(38, 86%, 64%);
+  --accent-warning-soft: hsl(38, 34%, 21%);
+
+  --shadow-xs: 0 1px 2px hsla(0, 0%, 0%, 0.3);
+  --shadow-sm: 0 6px 16px -3px hsla(0, 0%, 0%, 0.42);
+  --shadow-md: 0 18px 40px -10px hsla(0, 0%, 0%, 0.56);
+  --shadow-mic: 0 8px 26px -4px hsla(14, 84%, 56%, 0.35);
+}
+
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, hsla(208, 60%, 86%, 0.45), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 5%, hsla(18, 65%, 88%, 0.32), transparent 55%);
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, hsla(208, 45%, 18%, 0.5), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 88% 5%, hsla(16, 38%, 16%, 0.3), transparent 55%);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* App Shell */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3.5rem;
+}
+
+/* Top Studio Header Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Segmented Mode Tabs */
+.mode-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.mode-tab:hover {
+  color: var(--text-primary);
+}
+
+.mode-tab[aria-selected="true"] {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Filter & Progress Bar */
+.subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.05rem 0;
+}
+
+.level-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.level-pill {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.81rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.level-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.level-pill.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.progress-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.stat-chip {
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+
+.stat-chip strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main Workspace Grid */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scenario Sidebar Cards */
+.scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (max-width: 920px) {
+  .scenario-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+.scenario-item {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.95rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.scenario-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.scenario-item.is-selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--accent-primary-soft), var(--shadow-sm);
+}
+
+.scenario-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.28rem;
+}
+
+.cefr-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.category-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.scenario-item-title {
+  margin: 0;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scenario-item-sub {
+  margin: 0.18rem 0 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+/* Stage Container */
+.stage-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.stage-top {
+  padding: 1.2rem 1.4rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.stage-title {
+  margin: 0.25rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.stage-context {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Turn Stepper Track */
+.turn-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 1.4rem;
+  background: var(--bg-stage-dock);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.step-dot {
+  flex: 1;
+  min-width: 44px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  transition: all var(--transition-fast);
+}
+
+.step-dot:hover {
+  border-color: var(--border-strong);
+}
+
+.step-dot.is-current {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.step-dot.is-done {
+  background: var(--accent-success-soft);
+  border-color: transparent;
+  color: var(--accent-success);
+}
+
+.step-dot.is-learner-step::after {
+  content: '🎙';
+  font-size: 0.72rem;
+}
+
+/* Focused Interactive Speaking Stage */
+.interactive-body {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+@media (max-width: 600px) {
+  .stage-top,
+  .turn-stepper,
+  .interactive-body {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Partner Dialogue Card */
+.partner-bubble {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-kirjakieli);
+  border: 1px solid var(--border-subtle);
+}
+
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-circle.is-you {
+  background: var(--accent-spoken);
+  color: #fff;
+}
+
+.bubble-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bubble-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.speaker-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.spoken-headline {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.spoken-headline.is-blurred {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter var(--transition-fast);
+}
+
+.spoken-headline.is-blurred:hover {
+  filter: blur(2px);
+}
+
+.line-comparison {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+}
+
+.line-kirjakieli,
+.line-english {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.register-label {
+  display: inline-block;
+  min-width: 76px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* Transformation Chips */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.transform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+}
+
+.transform-chip code {
+  font-family: var(--font-mono);
+  font-weight: 650;
+  color: var(--accent-spoken);
+}
+
+/* Learner Tactile Voice Studio Dock */
+.voice-studio-dock {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-puhekieli);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.voice-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--accent-spoken);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-mic);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hero-mic-btn:hover {
+  background: var(--accent-spoken-hover);
+  transform: translateY(-1px);
+}
+
+.hero-mic-btn.is-recording {
+  background: hsl(0, 76%, 48%);
+  animation: pulse-ring 1.25s infinite ease-in-out;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsla(0, 78%, 52%, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px hsla(0, 78%, 52%, 0);
+  }
+}
+
+/* Live 12-Bar Voice Waveform Meter */
+.waveform-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 0.4rem;
+}
+
+.waveform-meter[hidden] {
+  display: none;
+}
+
+.wave-bar {
+  width: 3.5px;
+  height: 22%;
+  min-height: 4px;
+  border-radius: 3px;
+  background: var(--accent-spoken);
+  transition: height 75ms linear;
+}
+
+.live-transcript-preview {
+  flex: 1;
+  min-width: 160px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Spoken Word-Tile Quick Builder */
+.tile-builder-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.tile-slot-area {
+  min-height: 42px;
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-stage-dock);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin-bottom: 0.65rem;
+}
+
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.word-tile {
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.86rem;
+  font-weight: 650;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.word-tile:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.word-tile.in-slot {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.word-tile:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Evaluation Result Card */
+.speech-result {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.speech-result.is-good {
+  background: var(--accent-success-soft);
+  border-color: hsla(152, 48%, 35%, 0.3);
+}
+
+.speech-result.is-retry {
+  background: var(--accent-warning-soft);
+  border-color: hsla(34, 78%, 42%, 0.3);
+}
+
+.word-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.45rem;
+}
+
+.word-token {
+  padding: 0.14rem 0.48rem;
+  border-radius: 5px;
+  font-weight: 650;
+  font-size: 0.82rem;
+  background: var(--bg-surface);
+}
+
+.word-token.matched {
+  color: var(--accent-success);
+}
+
+.word-token.missed {
+  color: var(--accent-spoken);
+  text-decoration: underline wavy;
+}
+
+/* Stage Footer Navigation & Shortcuts */
+.stage-footer {
+  padding: 0.85rem 1.4rem;
+  background: var(--bg-stage-dock);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kbd-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.kbd-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 650;
+  transition: all var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-sm {
+  padding: 0.34rem 0.7rem;
+  font-size: 0.79rem;
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+/* Full Script Compact List */
+.script-stream {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.turn-row {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.turn-row.is-learner {
+  background: var(--bg-puhekieli);
+}
+
+/* AI Chat Panel */
+.ai-status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  margin: 1rem 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.83rem;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  background: var(--accent-warning);
+}
+
+.status-dot.is-live {
+  background: var(--accent-success);
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.2rem 1.4rem;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.chat-msg {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-kirjakieli);
+}
+
+.chat-msg.from-user {
+  background: var(--bg-puhekieli);
+  margin-left: auto;
+  width: min(100%, 520px);
+}
+
+.chat-msg.from-partner {
+  width: min(100%, 620px);
+}
+
+.coach-note {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.suggested-strip {
+  padding: 0.85rem 1.4rem;
+  background: var(--bg-stage-dock);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.suggested-label {
+  margin: 0 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.suggested-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.suggested-card {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  transition: all var(--transition-fast);
+}
+
+.suggested-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.suggested-card-fi {
+  display: block;
+  font-weight: 650;
+  font-size: 0.87rem;
+}
+
+.suggested-card-en {
+  display: block;
+  margin-top: 0.14rem;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.chat-composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.4rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+/* Curriculum & Quick Drill */
+.curriculum-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.2rem;
+  margin-top: 1.05rem;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .curriculum-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rule-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.86rem;
+}
+
+.rule-table th,
+.rule-table td {
+  text-align: left;
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rule-table th {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.spoken-cell {
+  font-weight: 700;
+  color: var(--accent-spoken);
+  font-family: var(--font-mono);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: hsla(212, 38%, 8%, 0.52);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 60;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: min(100%, 480px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.4rem;
+}
+
+.modal-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+.helper-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <div class="brand-text">
+          <h1 class="brand-title">Puhekieli</h1>
+          <span class="brand-subtitle">Spoken Finnish Studio · A1–B2</span>
+        </div>
+      </div>
+
+      <nav class="mode-nav" role="tablist" aria-label="Practice modes">
+        <button
+          id="tab-dialogues"
+          type="button"
+          role="tab"
+          class="mode-tab"
+          aria-selected="true"
+          aria-controls="panel-dialogues"
+        >
+          Tilanteet (Speaking Stage)
+        </button>
+        <button
+          id="tab-ai"
+          type="button"
+          role="tab"
+          class="mode-tab"
+          aria-selected="false"
+          aria-controls="panel-ai"
+        >
+          Vapaa keskustelu (AI Partner)
+        </button>
+        <button
+          id="tab-rules"
+          type="button"
+          role="tab"
+          class="mode-tab"
+          aria-selected="false"
+          aria-controls="panel-rules"
+        >
+          Säännöt &amp; Treeni (Drills)
+        </button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label for="select-speech-rate" class="sr-only">Finnish audio speed</label>
+        <select id="select-speech-rate" class="btn btn-sm" aria-label="Finnish audio speed">
+          <option value="0.78">0.78× Hidas</option>
+          <option value="1">1.0× Normaali</option>
+          <option value="1.16">1.16× Natiivi</option>
+        </select>
+
+        <button id="btn-settings-open" type="button" class="btn btn-sm">
+          AI Key
+        </button>
+
+        <button id="btn-theme-toggle" type="button" class="btn btn-sm" aria-label="Toggle dark mode">
+          Kaamos
+        </button>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <!-- PANEL 1: Interactive Speaking Stage (Situational Dialogues) -->
+      <section id="panel-dialogues" role="tabpanel" aria-labelledby="tab-dialogues">
+        <div class="subbar">
+          <div id="dialogue-level-pills" class="level-pills" role="group" aria-label="Filter by CEFR level">
+            <button id="filter-level-ALL" type="button" class="level-pill is-active" data-level="ALL">All A1–B2</button>
+            <button id="filter-level-A1" type="button" class="level-pill" data-level="A1">A1 · Café &amp; Shop</button>
+            <button id="filter-level-A2" type="button" class="level-pill" data-level="A2">A2 · Phone &amp; Tram</button>
+            <button id="filter-level-B1" type="button" class="level-pill" data-level="B1">B1 · Work &amp; Housing</button>
+            <button id="filter-level-B2" type="button" class="level-pill" data-level="B2">B2 · Native Speed</button>
+          </div>
+
+          <div id="progress-summary" class="progress-summary">
+            <span class="stat-chip"><strong id="stat-scenarios-done">0</strong>/8 mastered</span>
+            <span class="stat-chip"><strong id="stat-lines-practiced">0</strong> lines spoken</span>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <aside aria-label="Dialogue scenarios">
+            <div id="scenario-list" class="scenario-list"></div>
+          </aside>
+
+          <section id="dialogue-stage" class="stage-panel" aria-live="polite"></section>
+        </div>
+      </section>
+
+      <!-- PANEL 2: Free-Form AI Spoken Finnish Partner -->
+      <section id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+        <div id="ai-status-banner" class="ai-status-banner">
+          <div>
+            <span id="ai-status-dot" class="status-dot"></span>
+            <span id="ai-status-text">Checking AI conversation engine…</span>
+          </div>
+          <div class="stage-toolbar">
+            <label style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.81rem;cursor:pointer;">
+              <input id="chk-auto-speak-ai" type="checkbox" checked />
+              Auto-speak Finnish replies
+            </label>
+            <button id="btn-ai-configure" type="button" class="btn btn-sm">Configure Key</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <aside aria-label="Conversation partners">
+            <div style="margin-bottom:0.75rem;">
+              <label for="ai-target-level" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.3rem;">
+                Target CEFR Level
+              </label>
+              <select id="ai-target-level" class="text-input" style="width:100%;font-size:0.85rem;">
+                <option value="A1">A1 — Short, clear core puhekieli</option>
+                <option value="A2" selected>A2 — Everyday errands &amp; phone calls</option>
+                <option value="B1">B1 — Workplace &amp; fluent daily speech</option>
+                <option value="B2">B2 — Fast Helsinki native speech &amp; fillers</option>
+              </select>
+            </div>
+
+            <div id="persona-list" class="scenario-list"></div>
+
+            <div style="margin-top:0.75rem;padding:0.85rem;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
+              <label for="input-custom-scenario" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.3rem;">
+                Custom situation
+              </label>
+              <input
+                id="input-custom-scenario"
+                type="text"
+                class="text-input"
+                style="width:100%;font-size:0.83rem;"
+                placeholder="e.g. Booking sauna shift by phone…"
+              />
+              <button id="btn-start-custom-ai" type="button" class="btn btn-sm" style="margin-top:0.45rem;width:100%;">
+                Start Custom Roleplay
+              </button>
+            </div>
+          </aside>
+
+          <section class="stage-panel">
+            <div class="stage-top">
+              <div>
+                <span id="ai-stage-badge" class="cefr-tag">A2</span>
+                <h2 id="ai-stage-title" class="stage-title">Aleksi — Barista at a Kallio Café</h2>
+                <p id="ai-stage-context" class="stage-context"></p>
+              </div>
+              <div class="stage-toolbar">
+                <button id="btn-ai-reset" type="button" class="btn btn-sm">New Call</button>
+              </div>
+            </div>
+
+            <div id="ai-chat-log" class="chat-log" aria-live="polite"></div>
+
+            <div id="ai-suggested-container" class="suggested-strip"></div>
+
+            <form id="form-ai-chat" class="chat-composer">
+              <button
+                id="btn-chat-mic"
+                type="button"
+                class="hero-mic-btn"
+                style="padding:0.55rem 1rem;font-size:0.85rem;"
+                title="Speak in Finnish (fi-FI)"
+              >
+                🎙️ Speak (fi-FI)
+              </button>
+              <div id="ai-waveform" class="waveform-meter" hidden></div>
+              <label for="chat-input" class="sr-only">Say or type your Finnish reply</label>
+              <input
+                id="chat-input"
+                type="text"
+                class="text-input"
+                placeholder="Speak or type in Finnish… (e.g. Moi! Mä ottaisin yhen kahvin)"
+                autocomplete="off"
+              />
+              <button id="btn-chat-send" type="submit" class="btn btn-primary">
+                Send
+              </button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- PANEL 3: A1-B2 Rules & Quick Transformation Drill -->
+      <section id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+        <div class="curriculum-layout">
+          <aside id="quick-drill-panel" class="rule-section"></aside>
+          <div id="rules-reference-list" style="display:flex;flex-direction:column;gap:1rem;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings / API Key Modal -->
+  <div id="modal-settings" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+      <h2 id="modal-settings-title" class="modal-title">AI Key &amp; Voice Setup</h2>
+      <p class="helper-note" style="font-size:0.84rem;">
+        Connect a Gemini API key to unlock unlimited AI roleplay <strong>and</strong> Gemini multimodal Finnish voice transcription (works in every browser, including Safari, Brave, and Firefox).
+      </p>
+
+      <div class="form-field">
+        <label for="select-ai-provider">AI Provider</label>
+        <select id="select-ai-provider" class="text-input">
+          <option value="gemini">Google Gemini (gemini-2.5-flash · Text + Voice)</option>
+          <option value="openai">OpenAI (gpt-4o-mini · Text)</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="input-ai-key">API Key (or set GEMINI_API_KEY in .env)</label>
+        <input
+          id="input-ai-key"
+          type="password"
+          class="text-input"
+          placeholder="Paste your Gemini or OpenAI API key (stored only in your browser)"
+          autocomplete="off"
+        />
+        <p class="helper-note">
+          Saved only in your local browser storage and never committed to git.
+        </p>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1.25rem;">
+        <button id="btn-settings-clear" type="button" class="btn btn-sm">Clear Key</button>
+        <button id="btn-settings-close" type="button" class="btn btn-sm">Close</button>
+        <button id="btn-settings-save" type="button" class="btn btn-primary btn-sm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+/**
+ * Authentic Spoken Finnish (Puhekieli) Situational Dialogues — CEFR A1 to B2
+ * Covers café, grocery checkout, phone calls (puhelut), transit, workplace, pharmacy, and fast native social speech.
+ */
+
+const DIALOGUES = [
+  {
+    id: 'a1-cafe-kallio',
+    level: 'A1',
+    category: 'Café',
+    title: 'Kahvilassa Kalliossa',
+    subtitle: 'Ordering oat coffee & pastry at a Helsinki café',
+    context: 'You walk into a neighborhood café in Kallio on a crisp morning. Practice everyday pronouns (mä/sä), consonant cluster softening (yhden → yhen), and casual thanks (kiitti).',
+    turns: [
+      {
+        speaker: 'Myyjä (Aleksi)',
+        isLearner: false,
+        puhekieli: 'Moikka! Mitäs sulle sais olla?',
+        kirjakieli: 'Hei! Mitä sinulle saisi olla?',
+        english: 'Hi there! What can I get for you?',
+        transformations: [
+          { spoken: 'sulle', standard: 'sinulle', rule: 'sinulle → sulle (allative pronoun)' },
+          { spoken: 'sais', standard: 'saisi', rule: 'Conditional drops final -i (saisi → sais)' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Moi! Mä ottaisin yhen kauracappuccinon, kiitti.',
+        kirjakieli: 'Hei! Minä ottaisin yhden kauracappuccinon, kiitos.',
+        english: "Hi! I'd like one oat cappuccino, thanks.",
+        acceptedAlternates: [
+          'moi mä ottaisin yhden kauracappuccinon kiitti',
+          'moi mä ottaisin yhen kauracappuccinon kiitos',
+          'mä ottaisin yhen kauracappuccinon kiitti'
+        ],
+        transformations: [
+          { spoken: 'Mä', standard: 'Minä', rule: '1st-person spoken pronoun' },
+          { spoken: 'yhen', standard: 'yhden', rule: 'hd → h softening in numerals' },
+          { spoken: 'kiitti', standard: 'kiitos', rule: 'Everyday casual "thanks"' }
+        ]
+      },
+      {
+        speaker: 'Myyjä (Aleksi)',
+        isLearner: false,
+        puhekieli: 'Joo, totta kai! Juotsä täällä vai otatsä mukaan?',
+        kirjakieli: 'Kyllä, totta kai! Juotko sinä täällä vai otatko sinä mukaan?',
+        english: 'Sure thing! Drinking here or taking it to go?',
+        transformations: [
+          { spoken: 'Juotsä / otatsä', standard: 'Juotko sinä / otatko sinä', rule: 'Verb + -ko + sinä fuses into -tsä' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Mä otan mukaan. Paljon se on?',
+        kirjakieli: 'Minä otan mukaan. Paljonko se maksaa?',
+        english: "I'll take it to go. How much is it?",
+        acceptedAlternates: [
+          'mä otan mukaan paljonko se on',
+          'otan mukaan paljon se on'
+        ],
+        transformations: [
+          { spoken: 'Paljon se on?', standard: 'Paljonko se maksaa?', rule: '-ko often drops when question word leads' }
+        ]
+      },
+      {
+        speaker: 'Myyjä (Aleksi)',
+        isLearner: false,
+        puhekieli: 'Neljä viiskyt. Maksatsä kortilla?',
+        kirjakieli: 'Neljä euroa viisikymmentä senttiä. Maksatko sinä kortilla?',
+        english: 'Four fifty. Paying by card?',
+        transformations: [
+          { spoken: 'Neljä viiskyt', standard: '4,50 € (viisikymmentä)', rule: 'viisikymmentä → viiskyt in prices' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Joo, kortilla. Ei tarvii kuittii, kiitti moi!',
+        kirjakieli: 'Kyllä, kortilla. En tarvitse kuittia, kiitos ja hei!',
+        english: 'Yeah, by card. No receipt needed, thanks bye!',
+        acceptedAlternates: [
+          'joo kortilla ei tarvi kuittia kiitti moi',
+          'joo kortilla ei tarvitse kuittia kiitos moi'
+        ],
+        transformations: [
+          { spoken: 'Ei tarvii kuittii', standard: 'En tarvitse kuittia', rule: 'tarvitse → tarvii & -ia → -ii assimilation' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a1-grocery-kmarket',
+    level: 'A1',
+    category: 'Grocery',
+    title: 'Ruokakaupan kassalla',
+    subtitle: 'Surviving the fast K-Market / S-Market checkout questions',
+    context: 'Finnish cashiers ask 3 rapid-fire questions at every checkout: loyalty card, plastic bag, and receipt. Master the natural one-breath replies.',
+    turns: [
+      {
+        speaker: 'Kassa (Veera)',
+        isLearner: false,
+        puhekieli: 'Moi! Tarviitsä pussii?',
+        kirjakieli: 'Hei! Tarvitsetko sinä muovipussia?',
+        english: 'Hi! Do you need a bag?',
+        transformations: [
+          { spoken: 'Tarviitsä', standard: 'Tarvitsetko sinä', rule: 'tarvitsetko sinä → tarviitsä' },
+          { spoken: 'pussii', standard: 'pussia', rule: 'Partitive -ia assimilates to long -ii' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Ei kiitti, mulla on oma kassi mukana.',
+        kirjakieli: 'Ei kiitos, minulla on oma kassi mukana.',
+        english: 'No thanks, I have my own bag with me.',
+        acceptedAlternates: [
+          'ei kiitos mulla on oma kassi mukana',
+          'ei kiitti mulla on oma kassi'
+        ],
+        transformations: [
+          { spoken: 'mulla on', standard: 'minulla on', rule: 'Spoken possession: minulla → mulla' }
+        ]
+      },
+      {
+        speaker: 'Kassa (Veera)',
+        isLearner: false,
+        puhekieli: 'Entäs löytyyks Plussa-korttii? Se ois kakstoista kolkyt.',
+        kirjakieli: 'Entä löytyykö sinulta Plussa-korttia? Se olisi kaksitoista euroa kolmekymmentä senttiä.',
+        english: "And do you have a Plussa loyalty card? That'll be 12.30.",
+        transformations: [
+          { spoken: 'löytyyks', standard: 'löytyykö', rule: '-ko/-kö → -ks in casual speech' },
+          { spoken: 'kakstoista kolkyt', standard: '12,30 €', rule: 'Spoken numerals: kakstoista, kolkyt' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Ei oo Plussa-korttii. Mä maksan lähimaksulla.',
+        kirjakieli: 'Minulla ei ole Plussa-korttia. Minä maksan lähimaksulla.',
+        english: "Don't have a Plussa card. I'll pay contactless.",
+        acceptedAlternates: [
+          'ei ole plussa korttia mä maksan lähimaksulla',
+          'ei oo plussakorttii mä maksan kortilla'
+        ],
+        transformations: [
+          { spoken: 'Ei oo', standard: 'Ei ole', rule: 'ole → oo (one of the top 5 spoken forms)' }
+        ]
+      },
+      {
+        speaker: 'Kassa (Veera)',
+        isLearner: false,
+        puhekieli: 'Noin, kiitti! Haluutsä kuitin?',
+        kirjakieli: 'Noin, kiitos! Haluatko sinä kuitin?',
+        english: 'There we go, thanks! Do you want the receipt?',
+        transformations: [
+          { spoken: 'Haluutsä', standard: 'Haluatko sinä', rule: '-ua- → -uu- + -tsä' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Ei tarvii, kiitti! Hyvää viikonloppuu!',
+        kirjakieli: 'En tarvitse, kiitos! Hyvää viikonloppua!',
+        english: 'No need, thanks! Have a great weekend!',
+        acceptedAlternates: [
+          'ei tarvi kiitti hyvää viikonloppua',
+          'ei tarvii kiitos hyvää viikonloppuu'
+        ],
+        transformations: [
+          { spoken: 'viikonloppuu', standard: 'viikonloppua', rule: 'Partitive -ua → -uu' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a2-phone-clinic',
+    level: 'A2',
+    category: 'Phone Call',
+    title: 'Puhelu terveysasemalle',
+    subtitle: 'Booking an appointment over the phone (puhelinkeskustelu)',
+    context: 'Phone calls in Finnish have their own rhythm ("Sanna puhelimes", "tääl soittaa..."). Practice explaining symptoms and confirming a time slot.',
+    turns: [
+      {
+        speaker: 'Hoitaja (Sanna)',
+        isLearner: false,
+        puhekieli: 'Kallion terveysasema, Sanna puhelimes, moi! Miten voin auttaa?',
+        kirjakieli: 'Kallion terveysasema, Sanna puhelimessa, hei! Miten voin auttaa?',
+        english: 'Kallio health center, Sanna speaking, hi! How can I help?',
+        transformations: [
+          { spoken: 'puhelimes', standard: 'puhelimessa', rule: 'Standard Finnish phone greeting drops final -sa' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Moi! Tääl soittaa Alex. Mulla on ollu kuumetta kolme päivää, ja tarviisin ajan lääkärille.',
+        kirjakieli: 'Hei! Täällä soittaa Alex. Minulla on ollut kuumetta kolme päivää, ja tarvitsisin ajan lääkärille.',
+        english: "Hi! This is Alex calling. I've had a fever for three days and I'd need a doctor's appointment.",
+        acceptedAlternates: [
+          'moi täällä soittaa alex mulla on ollut kuumetta kolme päivää',
+          'moi tääl soittaa alex mulla on ollu kuumetta kolme päivää'
+        ],
+        transformations: [
+          { spoken: 'Tääl soittaa...', standard: 'Täällä soittaa...', rule: 'Idiomatic way to introduce yourself on the phone' },
+          { spoken: 'on ollu', standard: 'on ollut', rule: 'Past participle -ut drops final -t' }
+        ]
+      },
+      {
+        speaker: 'Hoitaja (Sanna)',
+        isLearner: false,
+        puhekieli: 'Okei, katotaas heti. Pääsetsä tulemaan huomenna aamul kymmeneltä?',
+        kirjakieli: 'Selvä, katsotaanpa heti. Pääsetkö sinä tulemaan huomenna aamulla kymmeneltä?',
+        english: "Okay, let's check right away. Can you make it tomorrow morning at ten?",
+        transformations: [
+          { spoken: 'katotaas', standard: 'katsotaanpa', rule: 'ts → t in katsoa ("let’s look")' },
+          { spoken: 'aamul', standard: 'aamulla', rule: 'Adessive -lla → -l' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Joo, huominen kymmeneltä käy mulle tosi hyvin!',
+        kirjakieli: 'Kyllä, huominen kello kymmeneltä sopii minulle oikein hyvin!',
+        english: 'Yeah, tomorrow at ten works really well for me!',
+        acceptedAlternates: [
+          'joo huominen kymmeneltä sopii mulle tosi hyvin',
+          'huominen kymmeneltä käy mulle hyvin'
+        ],
+        transformations: [
+          { spoken: 'käy mulle tosi hyvin', standard: 'sopii minulle oikein hyvin', rule: 'käy mulle = "works for me"; tosi = "really"' }
+        ]
+      },
+      {
+        speaker: 'Hoitaja (Sanna)',
+        isLearner: false,
+        puhekieli: 'Hyvä juttu, mä varasin sen sulle. Saat viel tekstiviestin puhelimeen. Pikaista paranemista!',
+        kirjakieli: 'Hyvä asia, minä varasin sen sinulle. Saat vielä tekstiviestin puhelimeen. Pikaista paranemista!',
+        english: "Great, I booked that for you. You'll also get a confirmation SMS on your phone. Get well soon!",
+        transformations: [
+          { spoken: 'viel', standard: 'vielä', rule: 'Final -ä dropped in unstressed particle' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Kiitti paljon avusta! Kuulemiin, moi!',
+        kirjakieli: 'Kiitos paljon avusta! Näkemiin, hei!',
+        english: 'Thanks a lot for the help! Goodbye, bye!',
+        acceptedAlternates: [
+          'kiitos paljon avusta moi moi',
+          'kiitti paljon avusta moi'
+        ],
+        transformations: [
+          { spoken: 'Kuulemiin, moi!', standard: 'Kuulemiin / Näkemiin!', rule: 'Phone sign-off ("until hearing again" + casual moi)' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'a2-transit-hsl',
+    level: 'A2',
+    category: 'Transit',
+    title: 'Ratikassa ja pysäkillä',
+    subtitle: 'Checking tram stops and HSL route changes in Helsinki',
+    context: 'Construction detours happen constantly in Helsinki. Ask a local passenger whether tram 4 is heading toward Katajanokka.',
+    turns: [
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Anteeks, tiiätsä meneeks tää nelonen suoraan Katajanokalle?',
+        kirjakieli: 'Anteeksi, tiedätkö sinä, meneekö tämä nelonen suoraan Katajanokalle?',
+        english: 'Excuse me, do you know if this number 4 tram goes straight to Katajanokka?',
+        acceptedAlternates: [
+          'anteeksi tiedätsä meneekö tää nelonen katajanokalle',
+          'sori tiiätsä meneeks tää nelonen katajanokalle'
+        ],
+        transformations: [
+          { spoken: 'tiiätsä', standard: 'tiedätkö sinä', rule: 'tiedät → tiiät (d drops) + -sä' },
+          { spoken: 'meneeks tää', standard: 'meneekö tämä', rule: 'tämä → tää demonstrative shortening' }
+        ]
+      },
+      {
+        speaker: 'Matkustaja (Mikko)',
+        isLearner: false,
+        puhekieli: 'Joo menee se! Me ollaan ihan kohta Senaatintorilla, siit on enää pari pysäkkii.',
+        kirjakieli: 'Kyllä, se menee! Me olemme aivan pian Senaatintorilla, siitä on enää pari pysäkkiä.',
+        english: "Yeah it does! We'll be at Senate Square any second, only a couple stops from there.",
+        transformations: [
+          { spoken: 'Me ollaan', standard: 'Me olemme', rule: 'Spoken "we" always takes passive verb form' },
+          { spoken: 'pysäkkii', standard: 'pysäkkiä', rule: 'Partitive -iä → -ii' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Ai mahtavaa, kiitti! Mun puhelimesta loppu just akku nii en nähny reittii.',
+        kirjakieli: 'Mahtavaa, kiitos! Minun puhelimestani loppui juuri akku, joten en nähnyt reittiä.',
+        english: 'Oh awesome, thanks! My phone battery just died so I could not see the route.',
+        acceptedAlternates: [
+          'mahtavaa kiitti mun puhelimesta loppui akku',
+          'kiitti mun puhelimesta loppu just akku'
+        ],
+        transformations: [
+          { spoken: 'Mun puhelimesta', standard: 'Minun puhelimestani', rule: 'mun replaces possessive suffix -ni' },
+          { spoken: 'loppu / en nähny', standard: 'loppui / en nähnyt', rule: 'Past -ui → -u & participle -nyt → -ny' }
+        ]
+      },
+      {
+        speaker: 'Matkustaja (Mikko)',
+        isLearner: false,
+        puhekieli: 'Joo ei mitään! Mäki jään pois samalla pysäkillä, voin vinkkaa sit ku ollaan perillä.',
+        kirjakieli: 'Ei kestä! Minäkin jään pois samalla pysäkillä, voin vinkata sitten kun olemme perillä.',
+        english: "No problem at all! I'm getting off at the same stop too, I can give you a heads-up when we're there.",
+        transformations: [
+          { spoken: 'Mäki', standard: 'Minäkin', rule: '-kin ("too/also") drops final -n → -ki' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'b1-workplace-kahvitauko',
+    level: 'B1',
+    category: 'Workplace',
+    title: 'Kahvitauko työpaikalla',
+    subtitle: 'Office coffee-room small talk & afternoon meeting prep',
+    context: 'In Finnish workplaces, the 14:00 kahvitauko is where bonding happens. Mix relaxed weekend chat with quick project coordination.',
+    turns: [
+      {
+        speaker: 'Työkaveri (Laura)',
+        isLearner: false,
+        puhekieli: 'Moikka! Otatsä kahvii? Miten sun viikonloppu meni — ehitsä yhtään levätä?',
+        kirjakieli: 'Hei! Otatko sinä kahvia? Miten sinun viikonloppusi meni — ehditkö sinä yhtään levätä?',
+        english: 'Hey! Grabbing coffee? How did your weekend go — did you get any chance to rest?',
+        transformations: [
+          { spoken: 'ehitsä', standard: 'ehditkö sinä', rule: 'hd → h (ehdit → ehit) + -sä' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Joo mielellään! Me käytiin kavereiden kaa mökillä saunomas, teki kyl tosi hyvää.',
+        kirjakieli: 'Kyllä, mielellään! Me kävimme kavereiden kanssa mökillä saunomassa, se teki kyllä todella hyvää.',
+        english: 'Yeah gladly! We went to a cottage with friends for sauna, honestly did me a world of good.',
+        acceptedAlternates: [
+          'joo mielellään me käytiin kavereiden kanssa mökillä saunomassa',
+          'me käytiin kavereiden kaa mökillä saunomas'
+        ],
+        transformations: [
+          { spoken: 'Me käytiin', standard: 'Me kävimme', rule: 'Past passive used for "we went"' },
+          { spoken: 'kaa / saunomas', standard: 'kanssa / saunomassa', rule: 'kanssa → kaa; -massa → -mas' }
+        ]
+      },
+      {
+        speaker: 'Työkaveri (Laura)',
+        isLearner: false,
+        puhekieli: 'Oi vitsi, kuulostaa ihanalta! Hei muuten, ootsä jo ehtiny vilkasee sitä kolmen palaverin agenda-dokkarii?',
+        kirjakieli: 'Voi, kuulostaa ihanalta! Hei muuten, oletko sinä jo ehtinyt vilkaista sitä kello kolmen palaverin agendadokumenttia?',
+        english: "Oh wow, sounds lovely! Hey by the way, have you had a chance to glance at the agenda doc for the 3 o'clock meeting?",
+        transformations: [
+          { spoken: 'ehtiny vilkasee', standard: 'ehtinyt vilkaista', rule: 'Colloquial workplace verb form + dokkari ("doc")' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Mä katoin sen nopeesti aamulla. Lisäsin sinne pari kommenttii siitä aikataulusta.',
+        kirjakieli: 'Minä katsoin sen nopeasti aamulla. Lisäsin sinne pari kommenttia siitä aikataulusta.',
+        english: 'I looked over it quickly this morning. Added a couple comments there about the timeline.',
+        acceptedAlternates: [
+          'mä katsoin sen nopeasti aamulla lisäsin sinne pari kommenttia',
+          'mä katoin sen nopeesti aamulla'
+        ],
+        transformations: [
+          { spoken: 'katoin nopeesti', standard: 'katsoin nopeasti', rule: 'katsoin → katoin; adverb -easti → -eesti' }
+        ]
+      },
+      {
+        speaker: 'Työkaveri (Laura)',
+        isLearner: false,
+        puhekieli: 'Huippuu, kiitti! Käydään ne vaik yhdessä läpi varttii ennen ku palaveri alkaa.',
+        kirjakieli: 'Hienoa, kiitos! Käydään ne vaikka yhdessä läpi varttia ennen kuin palaveri alkaa.',
+        english: "Awesome, thanks! Let's run through them together say 15 minutes before the meeting starts.",
+        transformations: [
+          { spoken: 'vaik / ennen ku', standard: 'vaikka / ennen kuin', rule: 'Shortened unstressed conjunctions' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'b1-phone-maintenance',
+    level: 'B1',
+    category: 'Phone Call',
+    title: 'Puhelu huoltoyhtiöön',
+    subtitle: 'Calling building maintenance when your apartment radiator goes cold',
+    context: 'Winter in Finland means calling huoltoyhtiö right away if heating drops. Practice giving your stairwell details and arranging entry.',
+    turns: [
+      {
+        speaker: 'Huolto (Jari)',
+        isLearner: false,
+        puhekieli: 'Kiinteistöhuolto Jari puhelimes, moro!',
+        kirjakieli: 'Kiinteistöhuolto, Jari puhelimessa, terve!',
+        english: 'Property maintenance, Jari speaking, hello!',
+        transformations: [
+          { spoken: 'moro', standard: 'terve / hei', rule: 'Friendly informal greeting common across Finland' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Moro! Tääl soittaa asukas Hämeentie 22 B-rapusta. Meidän olkkarin patteri on ihan jääkylmä.',
+        kirjakieli: 'Terve! Täällä soittaa asukas Hämeentie 22 B-rapusta. Meidän olohuoneemme lämpöpatteri on aivan jääkylmä.',
+        english: 'Hi! Resident calling from Hämeentie 22 stairwell B. Our living room radiator is completely ice-cold.',
+        acceptedAlternates: [
+          'moi tääl soittaa asukas hämeentie 22 b rapusta meidän olkkarin patteri on ihan kylmä',
+          'moro meidän olkkarin patteri on ihan jääkylmä'
+        ],
+        transformations: [
+          { spoken: 'olkkarin', standard: 'olohuoneen', rule: 'Everyday home slang: olkkari (living room), makkari (bedroom)' }
+        ]
+      },
+      {
+        speaker: 'Huolto (Jari)',
+        isLearner: false,
+        puhekieli: 'Ai jaa, se pitää varmaan ilmata. Ootsä ite kotona tänään iltapäiväl, vai tullaanks me yleisavaimella?',
+        kirjakieli: 'Vai niin, se täytyy varmaan ilmata. Oletko sinä itse kotona tänään iltapäivällä, vai tulemmeko me yleisavaimella?',
+        english: 'Ah right, probably needs bleeding. Are you home yourself this afternoon, or should we enter with the master key?',
+        transformations: [
+          { spoken: 'ite / iltapäiväl', standard: 'itse / iltapäivällä', rule: 'itse → ite; -llä → -l' },
+          { spoken: 'tullaanks me', standard: 'tulemmeko me', rule: 'Question clitic attached directly to passive verb' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Mä oon etätöissä kotona neljään asti, eli voitte tulla ihan millon vaan.',
+        kirjakieli: 'Minä olen etätöissä kotona kello neljään asti, eli voitte tulla aivan milloin vain.',
+        english: "I'm working remotely from home until four, so you can come anytime.",
+        acceptedAlternates: [
+          'mä oon kotona neljään asti voitte tulla millon vaan',
+          'olen etätöissä kotona neljään asti'
+        ],
+        transformations: [
+          { spoken: 'millon vaan', standard: 'milloin vain', rule: 'milloin → millon; vain → vaan' }
+        ]
+      },
+      {
+        speaker: 'Huolto (Jari)',
+        isLearner: false,
+        puhekieli: 'Loistavaa! Mä laitan kaverin käymään siellä kahen maissa. Soitetaan ovikelloo sit!',
+        kirjakieli: 'Loistavaa! Minä lähetän työntekijän käymään siellä kello kahden aikoihin. Soitamme sitten ovikelloa!',
+        english: "Brilliant! I'll send a tech over around two. We'll ring the doorbell then!",
+        transformations: [
+          { spoken: 'kahen maissa', standard: 'kahden aikoihin', rule: '"around two o’clock" — super common time idiom' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'b2-pharmacy-consult',
+    level: 'B2',
+    category: 'Health',
+    title: 'Apteekissa ja oireiden kuvailu',
+    subtitle: 'Describing nuanced symptoms with natural spoken hedges (niinku, semmonen)',
+    context: 'At B2, native speakers soften descriptions with discourse markers like "tota", "niinku", "semmonen", and conditional clauses.',
+    turns: [
+      {
+        speaker: 'Farmaseutti (Elina)',
+        isLearner: false,
+        puhekieli: 'Moikka! Löytyyks täältä mitä etit, vai voinks mä jeesaa jossain?',
+        kirjakieli: 'Hei! Löytyykö täältä se mitä etsit, vai voinko minä auttaa jossakin?',
+        english: 'Hi! Finding what you’re looking for, or can I help you out with something?',
+        transformations: [
+          { spoken: 'etit', standard: 'etsit', rule: 'ts → t in etsiä (etsit → etit)' },
+          { spoken: 'voinks mä jeesaa', standard: 'voinko minä auttaa', rule: 'jeesaa = casual spoken "help out"' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Joo kiitti! Tota, mulla on ollu nyt pari viikkoo semmonen ärsyttävä kuiva yskä, varsinki öisin.',
+        kirjakieli: 'Kyllä, kiitos! Tuota, minulla on ollut nyt pari viikkoa sellainen ärsyttävä kuiva yskä, varsinkin öisin.',
+        english: "Yeah thanks! Um, for a couple weeks now I've had kind of an annoying dry cough, especially at night.",
+        acceptedAlternates: [
+          'tota mulla on ollu pari viikkoo semmonen kuiva yskä varsinki öisin',
+          'joo mulla on ollut pari viikkoa semmonen ärsyttävä kuiva yskä'
+        ],
+        transformations: [
+          { spoken: 'Tota... semmonen', standard: 'Tuota... sellainen', rule: 'Natural B2 thinking filler + sellainen → semmonen' },
+          { spoken: 'varsinki', standard: 'varsinkin', rule: 'Final -n drop on -kin clitic' }
+        ]
+      },
+      {
+        speaker: 'Farmaseutti (Elina)',
+        isLearner: false,
+        puhekieli: 'Joo sitä on kyl nyt tosi paljon liikkeellä. Onks sulla ollu kuumetta tai hengenahdistusta sen kaa?',
+        kirjakieli: 'Kyllä, sitä on nyt todella paljon liikkeellä. Onko sinulla ollut kuumetta tai hengenahdistusta sen kanssa?',
+        english: "Yeah there's honestly a ton of that going around right now. Have you had a fever or shortness of breath along with it?",
+        transformations: [
+          { spoken: 'kyl nyt tosi paljon', standard: 'kyllä nyt todella paljon', rule: 'Native rhythm stack: kyl + tosi' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Ei oo ollu kuumetta enää, mut kurkku tuntuu sillee karheelta ku herää aamulla.',
+        kirjakieli: 'Minulla ei ole ollut kuumetta enää, mutta kurkku tuntuu sillä tavalla karhealta, kun herää aamulla.',
+        english: "Haven't had a fever anymore, though my throat feels sort of scratchy when waking up in the morning.",
+        acceptedAlternates: [
+          'ei oo ollu kuumetta mut kurkku tuntuu karheelta aamulla',
+          'ei ole ollut kuumetta enää mut kurkku tuntuu sillee karheelta'
+        ],
+        transformations: [
+          { spoken: 'sillee karheelta', standard: 'sillä tavalla karhealta', rule: 'sillee ("kind of") + -ealta → -eelta assimilation' }
+        ]
+      },
+      {
+        speaker: 'Farmaseutti (Elina)',
+        isLearner: false,
+        puhekieli: 'Okei! Mä suosittelisin tätä hunajapohjasta suihketta illaks. Mut jos se yskä jatkuu viel kolmannen viikon, nii sit kannattaa kyl käydä näytillä lääkäris.',
+        kirjakieli: 'Selvä! Minä suosittelisin tätä hunajapohjaista suihketta illaksi. Mutta jos se yskä jatkuu vielä kolmannen viikon, niin sitten kannattaa kyllä käydä lääkärin vastaanotolla.',
+        english: "Okay! I'd recommend this honey-based spray for evenings. But if the cough keeps going into a third week, then it's definitely worth getting checked at a doctor's.",
+        transformations: [
+          { spoken: 'illaks / nii sit', standard: 'illaksi / niin sitten', rule: 'Translative -ksi → -ks; niin sitten → nii sit' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'b2-helsinki-weekend',
+    level: 'B2',
+    category: 'Social',
+    title: 'Illanvietto kavereiden kaa',
+    subtitle: 'Fast native Helsinki banter, slang (duuni, mesta, messiin), and fillers',
+    context: 'Understand and speak rapid colloquial Finnish when coordinating dinner plans after work with Helsinki friends.',
+    turns: [
+      {
+        speaker: 'Kaveri (Roope)',
+        isLearner: false,
+        puhekieli: 'No morjens! Mikä meininki — pääsetsä irtautuu duunista ajois tänään? Mietittiin et mentäis testaa se uus ramen-mesta Sörkässä.',
+        kirjakieli: 'No terve! Mitä kuuluu — pääsetkö sinä lähtemään töistä ajoissa tänään? Mietimme, että menisimme kokeilemaan sitä uutta ramen-ravintolaa Sörnäisissä.',
+        english: 'Hey hey! What’s the vibe — can you break free from work on time today? We were thinking of trying that new ramen spot in Sörnäinen.',
+        transformations: [
+          { spoken: 'duunista / mesta / Sörkässä', standard: 'töistä / paikka / Sörnäisissä', rule: 'Core Helsinki colloquialisms & district nickname' },
+          { spoken: 'mentäis testaa', standard: 'menisimme testaamaan', rule: 'Conditional passive + shortened 3rd infinitive' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Joo todellaki oon messissä! Mul on viel yks lyhyt palaveri neljält, mut pääsen kyl lähtee heti viideltä.',
+        kirjakieli: 'Kyllä, ehdottomasti olen mukana! Minulla on vielä yksi lyhyt kokous kello neljältä, mutta pääsen kyllä lähtemään heti kello viideltä.',
+        english: "Yeah I'm totally in! I still have one short meeting at four, but I can definitely head out right at five.",
+        acceptedAlternates: [
+          'joo todellakin oon messissä mulla on vielä yks palaveri neljältä',
+          'joo oon messissä pääsen lähtee heti viideltä'
+        ],
+        transformations: [
+          { spoken: 'oon messissä', standard: 'olen mukana', rule: 'Idiomatic "I’m in / count me in"' },
+          { spoken: 'pääsen lähtee', standard: 'pääsen lähtemään', rule: '-mään infinitive shortens to long vowel (-ee)' }
+        ]
+      },
+      {
+        speaker: 'Kaveri (Roope)',
+        isLearner: false,
+        puhekieli: 'Noni, loistavaa! Nähäänks sillee puol kuuden maissa siin metron edessä? Siin ei kuulemma voi varaa pöytää, mut arkena mahtuu yleensä ihan hyvin.',
+        kirjakieli: 'No niin, loistavaa! Näemmekö suunnilleen puoli kuuden aikoihin siinä metron edessä? Siinä ei kuulemma voi varata pöytää, mutta arkisin mahtuu yleensä oikein hyvin.',
+        english: "Alright, awesome! Shall we meet like around 5:30 right in front of the metro? Apparently you can't book a table there, though on weeknights it's usually easy to get in.",
+        transformations: [
+          { spoken: 'Nähäänks sillee', standard: 'Näemmekö sillä tavalla', rule: 'nähdään + -ks ("shall we meet") + sillee' },
+          { spoken: 'varaa', standard: 'varata', rule: 'Verb type 4 infinitive -ata → -aa' }
+        ]
+      },
+      {
+        speaker: 'Sinä (You)',
+        isLearner: true,
+        puhekieli: 'Puol kuus sopii täydellisesti! Laita viestii jos oot etuajas, nähään kohta!',
+        kirjakieli: 'Puoli kuusi sopii täydellisesti! Lähetä viestiä, jos olet etuajassa, nähdään pian!',
+        english: "5:30 works perfectly! Shoot me a text if you're early, see you soon!",
+        acceptedAlternates: [
+          'puol kuus sopii hyvin laita viestiä jos oot etuajassa nähään kohta',
+          'puol kuus sopii täydellisesti nähään kohta'
+        ],
+        transformations: [
+          { spoken: 'etuajas / nähään', standard: 'etuajassa / nähdään', rule: '-ssa → -s & hd → h in nähdään' }
+        ]
+      }
+    ]
+  }
+];
+
+/**
+ * Structured A1–B2 Puhekieli Grammar Rules, Quick Transformation Drills, and AI Personas
+ */
+
+const AI_PERSONAS = [
+  {
+    id: 'cafe',
+    name: 'Aleksi',
+    level: 'A1',
+    title: 'Barista at a Kallio Café',
+    role: 'a warm, upbeat barista at a specialty coffee shop in Kallio, Helsinki',
+    context: 'Ordering coffee, oat milk options, pastries, paying by card, small talk about the weather.',
+    starter: 'Moikka! Tervetuloo — mitäs sulle laitetaan tänään? Meil on just tullu tuoreita korvapuusteja!'
+  },
+  {
+    id: 'phone',
+    name: 'Virtanen',
+    level: 'A2',
+    title: 'Phone Call: Maintenance & Appointments',
+    role: 'a helpful coordinator answering phone calls (puhelinkeskustelu) for Helsinki apartment services & bookings',
+    context: 'Practicing Finnish phone etiquette ("puhelimes", "tääl soittaa..."), explaining an issue, and agreeing on a time.',
+    starter: 'Huoltopalvelu Virtanen puhelimes, moi! Miten mä voisin auttaa sua tänään?'
+  },
+  {
+    id: 'workplace',
+    name: 'Sanna',
+    level: 'B1',
+    title: 'Colleague at Office Kahvitauko',
+    role: 'a friendly Finnish teammate chatting at the afternoon workplace coffee break',
+    context: 'Weekend stories, sauna/mökki plans, remote work (etätyö), and coordinating an upcoming team presentation.',
+    starter: 'Hei moikka! Otatsä kahvii? Miten sun viikko on lähteny käyntiin — onks ollu kova kiire?'
+  },
+  {
+    id: 'friends',
+    name: 'Roope',
+    level: 'B2',
+    title: 'Fast Native Helsinki Friend',
+    role: 'a fast-talking native Helsinki friend using natural B2 fillers (niinku, tota, sillee, kyl) and colloquial slang',
+    context: 'Making spontaneous dinner/sauna plans, discussing city life, music, or travel in rapid idiomatic puhekieli.',
+    starter: 'No morjens! Tota, me mietittiin et mentäis tänään duunin jälkeen Sompasaunaan tai syömään johonki. Tuutsä messiin?'
+  }
+];
+
+const PUHEKIELI_RULES = [
+  {
+    id: 'pronouns',
+    level: 'A1',
+    title: '1. Pronouns & Spoken Possession',
+    summary: 'In spoken Finnish, personal pronouns shorten and possessive suffixes (-ni, -si, -nsa) drop completely — "mun auto" instead of "minun autoni". Also, "se" and "ne" replace "hän" and "he" in everyday conversation without sounding rude!',
+    examples: [
+      { standard: 'minä / minun / minulla on', spoken: 'mä / mun / mulla on', english: 'I / my / I have' },
+      { standard: 'sinä / sinun / sinulla on', spoken: 'sä / sun / sulla on', english: 'you / your / you have' },
+      { standard: 'hän on / hänen autonsa', spoken: 'se on / sen auto', english: 's/he is / their car' },
+      { standard: 'he ovat / heillä on', spoken: 'ne on / niillä on', english: 'they are / they have' },
+      { standard: 'tämä / tuo / nuo', spoken: 'tää / toi / noi', english: 'this / that / those' }
+    ]
+  },
+  {
+    id: 'verbs-passive',
+    level: 'A1–A2',
+    title: '2. High-Frequency Verbs & "Me + Passive"',
+    summary: 'Common verbs drop medial consonants (olen → oon, menen → meen). Crucially, "we" ALWAYS uses the passive form ("me mennään") and "they" uses the 3rd-person singular ("ne menee").',
+    examples: [
+      { standard: 'minä olen / en ole', spoken: 'mä oon / en oo', english: 'I am / I am not' },
+      { standard: 'minä menen / tulen / näen', spoken: 'mä meen / tuun / nään', english: 'I go / come / see' },
+      { standard: 'me menemme / me menimme', spoken: 'me mennään / me mentiin', english: 'we go / we went' },
+      { standard: 'he tulevat / ihmiset sanovat', spoken: 'ne tulee / ihmiset sanoo', english: 'they come / people say' },
+      { standard: 'minä haluaisin / se olisi', spoken: 'mä haluisin / se ois', english: 'I would like / it would be' }
+    ]
+  },
+  {
+    id: 'numbers-questions',
+    level: 'A1–A2',
+    title: '3. Spoken Numbers & Fused Questions (-tsä / -ks)',
+    summary: 'Prices, times, and bus numbers shorten dramatically, and "-ko sinä" fuses directly onto the verb stem.',
+    examples: [
+      { standard: 'yksi, kaksi, viisi, kuusi', spoken: 'yks, kaks, viis, kuus', english: '1, 2, 5, 6' },
+      { standard: 'seitsemän, kahdeksan, yhdeksän', spoken: 'seiska, kasi, ysi', english: '7, 8, 9 (bus/colloquial)' },
+      { standard: 'kaksikymmentäviisi (25)', spoken: 'kakskytviis', english: 'twenty-five' },
+      { standard: 'Oletko sinä? / Tuletko sinä?', spoken: 'Ootsä? / Tuutsä?', english: 'Are you? / Are you coming?' },
+      { standard: 'Onko sinulla aikaa?', spoken: 'Onks sulla aikaa?', english: 'Do you have time?' }
+    ]
+  },
+  {
+    id: 'endings-phone',
+    level: 'B1',
+    title: '4. Dropped Endings & Phone Etiquette (Puhekieli vs. Puhelinkieli)',
+    summary: 'Tip: "Puhekieli" means Spoken Finnish, while "puhelin" means telephone! On Finnish phone calls, people combine puhekieli shortenings (-ssa → -s, -nut → -nu) with classic phone formulas.',
+    examples: [
+      { standard: 'Sanna puhelimessa, hei!', spoken: 'Sanna puhelimes, moi!', english: 'Sanna speaking (on the phone)!' },
+      { standard: 'Täällä soittaa...', spoken: 'Tääl soittaa...', english: 'This is [Name] calling...' },
+      { standard: 'Olen käynyt Helsingissä', spoken: 'Oon käyny Helsingis', english: 'I have been to Helsinki' },
+      { standard: 'kahvia / lippua / pysäkkiä', spoken: 'kahvii / lippuu / pysäkkii', english: 'Partitive -Va/-Vä stretches vowel' },
+      { standard: 'mennä katsomaan / tehdä', spoken: 'mennä kattoo / tehä', english: 'go watch (-maan → long vowel) / do' }
+    ]
+  },
+  {
+    id: 'b2-fillers',
+    level: 'B2',
+    title: '5. Native Rhythm, Fillers & Everyday Slang',
+    summary: 'Native speed comes from small rhythmic connectors ("niinku", "tota", "sillee", "kyl") and everyday Helsinki/general colloquial nouns.',
+    examples: [
+      { standard: 'tuota... / niin kuin / sillä tavalla', spoken: 'tota... / niinku / sillee', english: 'um... / like / kind of' },
+      { standard: 'kyllä / mutta siis / eikö niin?', spoken: 'kyl / mut siis / eiks nii?', english: 'honestly / I mean / right?' },
+      { standard: 'työ / asunto / ruoka', spoken: 'duuni / kämppä / safka', english: 'work / apartment / food' },
+      { standard: 'Tule mukaan! / kavereiden kanssa', spoken: 'Tuu messiin! / kavereiden kaa', english: 'Come along! / with friends' }
+    ]
+  }
+];
+
+const TRANSFORMATION_DRILLS = [
+  {
+    id: 'd1',
+    level: 'A1',
+    kirjakieli: 'Minä olen nyt kotona.',
+    puhekieli: 'Mä oon nyt kotona.',
+    english: 'I am at home now.',
+    hint: 'Shorten both minä and olen.'
+  },
+  {
+    id: 'd2',
+    level: 'A1',
+    kirjakieli: 'Ottaisin yhden kahvin mukaan, kiitos.',
+    puhekieli: 'Ottaisin yhen kahvin mukaan, kiitti.',
+    english: "I'd take one coffee to go, thanks.",
+    hint: 'Soften hd → h in yhden and use casual thanks.'
+  },
+  {
+    id: 'd3',
+    level: 'A2',
+    kirjakieli: 'Oletko sinä nähnyt minun avaimiani?',
+    puhekieli: 'Ootsä nähny mun avaimii?',
+    english: 'Have you seen my keys?',
+    hint: 'Fuse oletko sinä → ootsä, drop -t on nähnyt, and shorten minun avaimiani.'
+  },
+  {
+    id: 'd4',
+    level: 'A2',
+    kirjakieli: 'Me menemme huomenna kaupungille.',
+    puhekieli: 'Me mennään huomenna kaupungille.',
+    english: 'We are going downtown tomorrow.',
+    hint: 'Use the passive form with "me".'
+  },
+  {
+    id: 'd5',
+    level: 'B1',
+    kirjakieli: 'He ovat olleet koko päivän töissä.',
+    puhekieli: 'Ne on ollu koko päivän töis.',
+    english: 'They have been at work all day.',
+    hint: 'he ovat olleet → ne on ollu, and shorten töissä.'
+  },
+  {
+    id: 'd6',
+    level: 'B2',
+    kirjakieli: 'Tuletko sinä mukaan syömään töiden jälkeen?',
+    puhekieli: 'Tuutsä messiin syömään duunin jälkeen?',
+    english: 'Are you coming along to eat after work?',
+    hint: 'Fuse tuletko sinä → tuutsä, mukaan → messiin, töiden → duunin.'
+  }
+];
+
+/**
+ * Dual-Engine Finnish Voice Studio (v2)
+ * 1. Finnish TTS (fi-FI) with smart voice picking (Satu/Noora/Harri/Google suomi) & speed control
+ * 2. Continuous SpeechRecognition (fi-FI) with interim-transcript preservation & auto-silence commit
+ * 3. MediaRecorder + Web Audio AnalyserNode live waveform capture, self-voice shadowing playback,
+ *    and audio blob export for Gemini multimodal Finnish speech transcription when Web Speech is unavailable.
+ */
+
+let activeSession = null;
+let sequenceAborted = false;
+let cachedVoices = [];
+
+function isBrowserEnv() {
+  return typeof window !== 'undefined';
+}
+
+function isSecureMicContext() {
+  if (!isBrowserEnv()) return true;
+  return Boolean(window.isSecureContext);
+}
+
+function isSpeechSynthesisSupported() {
+  return isBrowserEnv() && 'speechSynthesis' in window;
+}
+
+function isSpeechRecognitionSupported() {
+  return (
+    isBrowserEnv() &&
+    ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
+  );
+}
+
+function isMediaRecorderSupported() {
+  return (
+    isBrowserEnv() &&
+    Boolean(navigator?.mediaDevices?.getUserMedia) &&
+    typeof window.MediaRecorder !== 'undefined'
+  );
+}
+
+function refreshVoices() {
+  if (!isSpeechSynthesisSupported()) return [];
+  const list = window.speechSynthesis.getVoices() || [];
+  if (list.length > 0) cachedVoices = list;
+  return cachedVoices;
+}
+
+if (isSpeechSynthesisSupported()) {
+  refreshVoices();
+  if (typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+  }
+}
+
+function getActiveFinnishVoiceName() {
+  const v = pickFinnishVoice();
+  return v ? v.name : 'System TTS';
+}
+
+function pickFinnishVoice() {
+  const voices = refreshVoices();
+  if (!voices.length) return null;
+
+  // Prefer natural neural/premium Finnish voices when installed
+  const preferredNames = ['Noora', 'Harri', 'Satu', 'Onni', 'Google suomi', 'Finnish'];
+  const fiVoices = voices.filter((v) => /^fi(-|_|$)/i.test(v.lang));
+  if (!fiVoices.length) return null;
+
+  for (const hint of preferredNames) {
+    const match = fiVoices.find((v) => v.name.toLowerCase().includes(hint.toLowerCase()));
+    if (match) return match;
+  }
+  return fiVoices.find((v) => v.localService) || fiVoices[0];
+}
+
+function stopFinnishAudio() {
+  sequenceAborted = true;
+  if (isSpeechSynthesisSupported()) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakFinnish(text, { rate = 1.0, onStart, onEnd } = {}) {
+  if (!isSpeechSynthesisSupported() || !text) {
+    if (onEnd) onEnd({ unsupported: true });
+    return false;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'fi-FI';
+  utterance.rate = rate;
+  const fiVoice = pickFinnishVoice();
+  if (fiVoice) utterance.voice = fiVoice;
+
+  let finished = false;
+  const finishOnce = (info = {}) => {
+    if (finished) return;
+    finished = true;
+    if (onEnd) onEnd(info);
+  };
+
+  utterance.onstart = () => {
+    if (onStart) onStart();
+  };
+  utterance.onend = () => finishOnce({ ok: true });
+  utterance.onerror = () => finishOnce({ error: true });
+
+  window.speechSynthesis.speak(utterance);
+  setTimeout(() => finishOnce({ timeout: true }), Math.max(3200, text.length * 105));
+  return true;
+}
+
+async function playDialogueSequence(turns = [], { rate = 1.0, onTurnStart, onComplete } = {}) {
+  sequenceAborted = false;
+  for (let i = 0; i < turns.length; i++) {
+    if (sequenceAborted) break;
+    if (onTurnStart) onTurnStart(i);
+    await new Promise((resolve) => {
+      const started = speakFinnish(turns[i].puhekieli, {
+        rate,
+        onEnd: () => setTimeout(resolve, 260)
+      });
+      if (!started) setTimeout(resolve, 850);
+    });
+  }
+  if (onComplete) onComplete();
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const dataUrl = String(reader.result || '');
+      const commaIdx = dataUrl.indexOf(',');
+      resolve(commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+/**
+ * Starts a unified Finnish voice capture session:
+ * - Captures real microphone audio via getUserMedia + MediaRecorder (for live waveform + voice playback + AI fallback)
+ * - Runs continuous fi-FI SpeechRecognition in parallel when supported, preserving interim words on manual stop!
+ */
+async function startVoiceSession({
+  onLevel,
+  onInterim,
+  onComplete,
+  onError,
+  silenceMs = 1900
+} = {}) {
+  stopFinnishAudio();
+  stopVoiceSession({ silent: true });
+
+  if (!isSecureMicContext()) {
+    if (onError) {
+      onError(
+        'Microphone access is disabled on file:// pages by browser security. Run "npm run open" locally (or deploy via HTTPS) for full mic access — meanwhile use the Spoken Word Tiles right below!'
+      );
+    }
+    return null;
+  }
+
+  const hasSR = isSpeechRecognitionSupported();
+  const hasMR = isMediaRecorderSupported();
+
+  if (!hasSR && !hasMR) {
+    if (onError) {
+      onError('This browser does not expose microphone APIs. Use the interactive Spoken Word Tiles or keyboard input below.');
+    }
+    return null;
+  }
+
+  const session = {
+    stopped: false,
+    finalTranscript: '',
+    interimTranscript: '',
+    srFailedCode: null,
+    audioUrl: null,
+    audioBase64: null,
+    audioMimeType: '',
+    stream: null,
+    audioCtx: null,
+    rafId: null,
+    recorder: null,
+    recognition: null,
+    silenceTimer: null,
+    chunks: []
+  };
+  activeSession = session;
+
+  const resetSilenceTimer = () => {
+    if (session.silenceTimer) clearTimeout(session.silenceTimer);
+    if ((session.finalTranscript + session.interimTranscript).trim().length > 0) {
+      session.silenceTimer = setTimeout(() => {
+        stopVoiceSession();
+      }, silenceMs);
+    }
+  };
+
+  // 1. Start real microphone stream + live waveform analyzer + MediaRecorder
+  if (hasMR) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      });
+
+      if (session.stopped) {
+        stream.getTracks().forEach((t) => t.stop());
+        return null;
+      }
+
+      session.stream = stream;
+
+      // Web Audio live level meter
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && onLevel) {
+        const ctx = new AudioCtx();
+        session.audioCtx = ctx;
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 64;
+        source.connect(analyser);
+        const bins = new Uint8Array(analyser.frequencyBinCount);
+
+        const pumpLevels = () => {
+          if (session.stopped) return;
+          analyser.getByteFrequencyData(bins);
+          // Sample 12 bars across speech frequencies
+          const bars = [];
+          for (let i = 0; i < 12; i++) {
+            const val = bins[Math.min(i + 1, bins.length - 1)] / 255;
+            bars.push(Math.max(0.08, val));
+          }
+          onLevel(bars);
+          session.rafId = requestAnimationFrame(pumpLevels);
+        };
+        pumpLevels();
+      }
+
+      const preferredTypes = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus'
+      ];
+      const chosenMime =
+        preferredTypes.find((t) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t)) ||
+        '';
+      const recorder = chosenMime
+        ? new MediaRecorder(stream, { mimeType: chosenMime })
+        : new MediaRecorder(stream);
+
+      session.audioMimeType = recorder.mimeType || chosenMime || 'audio/webm';
+      session.recorder = recorder;
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) session.chunks.push(e.data);
+      };
+
+      recorder.start(150);
+    } catch (err) {
+      const msg =
+        err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError'
+          ? 'Microphone permission is blocked for this tab/frame. Allow microphone access in your browser URL bar (or open directly via npm run open / HTTPS), or tap the Spoken Word Tiles below!'
+          : `Could not access microphone (${err?.message || 'device unavailable'}).`;
+      activeSession = null;
+      if (onError) onError(msg);
+      return null;
+    }
+  }
+
+  // 2. Start continuous Finnish SpeechRecognition in parallel if supported
+  if (hasSR) {
+    try {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const rec = new SpeechRec();
+      rec.lang = 'fi-FI';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+
+      rec.onresult = (event) => {
+        let finalChunk = '';
+        let interimChunk = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const res = event.results[i];
+          if (res.isFinal) {
+            finalChunk += res[0].transcript + ' ';
+          } else {
+            interimChunk += res[0].transcript;
+          }
+        }
+        session.finalTranscript = finalChunk.trim();
+        session.interimTranscript = interimChunk.trim();
+        const combined = [session.finalTranscript, session.interimTranscript].filter(Boolean).join(' ').trim();
+        if (combined && onInterim) onInterim(combined);
+        resetSilenceTimer();
+      };
+
+      rec.onerror = (event) => {
+        // Do NOT abort MediaRecorder if SpeechRecognition fails (e.g. Brave "network" error or Firefox)!
+        session.srFailedCode = event?.error || 'unknown';
+      };
+
+      rec.start();
+      session.recognition = rec;
+    } catch {
+      session.srFailedCode = 'init_failed';
+    }
+  }
+
+  session.finalize = async (silent = false) => {
+    if (session.stopped) return;
+    session.stopped = true;
+    if (session.silenceTimer) clearTimeout(session.silenceTimer);
+    if (session.rafId) cancelAnimationFrame(session.rafId);
+    if (session.audioCtx) {
+      try {
+        await session.audioCtx.close();
+      } catch {
+        // ignore
+      }
+    }
+
+    if (session.recognition) {
+      try {
+        session.recognition.stop();
+      } catch {
+        // ignore
+      }
+    }
+
+    let blob = null;
+    if (session.recorder && session.recorder.state !== 'inactive') {
+      await new Promise((resolve) => {
+        session.recorder.onstop = resolve;
+        try {
+          session.recorder.stop();
+        } catch {
+          resolve();
+        }
+      });
+    }
+
+    if (session.stream) {
+      session.stream.getTracks().forEach((t) => t.stop());
+    }
+
+    if (session.chunks.length > 0) {
+      blob = new Blob(session.chunks, { type: session.audioMimeType || 'audio/webm' });
+      session.audioUrl = URL.createObjectURL(blob);
+      try {
+        session.audioBase64 = await blobToBase64(blob);
+      } catch {
+        session.audioBase64 = null;
+      }
+    }
+
+    if (silent) return;
+
+    const fullTranscript = [session.finalTranscript, session.interimTranscript]
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+
+    if (onComplete) {
+      onComplete({
+        transcript: fullTranscript,
+        audioUrl: session.audioUrl,
+        audioBase64: session.audioBase64,
+        audioMimeType: session.audioMimeType,
+        srFailedCode: session.srFailedCode
+      });
+    }
+  };
+
+  return session;
+}
+
+async function stopVoiceSession({ silent = false } = {}) {
+  const current = activeSession;
+  activeSession = null;
+  if (current && typeof current.finalize === 'function') {
+    await current.finalize(silent);
+  }
+}
+
+function isVoiceSessionActive() {
+  return Boolean(activeSession && !activeSession.stopped);
+}
+
+/**
+ * Normalize Finnish spoken equivalents so valid puhekieli variations count fairly.
+ */
+const EQUIVALENT_GROUPS = [
+  ['mä', 'mää', 'mie', 'minä'],
+  ['sä', 'sää', 'sie', 'sinä'],
+  ['oon', 'olen'],
+  ['oot', 'olet'],
+  ['oo', 'ole'],
+  ['yhen', 'yhden'],
+  ['kahen', 'kahden'],
+  ['yks', 'yksi'],
+  ['kaks', 'kaksi'],
+  ['viis', 'viisi'],
+  ['kuus', 'kuusi'],
+  ['kiitti', 'kiitos'],
+  ['joo', 'juu', 'kyllä'],
+  ['tarvii', 'tarvi', 'tarvitse'],
+  ['kuittii', 'kuittia'],
+  ['pussii', 'pussia'],
+  ['viikonloppuu', 'viikonloppua'],
+  ['ollu', 'ollut'],
+  ['käyny', 'käynyt'],
+  ['nähny', 'nähnyt'],
+  ['tääl', 'täällä'],
+  ['viel', 'vielä'],
+  ['aamul', 'aamulla'],
+  ['iltapäiväl', 'iltapäivällä'],
+  ['kaa', 'kanssa'],
+  ['saunomas', 'saunomassa'],
+  ['töis', 'töissä'],
+  ['mul', 'mulla', 'minulla'],
+  ['sul', 'sulla', 'sinulla']
+];
+
+function canonicalWord(word) {
+  const clean = word.toLowerCase();
+  for (const group of EQUIVALENT_GROUPS) {
+    if (group.includes(clean)) return group[0];
+  }
+  return clean;
+}
+
+function tokenizeFinnish(str = '') {
+  return String(str)
+    .toLowerCase()
+    .replace(/[.,!?;:"'()—–-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
+ * Build shuffled Spoken Finnish Word Tiles (target puhekieli tokens + 2-3 kirjakieli decoys)
+ * so learners can rapidly assemble spoken responses even without a microphone.
+ */
+function buildSpokenTileBank(targetPuhekieli = '', kirjakieli = '') {
+  const rawWords = String(targetPuhekieli).trim().split(/\s+/).filter(Boolean);
+  const kirjaWords = String(kirjakieli)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const targetLower = new Set(rawWords.map((w) => w.toLowerCase().replace(/[.,!?]/g, '')));
+  const decoys = [];
+  for (const kw of kirjaWords) {
+    const clean = kw.toLowerCase().replace(/[.,!?]/g, '');
+    if (clean.length >= 2 && !targetLower.has(clean) && decoys.length < 3) {
+      decoys.push({ text: kw.replace(/[.,!?]/g, ''), isDecoy: true });
+      targetLower.add(clean);
+    }
+  }
+
+  const tiles = [
+    ...rawWords.map((w, idx) => ({ id: `t-${idx}`, text: w, isDecoy: false })),
+    ...decoys.map((d, idx) => ({ id: `d-${idx}`, text: d.text, isDecoy: true }))
+  ];
+
+  // Deterministic Fisher-Yates seeded by phrase length so tiles stay stable across re-renders
+  let seed = targetPuhekieli.length * 31 + 7;
+  for (let i = tiles.length - 1; i > 0; i--) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const j = seed % (i + 1);
+    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+  }
+  return tiles;
+}
+
+function evaluateSpokenMatch(spokenText = '', targetPuhekieli = '', acceptedAlternates = []) {
+  const targetTokens = tokenizeFinnish(targetPuhekieli);
+  const spokenTokens = tokenizeFinnish(spokenText);
+
+  if (spokenTokens.length === 0) {
+    return {
+      score: 0,
+      passed: false,
+      wordResults: targetTokens.map((w) => ({ word: w, matched: false })),
+      feedback: 'Tap the mic (or Spacebar) and say the Finnish line out loud!'
+    };
+  }
+
+  const spokenCanonicalSet = new Set(spokenTokens.map(canonicalWord));
+  const wordResults = targetTokens.map((targetWord) => {
+    const canonTarget = canonicalWord(targetWord);
+    return { word: targetWord, matched: spokenCanonicalSet.has(canonTarget) };
+  });
+
+  const matchedCount = wordResults.filter((r) => r.matched).length;
+  let score = Math.round((matchedCount / Math.max(1, targetTokens.length)) * 100);
+
+  const normalizedSpoken = spokenTokens.join(' ');
+  for (const alt of acceptedAlternates) {
+    if (tokenizeFinnish(alt).join(' ') === normalizedSpoken) {
+      score = Math.max(score, 95);
+    }
+  }
+
+  const usedKirjakieli = /(?<![\p{L}\p{N}])(minä|sinä|yhden|tarvitse|ollut|kanssa|minulla|sinulla)(?![\p{L}\p{N}])/iu.test(
+    spokenText
+  );
+  const passed = score >= 70;
+
+  let feedback = '';
+  if (score >= 92 && !usedKirjakieli) {
+    feedback = 'Täydellistä puhekieltä! Crisp native contractions and flow.';
+  } else if (score >= 70 && usedKirjakieli) {
+    feedback =
+      'Hyvin ymmärretty! Try swapping the textbook forms (minä → mä, yhden → yhen, ollut → ollu) for smoother spoken rhythm.';
+  } else if (score >= 70) {
+    feedback = 'Hyvin meni! Key spoken words landed cleanly.';
+  } else {
+    feedback = 'Melkein! Replay at 0.78× speed and focus on the highlighted words.';
+  }
+
+  return {
+    score,
+    passed,
+    wordResults,
+    feedback
+  };
+}
+
+const STORAGE_KEY = 'puhekieli_studio_v1';
+
+const DEFAULT_STATE = {
+  theme: 'light',
+  speechRate: 1.0,
+  showComparisons: true,
+  autoSpeakAi: true,
+  selectedLevel: 'ALL',
+  completedDialogues: [],
+  practicedTurns: {},
+  drillsSolved: [],
+  clientAuth: {
+    provider: 'gemini',
+    apiKey: ''
+  }
+};
+
+function loadProgress() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_STATE),
+      ...parsed,
+      clientAuth: {
+        ...DEFAULT_STATE.clientAuth,
+        ...(parsed.clientAuth || {})
+      }
+    };
+  } catch {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveProgress(state) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore private-browsing quota issues
+  }
+}
+
+/**
+ * Spoken Finnish (Puhekieli) AI Tutor & Offline Coaching Engine
+ * Powers free-form conversational practice across CEFR A1–B2 levels.
+ */
+
+function fiRegex(phrase) {
+  return new RegExp(`(?<![\\p{L}\\p{N}])${phrase}(?![\\p{L}\\p{N}])`, 'giu');
+}
+
+const KIRJAKIELI_PATTERNS = [
+  { regex: fiRegex('minä olen'), spoken: 'mä oon', rule: 'minä olen → mä oon (pronoun + olla contraction)' },
+  { regex: fiRegex('sinä olet'), spoken: 'sä oot', rule: 'sinä olet → sä oot' },
+  { regex: fiRegex('hän on'), spoken: 'se on', rule: 'In puhekieli, hän is almost always replaced by se for people' },
+  { regex: fiRegex('he ovat'), spoken: 'ne on', rule: 'he ovat → ne on (plural 3rd person uses singular verb form)' },
+  { regex: fiRegex('me olemme'), spoken: 'me ollaan', rule: 'me + standard 1st plural → me + passive (me ollaan)' },
+  { regex: fiRegex('me menemme'), spoken: 'me mennään', rule: 'me menemme → me mennään (passive used for "we")' },
+  { regex: fiRegex('me tulemme'), spoken: 'me tullaan', rule: 'me tulemme → me tullaan (passive used for "we")' },
+  { regex: fiRegex('minä menen'), spoken: 'mä meen', rule: 'minä menen → mä meen (medial consonant drop + vowel lengthening)' },
+  { regex: fiRegex('minä tulen'), spoken: 'mä tuun', rule: 'minä tulen → mä tuun' },
+  { regex: fiRegex('minä haluaisin'), spoken: 'mä haluisin / mä ottaisin', rule: 'minä haluaisin → mä haluisin (or "ottaisin" when ordering)' },
+  { regex: fiRegex('haluaisin'), spoken: 'haluisin / ottaisin', rule: 'haluaisin → haluisin (diphthong reduction in spoken conditionals)' },
+  { regex: fiRegex('minulla on'), spoken: 'mulla on', rule: 'minulla on → mulla on (-lla possession shortening)' },
+  { regex: fiRegex('sinulla on'), spoken: 'sulla on', rule: 'sinulla on → sulla on' },
+  { regex: fiRegex('oletko sinä'), spoken: 'ootsä', rule: 'oletko sinä → ootsä (question clitic + sä fusion)' },
+  { regex: fiRegex('voitko sinä'), spoken: 'voitsä', rule: 'voitko sinä → voitsä' },
+  { regex: fiRegex('onko sinulla'), spoken: 'onks sulla', rule: 'onko sinulla → onks sulla (-ko → -ks before vowels/s)' },
+  { regex: fiRegex('minä'), spoken: 'mä', rule: 'minä → mä (most common spoken 1st-person pronoun)' },
+  { regex: fiRegex('sinä'), spoken: 'sä', rule: 'sinä → sä' },
+  { regex: fiRegex('minun'), spoken: 'mun', rule: 'minun → mun (genitive pronoun shortening)' },
+  { regex: fiRegex('sinun'), spoken: 'sun', rule: 'sinun → sun' },
+  { regex: fiRegex('unohdin'), spoken: 'unohin', rule: 'unohdin → unohin (hd → h softening)' },
+  { regex: fiRegex('yhden'), spoken: 'yhen', rule: 'yhden → yhen (hd → h cluster simplification)' },
+  { regex: fiRegex('kahden'), spoken: 'kahen', rule: 'kahden → kahen (hd → h)' },
+  { regex: fiRegex('yksi'), spoken: 'yks', rule: 'yksi → yks (final -i drop in numerals)' },
+  { regex: fiRegex('kaksi'), spoken: 'kaks', rule: 'kaksi → kaks' },
+  { regex: fiRegex('viisi'), spoken: 'viis', rule: 'viisi → viis' },
+  { regex: fiRegex('kuusi'), spoken: 'kuus', rule: 'kuusi → kuus' },
+  { regex: fiRegex('anteeksi'), spoken: 'sori / anteeks', rule: 'anteeksi → anteeks (or casual "sori")' },
+  { regex: fiRegex('kiitos paljon'), spoken: 'kiitti paljon / kiitoksii', rule: 'kiitos → kiitti in everyday casual speech' }
+];
+
+/**
+ * Inspect learner input and detect textbook kirjakieli forms that can sound more natural in puhekieli.
+ */
+function analyzeLearnerPuhekieli(text = '') {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) {
+    return {
+      isNatural: true,
+      naturalRewrite: '',
+      note: 'Rohkeasti vaan — sano tai kirjoita jotain suomeksi! (Go ahead and say or type something in Finnish!)',
+      tips: []
+    };
+  }
+
+  let rewritten = trimmed;
+  const tips = [];
+
+  for (const item of KIRJAKIELI_PATTERNS) {
+    if (item.regex.test(rewritten)) {
+      tips.push(item.rule);
+      const primarySpoken = item.spoken.split(' / ')[0];
+      rewritten = rewritten.replace(item.regex, (match) => {
+        const isCap = match[0] === match[0].toUpperCase() && match[0] !== match[0].toLowerCase();
+        return isCap ? primarySpoken.charAt(0).toUpperCase() + primarySpoken.slice(1) : primarySpoken;
+      });
+    }
+    item.regex.lastIndex = 0;
+  }
+
+  // Also check -ssa/-ssä inessive or -nut/-nyt past participle in multi-syllable words
+  if (/\b\w{4,}ut\b/i.test(rewritten) && /\b(ollut|mennyt|tullut|nähnyt|käynyt|tehnyt|sanonut)\b/i.test(rewritten)) {
+    tips.push('Past participles drop final -t in puhekieli: ollut → ollu, käynyt → käyny, nähnyt → nähny');
+    rewritten = rewritten
+      .replace(/\bollut\b/gi, 'ollu')
+      .replace(/\bmennyt\b/gi, 'menny')
+      .replace(/\btullut\b/gi, 'tullu')
+      .replace(/\bnähnyt\b/gi, 'nähny')
+      .replace(/\bkäynyt\b/gi, 'käyny')
+      .replace(/\btehnyt\b/gi, 'tehny')
+      .replace(/\bsanonut\b/gi, 'sanonu');
+  }
+
+  if (tips.length === 0) {
+    return {
+      isNatural: true,
+      naturalRewrite: trimmed,
+      note: 'Kuulostaa tosi luontevalta puhekieleltä! Your phrasing already uses natural spoken Finnish rhythm.',
+      tips: []
+    };
+  }
+
+  return {
+    isNatural: false,
+    naturalRewrite: rewritten,
+    note: `Your Finnish is clear and grammatical, and in everyday spoken Finnish natives shorten it like: "${rewritten}".`,
+    tips: tips.slice(0, 3)
+  };
+}
+
+function buildSystemPrompt({ level = 'A2', persona = {} }) {
+  const levelGuide = {
+    A1: 'Use short, clear everyday Helsinki puhekieli (mä/sä, oon/oot, yks/kaks, moi, kiitti, joo, ei oo). Keep sentences 4-9 words.',
+    A2: 'Use natural everyday puhekieli (mulla on, mä meen, otatsä, yhen, kortil vai käteisel, me mennään). Keep pace warm and supportive.',
+    B1: 'Use authentic conversational puhekieli including phone/workplace phrasing, dropped final -t in participles (oon käyny, ootsä nähny), inessive shortenings (Helsingis, töis), and mild particles (kyl, ihan, varmaan).',
+    B2: 'Use idiomatic fast native Helsinki/general puhekieli with natural discourse particles (niinku, tota, sillee, mut siis, eiks nii), colloquial vocabulary (duuni, safka, kämppä, meininki), and rapid contractions.'
+  };
+
+  return `You are "${persona.name || 'Aleksi'}", ${persona.role || 'a friendly native Finnish speaker in Helsinki'}.
+Scenario context: ${persona.context || 'Casual everyday spoken Finnish conversation.'}
+Learner target CEFR level: ${level}.
+Style instructions: ${levelGuide[level] || levelGuide.A2}
+
+Your goal is to hold an engaging, realistic spoken Finnish (puhekieli) roleplay conversation with the learner AND coach their puhekieli gently.
+Respond ONLY with valid JSON matching this exact schema:
+{
+  "puhekieli": "Your in-character reply in natural spoken Finnish (puhekieli) appropriate for ${level}",
+  "kirjakieli": "The standard written Finnish (kirjakieli) equivalent of your reply",
+  "english": "Natural English translation of your reply",
+  "transformations": [
+    { "spoken": "short spoken form from your reply", "standard": "kirjakieli equivalent", "rule": "brief 3-8 word explanation" }
+  ],
+  "feedback": {
+    "isNatural": true,
+    "naturalRewrite": "How a native Finn would naturally say the learner's last message in puhekieli (empty string if conversation start)",
+    "note": "1-2 concise sentences in English praising their puhekieli or explaining how to make their last message sound more natural in spoken Finnish (or correcting meaning gently)"
+  },
+  "suggestedReplies": [
+    {
+      "puhekieli": "Natural spoken Finnish response option 1 the learner could say next",
+      "kirjakieli": "Standard Finnish equivalent",
+      "english": "English meaning"
+    },
+    {
+      "puhekieli": "Natural spoken Finnish response option 2",
+      "kirjakieli": "Standard Finnish equivalent",
+      "english": "English meaning"
+    }
+  ]
+}`;
+}
+
+const OFFLINE_PERSONA_FLOWS = {
+  cafe: [
+    {
+      puhekieli: 'Moikka! Mitäs sulle saisi olla tänään? Meil on just tullu tuoreita korvapuusteja uunista.',
+      kirjakieli: 'Hei! Mitä sinulle saisi olla tänään? Meille on juuri tullut tuoreita korvapuusteja uunista.',
+      english: 'Hi there! What can I get for you today? We just got fresh cinnamon buns out of the oven.',
+      transformations: [
+        { spoken: 'sulle', standard: 'sinulle', rule: 'Allative pronoun shortening' },
+        { spoken: 'meil on tullu', standard: 'meille on tullut', rule: 'Case ending & participle -t drop' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Moi! Mä ottaisin yhen kauracappuccinon ja korvapuustin.',
+          kirjakieli: 'Hei! Minä ottaisin yhden kauracappuccinon ja korvapuustin.',
+          english: "Hi! I'd take one oat cappuccino and a cinnamon bun."
+        },
+        {
+          puhekieli: 'Onks teillä kauramaitoo? Yks suodatinkahvi mukaan, kiitti.',
+          kirjakieli: 'Onko teillä kauramaitoa? Yksi suodatinkahvi mukaan, kiitos.',
+          english: 'Do you have oat milk? One filter coffee to go, thanks.'
+        }
+      ]
+    },
+    {
+      puhekieli: 'Joo totta kai! Otatsä tän ihan paikan päällä vai laitanks mä mukaan?',
+      kirjakieli: 'Kyllä, totta kai! Otatko sinä tämän paikan päällä vai laitanko minä mukaan?',
+      english: 'Yeah of course! Are you having this here or should I pack it to go?',
+      transformations: [
+        { spoken: 'Otatsä', standard: 'Otatko sinä', rule: 'Question -ko + sä fusion' },
+        { spoken: 'laitanks mä', standard: 'laitanko minä', rule: '-ko → -ks before mä' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Mä juon ihan täällä. Paljon se tekee?',
+          kirjakieli: 'Minä juon täällä. Paljonko se maksaa?',
+          english: "I'll drink it right here. How much does that come to?"
+        },
+        {
+          puhekieli: 'Laita mukaan vaan, mulla on vähän kiire töihin.',
+          kirjakieli: 'Laita mukaan vain, minulla on vähän kiire töihin.',
+          english: "Just make it to go, I'm in a bit of a hurry for work."
+        }
+      ]
+    },
+    {
+      puhekieli: 'Se ois sit kuus viiskyt. Maksatsä kortilla? Kuittii ei varmaan tarvii?',
+      kirjakieli: 'Se olisi sitten kuusi euroa viisikymmentä senttiä. Maksatko sinä kortilla? Kuittia ei varmaan tarvitse?',
+      english: 'That would be 6.50 then. Paying by card? Probably no need for the receipt?',
+      transformations: [
+        { spoken: 'Se ois kuus viiskyt', standard: 'Se olisi 6,50 €', rule: 'olisi → ois + spoken numbers' },
+        { spoken: 'Kuittii ei tarvii', standard: 'Kuittia ei tarvitse', rule: 'Partitive assimilation (-ia → -ii)' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Joo kortilla. Ei tarvii kuittii, kiitti paljon ja mukavaa päivää!',
+          kirjakieli: 'Kyllä, kortilla. En tarvitse kuittia, kiitos paljon ja mukavaa päivää!',
+          english: 'Yeah by card. No receipt needed, thanks a lot and have a nice day!'
+        },
+        {
+          puhekieli: 'Joo lähimaksulla. Mä voisin kyl ottaa kuitin, kiitti!',
+          kirjakieli: 'Kyllä, lähimaksulla. Minä voisin kyllä ottaa kuitin, kiitos!',
+          english: 'Yeah contactless. I could actually take the receipt, thanks!'
+        }
+      ]
+    }
+  ],
+  phone: [
+    {
+      puhekieli: 'Huoltoyhtiö Virtanen puhelimes, moi! Miten mä voin auttaa?',
+      kirjakieli: 'Huoltoyhtiö Virtanen puhelimessa, hei! Miten minä voin auttaa?',
+      english: 'Maintenance company, Virtanen speaking, hi! How can I help?',
+      transformations: [
+        { spoken: 'puhelimes', standard: 'puhelimessa', rule: 'Inessive -ssa → -s on phone calls' },
+        { spoken: 'mä', standard: 'minä', rule: 'Spoken 1st-person pronoun' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Moi, tääl soittaa asukas Kalliosta. Mun asunnon patteri on ihan kylmä.',
+          kirjakieli: 'Hei, täällä soittaa asukas Kalliosta. Minun asuntoni patteri on aivan kylmä.',
+          english: 'Hi, a resident from Kallio calling here. My apartment radiator is completely cold.'
+        },
+        {
+          puhekieli: 'Moikka! Mä unohin mun avaimet kotiin, pystytsä tulee avaamaan oven?',
+          kirjakieli: 'Hei! Minä unohdin avaimeni kotiin, pystytkö sinä tulemaan avaamaan oven?',
+          english: 'Hi! I forgot my keys inside, can you come open the door?'
+        }
+      ]
+    },
+    {
+      puhekieli: 'Ai jaa, selvä juttu! Mikäs sun osoite ja rapun kirjain olikaan? Ootsä nyt ite kotona?',
+      kirjakieli: 'Vai niin, selvä asia! Mikä sinun osoitteesi ja rapun kirjain olikaan? Oletko sinä nyt itse kotona?',
+      english: 'Oh right, got it! What was your address and stairwell letter again? Are you home yourself right now?',
+      transformations: [
+        { spoken: 'sun osoite', standard: 'sinun osoitteesi', rule: 'sun + no possessive suffix needed' },
+        { spoken: 'Ootsä ite', standard: 'Oletko sinä itse', rule: 'itse → ite in everyday speech' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Vaasankatu 14 B, kolmas kerros. Joo mä oon koko iltapäivän kotona.',
+          kirjakieli: 'Vaasankatu 14 B, kolmas kerros. Kyllä, minä olen koko iltapäivän kotona.',
+          english: "Vaasankatu 14 B, third floor. Yeah I'm home all afternoon."
+        },
+        {
+          puhekieli: 'Mä tuun kotiin vast neljältä, käyks sulle sen jälkeen?',
+          kirjakieli: 'Minä tulen kotiin vasta neljältä, käykö sinulle sen jälkeen?',
+          english: "I won't get home until four, does after that work for you?"
+        }
+      ]
+    },
+    {
+      puhekieli: 'Jees, mä laitan ton ylös! Meidän huoltomies poikkee siellä puolen tunnin päästä. Mä soitan sulle viel ku hän on alaovella.',
+      kirjakieli: 'Selvä, minä kirjoitan tuon muistiin! Meidän huoltomiehemme käy siellä puolen tunnin kuluttua. Minä soitan sinulle vielä, kun hän on alaovella.',
+      english: "Great, I'll jot that down! Our maintenance tech will swing by in half an hour. I'll give you a quick ring when they're downstairs.",
+      transformations: [
+        { spoken: 'ton ylös', standard: 'tuon muistiin', rule: 'tuon → ton demonstrative shortening' },
+        { spoken: 'viel ku', standard: 'vielä kun', rule: 'unstressed final vowel/n drop' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Mahtavaa, kiitti tosi paljon avusta! Nähään kohta.',
+          kirjakieli: 'Mahtavaa, kiitos oikein paljon avusta! Nähdään pian.',
+          english: 'Awesome, thanks so much for the help! See you soon.'
+        }
+      ]
+    }
+  ],
+  workplace: [
+    {
+      puhekieli: 'Hei, otatsä kahvii? Miten sun viikonloppu meni — teitsä mitään kivaa?',
+      kirjakieli: 'Hei, otatko sinä kahvia? Miten sinun viikonloppusi meni — teitkö sinä mitään kivaa?',
+      english: 'Hey, are you grabbing coffee? How did your weekend go — did you do anything fun?',
+      transformations: [
+        { spoken: 'otatsä kahvii', standard: 'otatko sinä kahvia', rule: '-ko+sä & -ia → -ii assimilation' },
+        { spoken: 'teitsä', standard: 'teitkö sinä', rule: 'past tense question + sä fusion' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Joo mielellään! Mä kävin vaan saunas ja olin kavereiden kaa.',
+          kirjakieli: 'Kyllä, mielellään! Minä kävin vain saunassa ja olin kavereiden kanssa.',
+          english: 'Yeah gladly! I just went to sauna and hung out with friends.'
+        },
+        {
+          puhekieli: 'Kiitti, mä join jo yhen kupin! Viikonloppu meni ihan rauhas kotona.',
+          kirjakieli: 'Kiitos, minä join jo yhden kupin! Viikonloppu meni aivan rauhassa kotona.',
+          english: 'Thanks, I already had a cup! The weekend went super peacefully at home.'
+        }
+      ]
+    },
+    {
+      puhekieli: 'Kuulostaa kyl ihan täydelliseltä! Ootsä muuten ehtiny kattoo sitä iltapäivän palaverin esitystä?',
+      kirjakieli: 'Kuulostaa kyllä aivan täydelliseltä! Oletko sinä muuten ehtinyt katsoa sitä iltapäivän palaverin esitystä?',
+      english: 'Sounds honestly totally perfect! By the way, have you had time to look at that presentation for the afternoon meeting?',
+      transformations: [
+        { spoken: 'ehtiny kattoo', standard: 'ehtinyt katsoa', rule: '-nyt → -ny & -oa → -oo infinitive' },
+        { spoken: 'kyl', standard: 'kyllä', rule: 'Emphasis particle shortening' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Joo mä katoin sen läpi aamulla, näytti tosi hyvältä!',
+          kirjakieli: 'Kyllä, minä katsoin sen läpi aamulla, näytti todella hyvältä!',
+          english: 'Yeah I looked through it this morning, looked really good!'
+        },
+        {
+          puhekieli: 'En oo viel ehtiny, mut mä tsekkaan sen ihan kohta ennen lounasta.',
+          kirjakieli: 'En ole vielä ehtinyt, mutta minä tarkistan sen aivan pian ennen lounasta.',
+          english: "I haven't had a chance yet, but I'll check it right before lunch."
+        }
+      ]
+    }
+  ],
+  friends: [
+    {
+      puhekieli: 'No moikka! Tota, me mietittiin et mentäis tänään töiden jälkeen syömään johonki Kalliossa. Tuutsä messiin?',
+      kirjakieli: 'No hei! Tuota, me mietimme, että menisimme tänään töiden jälkeen syömään johonkin Kalliossa. Tuletko sinä mukaan?',
+      english: 'Hey there! Um, we were thinking of going out to eat somewhere in Kallio after work today. Are you in?',
+      transformations: [
+        { spoken: 'me mietittiin et mentäis', standard: 'me mietimme, että menisimme', rule: 'Spoken passive + conditional -isi → -is' },
+        { spoken: 'Tuutsä messiin', standard: 'Tuletko sinä mukaan', rule: 'messiin = colloquial "along / in"' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Joo todellaki tuun! Monelta te meinaatte nähä?',
+          kirjakieli: 'Kyllä, todellakin tulen! Mihin aikaan te aiotte nähdä?',
+          english: "Yeah I'm definitely coming! What time are you planning to meet?"
+        },
+        {
+          puhekieli: 'Ai hitsi, mä en kyl pääse tänään ku mulla on treenit kuudelta.',
+          kirjakieli: 'Voi harmi, minä en kyllä pääse tänään, koska minulla on harjoitukset kuudelta.',
+          english: "Aw shoot, I actually can't make it today cause I have workout at six."
+        }
+      ]
+    },
+    {
+      puhekieli: 'Ajateltiin niinku sillee puol kuuden maissa Sörnäisten metron luona. Siin on se uus nepalilainen mesta mist kaikki puhuu, eiks nii?',
+      kirjakieli: 'Ajattelimme suunnilleen puoli kuuden aikoihin Sörnäisten metron luona. Siinä on se uusi nepalilainen paikka, josta kaikki puhuvat, eikö niin?',
+      english: 'We were thinking like around 5:30 near Sörnäinen metro. There’s that new Nepalese spot everyone talks about, right?',
+      transformations: [
+        { spoken: 'niinku sillee', standard: '(discourse fillers)', rule: 'Natural B2 spoken fillers ("like, sort of")' },
+        { spoken: 'mesta mist kaikki puhuu', standard: 'paikka, josta kaikki puhuvat', rule: 'mesta (slang) + singular verb for plural' }
+      ],
+      suggestedReplies: [
+        {
+          puhekieli: 'Joo mä oon kuullu siitä! Puol kuus sopii mulle tosi hyvin, nähään siel!',
+          kirjakieli: 'Kyllä, minä olen kuullut siitä! Puoli kuusi sopii minulle todella hyvin, nähdään siellä!',
+          english: "Yeah I've heard of it! 5:30 works great for me, see you there!"
+        }
+      ]
+    }
+  ]
+};
+
+function generateFallbackReply({ messages = [], personaId = 'cafe', level = 'A2' }) {
+  const flow = OFFLINE_PERSONA_FLOWS[personaId] || OFFLINE_PERSONA_FLOWS.cafe;
+  const userMessages = messages.filter((m) => m.role === 'user');
+  const lastUserText = userMessages.length > 0 ? userMessages[userMessages.length - 1].content : '';
+  const stepIndex = Math.min(userMessages.length, flow.length - 1);
+  const template = flow[stepIndex];
+  const feedback = lastUserText
+    ? analyzeLearnerPuhekieli(lastUserText)
+    : {
+        isNatural: true,
+        naturalRewrite: '',
+        note: `Start speaking or typing in Finnish! Target level: ${level}.`,
+        tips: []
+      };
+
+  return {
+    puhekieli: template.puhekieli,
+    kirjakieli: template.kirjakieli,
+    english: template.english,
+    transformations: template.transformations,
+    feedback,
+    suggestedReplies: template.suggestedReplies,
+    mode: 'offline_tutor'
+  };
+}
+
+function safeExtractJson(rawText) {
+  if (!rawText) throw new Error('Empty response from AI model');
+  const cleaned = rawText.trim().replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+  return JSON.parse(cleaned);
+}
+
+async function callGeminiTutor({ apiKey, model = 'gemini-2.5-flash', messages = [], level = 'A2', persona = {} }) {
+  const systemInstruction = buildSystemPrompt({ level, persona });
+  const contents = messages.length > 0
+    ? messages.map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: String(m.content || '') }]
+      }))
+    : [
+        {
+          role: 'user',
+          parts: [{ text: 'Aloitetaan keskustelu! Sano ensimmäinen vuorosi luontevalla suomen puhekielellä.' }]
+        }
+      ];
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents,
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gemini API HTTP ${res.status}: ${errText.slice(0, 240)}`);
+  }
+
+  const data = await res.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const parsed = safeExtractJson(rawText);
+  return { ...parsed, mode: 'gemini' };
+}
+
+async function callOpenAITutor({ apiKey, model = 'gpt-4o-mini', messages = [], level = 'A2', persona = {} }) {
+  const systemInstruction = buildSystemPrompt({ level, persona });
+  const chatMessages = [
+    { role: 'system', content: systemInstruction },
+    ...(messages.length > 0
+      ? messages.map((m) => ({
+          role: m.role === 'assistant' ? 'assistant' : 'user',
+          content: String(m.content || '')
+        }))
+      : [{ role: 'user', content: 'Aloitetaan keskustelu! Sano ensimmäinen vuorosi luontevalla suomen puhekielellä.' }])
+  ];
+
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model,
+      messages: chatMessages,
+      temperature: 0.7,
+      response_format: { type: 'json_object' }
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`OpenAI API HTTP ${res.status}: ${errText.slice(0, 240)}`);
+  }
+
+  const data = await res.json();
+  const rawText = data?.choices?.[0]?.message?.content;
+  const parsed = safeExtractJson(rawText);
+  return { ...parsed, mode: 'openai' };
+}
+
+/**
+ * Transcribes spoken Finnish audio clips (MediaRecorder WebM/MP4/OGG) via Gemini 2.5 Flash
+ * so voice speaking practice works in browsers without Web Speech API (Safari, Firefox, Brave).
+ */
+async function transcribeFinnishAudioWithGemini({
+  apiKey,
+  model = 'gemini-2.5-flash',
+  audioBase64,
+  mimeType = 'audio/webm'
+}) {
+  const cleanMime = String(mimeType || 'audio/webm').split(';')[0].trim() || 'audio/webm';
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: 'Transcribe the spoken Finnish audio verbatim, preserving natural spoken Finnish (puhekieli) contractions such as mä, sä, oon, yhen, kiitti, tääl, ollu. Return JSON: {"transcript": "..."}'
+            },
+            {
+              inlineData: {
+                mimeType: cleanMime,
+                data: audioBase64
+              }
+            }
+          ]
+        }
+      ],
+      generationConfig: {
+        temperature: 0.1,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gemini audio HTTP ${res.status}: ${errText.slice(0, 200)}`);
+  }
+
+  const data = await res.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const parsed = safeExtractJson(rawText);
+  return { transcript: String(parsed?.transcript || '').trim() };
+}
+
+
+async function runStandaloneChat({ level, persona, messages, clientAuth }) {
+  if (clientAuth?.apiKey && clientAuth.provider === 'gemini') {
+    try {
+      return await callGeminiTutor({ apiKey: clientAuth.apiKey, messages, level, persona });
+    } catch (err) {
+      const fb = generateFallbackReply({ messages, personaId: persona.id || 'cafe', level });
+      return { ...fb, aiWarning: 'Gemini API error (' + err.message + '). Using built-in Puhekieli tutor.' };
+    }
+  }
+  if (clientAuth?.apiKey && clientAuth.provider === 'openai') {
+    try {
+      return await callOpenAITutor({ apiKey: clientAuth.apiKey, messages, level, persona });
+    } catch (err) {
+      const fb = generateFallbackReply({ messages, personaId: persona.id || 'cafe', level });
+      return { ...fb, aiWarning: 'OpenAI API error (' + err.message + '). Using built-in Puhekieli tutor.' };
+    }
+  }
+  return generateFallbackReply({ messages, personaId: persona.id || 'cafe', level });
+}
+
+
+
+
+
+const state = loadProgress();
+
+let activeTab = 'dialogues';
+let selectedDialogueId = DIALOGUES[0].id;
+let stageMode = 'interactive'; // 'interactive' | 'script'
+let currentTurnIndex = 0;
+let memoryBlur = false;
+let showTileBuilder = false;
+let selectedTileIds = [];
+
+let activeAudioTurn = -1;
+let isPlayingSequence = false;
+let activeRecordingKey = null;
+let lastRecordedAudioUrls = {}; // turnKey -> objectURL
+let liveMicStatusText = '';
+
+// AI Chat Runtime State
+let serverHealth = { aiConfigured: false, provider: 'offline', model: '' };
+let selectedPersona = AI_PERSONAS[0];
+let customScenarioText = '';
+let aiLevel = 'A2';
+let aiMessages = [];
+let aiSuggestedReplies = [];
+let aiIsLoading = false;
+let aiMicRecording = false;
+
+// Quick Drill State
+let currentDrillIndex = 0;
+let lastDrillResult = null;
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getInitials(speaker = '') {
+  const clean = speaker.replace(/\(.*?\)/g, '').trim();
+  return clean.slice(0, 2).toUpperCase() || 'FI';
+}
+
+function getCurrentDialogue() {
+  return DIALOGUES.find((d) => d.id === selectedDialogueId) || DIALOGUES[0];
+}
+
+/**
+ * In Interactive Mode, automatically focus the first learner turn (showing the preceding partner prompt right above it!)
+ */
+function pickInitialInteractiveTurn(dialogue) {
+  if (!dialogue?.turns?.length) return 0;
+  if (dialogue.turns[0].isLearner) return 0;
+  if (dialogue.turns.length > 1 && dialogue.turns[1].isLearner) return 1;
+  return 0;
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const btn = document.getElementById('btn-theme-toggle');
+  if (btn) {
+    btn.textContent = state.theme === 'dark' ? 'Päivä (Light)' : 'Kaamos (Dark)';
+  }
+}
+
+function updateTopStats() {
+  const doneEl = document.getElementById('stat-scenarios-done');
+  const linesEl = document.getElementById('stat-lines-practiced');
+  if (doneEl) doneEl.textContent = String(state.completedDialogues.length);
+  if (linesEl) linesEl.textContent = String(Object.keys(state.practicedTurns).length);
+}
+
+/* ===========================
+   TRANSCRIPTION HELPER (Gemini Multimodal Audio Fallback)
+   =========================== */
+async function transcribeFinnishAudioBlob({ audioBase64, audioMimeType }) {
+  if (!audioBase64 || !state.clientAuth?.apiKey || state.clientAuth.provider !== 'gemini') return '';
+  try {
+    const res = await transcribeFinnishAudioWithGemini({
+      apiKey: state.clientAuth.apiKey,
+      audioBase64,
+      mimeType: audioMimeType || 'audio/webm'
+    });
+    return String(res.transcript || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/* ===========================
+   TAB SWITCHING
+   =========================== */
+function switchTab(tabName) {
+  stopFinnishAudio();
+  stopVoiceSession({ silent: true });
+  activeRecordingKey = null;
+  aiMicRecording = false;
+  activeTab = tabName;
+
+  for (const t of ['dialogues', 'ai', 'rules']) {
+    const tabBtn = document.getElementById(`tab-${t}`);
+    const panel = document.getElementById(`panel-${t}`);
+    const isCurrent = t === tabName;
+    if (tabBtn) tabBtn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    if (panel) panel.hidden = !isCurrent;
+  }
+
+  if (tabName === 'ai' && aiMessages.length === 0) {
+    initAiConversation();
+  }
+}
+
+/* ===========================
+   MODE 1: INTERACTIVE SPEAKING STAGE
+   =========================== */
+function getFilteredDialogues() {
+  if (state.selectedLevel === 'ALL') return DIALOGUES;
+  return DIALOGUES.filter((d) => d.level === state.selectedLevel);
+}
+
+function renderLevelPills() {
+  document.querySelectorAll('#dialogue-level-pills .level-pill').forEach((pill) => {
+    const lvl = pill.getAttribute('data-level');
+    pill.classList.toggle('is-active', lvl === state.selectedLevel);
+  });
+}
+
+function selectScenario(id, { autoSpeakPartner = false } = {}) {
+  stopFinnishAudio();
+  stopVoiceSession({ silent: true });
+  activeRecordingKey = null;
+  isPlayingSequence = false;
+  selectedTileIds = [];
+  liveMicStatusText = '';
+  selectedDialogueId = id;
+  const dialogue = getCurrentDialogue();
+  currentTurnIndex = pickInitialInteractiveTurn(dialogue);
+  renderScenarioSidebar();
+  renderDialogueStage();
+
+  if (autoSpeakPartner) {
+    const promptIdx = currentTurnIndex > 0 && !dialogue.turns[currentTurnIndex - 1].isLearner
+      ? currentTurnIndex - 1
+      : currentTurnIndex;
+    if (!dialogue.turns[promptIdx]?.isLearner) {
+      speakFinnish(dialogue.turns[promptIdx].puhekieli, { rate: state.speechRate });
+    }
+  }
+}
+
+function renderScenarioSidebar() {
+  const listEl = document.getElementById('scenario-list');
+  if (!listEl) return;
+
+  const filtered = getFilteredDialogues();
+  if (!filtered.some((d) => d.id === selectedDialogueId) && filtered.length > 0) {
+    selectedDialogueId = filtered[0].id;
+    currentTurnIndex = pickInitialInteractiveTurn(filtered[0]);
+  }
+
+  listEl.innerHTML = filtered
+    .map((d) => {
+      const isSelected = d.id === selectedDialogueId;
+      const isDone = state.completedDialogues.includes(d.id);
+      const learnerTotal = d.turns.filter((t) => t.isLearner).length;
+      const learnerDone = d.turns.filter(
+        (t, idx) => t.isLearner && state.practicedTurns[`${d.id}:${idx}`]?.passed
+      ).length;
+
+      return `
+        <button
+          id="scenario-btn-${escapeHtml(d.id)}"
+          type="button"
+          class="scenario-item ${isSelected ? 'is-selected' : ''}"
+          data-scenario-id="${escapeHtml(d.id)}"
+        >
+          <div class="scenario-item-top">
+            <span class="cefr-tag">${escapeHtml(d.level)}</span>
+            <span class="category-label">${escapeHtml(d.category)} · ${isDone ? '✓ Mastered' : `${learnerDone}/${learnerTotal}`}</span>
+          </div>
+          <h3 class="scenario-item-title">${escapeHtml(d.title)}</h3>
+          <p class="scenario-item-sub">${escapeHtml(d.subtitle)}</p>
+        </button>
+      `;
+    })
+    .join('');
+
+  listEl.querySelectorAll('.scenario-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectScenario(btn.getAttribute('data-scenario-id'), { autoSpeakPartner: true });
+    });
+  });
+}
+
+function checkAndMarkDialogueCompletion(dialogue) {
+  const learnerIndices = dialogue.turns
+    .map((t, idx) => (t.isLearner ? idx : -1))
+    .filter((idx) => idx !== -1);
+
+  const allPracticed = learnerIndices.every((idx) => state.practicedTurns[`${dialogue.id}:${idx}`]?.passed);
+
+  if (allPracticed && !state.completedDialogues.includes(dialogue.id)) {
+    state.completedDialogues.push(dialogue.id);
+    saveProgress(state);
+    updateTopStats();
+    renderScenarioSidebar();
+  }
+}
+
+function stepExchange(delta) {
+  const dialogue = getCurrentDialogue();
+  stopFinnishAudio();
+  stopVoiceSession({ silent: true });
+  activeRecordingKey = null;
+  selectedTileIds = [];
+  liveMicStatusText = '';
+
+  // Jump cleanly between exchanges so every click lands on an actionable turn
+  let next = currentTurnIndex + delta;
+  if (delta > 0 && next < dialogue.turns.length - 1 && !dialogue.turns[next].isLearner && dialogue.turns[next + 1].isLearner) {
+    next = next + 1;
+  } else if (delta < 0 && next > 0 && !dialogue.turns[next].isLearner && dialogue.turns[next - 1]?.isLearner) {
+    next = next - 1;
+  }
+
+  currentTurnIndex = Math.max(0, Math.min(dialogue.turns.length - 1, next));
+  renderDialogueStage();
+
+  // Auto-play the partner prompt leading into this turn!
+  const partnerIdx =
+    dialogue.turns[currentTurnIndex].isLearner &&
+    currentTurnIndex > 0 &&
+    !dialogue.turns[currentTurnIndex - 1].isLearner
+      ? currentTurnIndex - 1
+      : !dialogue.turns[currentTurnIndex].isLearner
+      ? currentTurnIndex
+      : -1;
+
+  if (partnerIdx >= 0) {
+    speakFinnish(dialogue.turns[partnerIdx].puhekieli, { rate: state.speechRate });
+  }
+}
+
+function renderWaveformBarsHtml(prefix) {
+  return Array.from({ length: 12 })
+    .map((_, i) => `<span id="${prefix}-bar-${i}" class="wave-bar"></span>`)
+    .join('');
+}
+
+function updateWaveformBars(prefix, levels = []) {
+  for (let i = 0; i < 12; i++) {
+    const el = document.getElementById(`${prefix}-bar-${i}`);
+    if (el) {
+      const pct = Math.round(Math.min(1, Math.max(0.12, levels[i] || 0.15)) * 100);
+      el.style.height = `${pct}%`;
+    }
+  }
+}
+
+function renderComparisonAndChips(turn) {
+  if (!state.showComparisons) return '';
+  const chips = (turn.transformations || [])
+    .map(
+      (tr) => `
+      <span class="transform-chip">
+        <code>${escapeHtml(tr.standard)} → ${escapeHtml(tr.spoken)}</code>
+        <span>${escapeHtml(tr.rule)}</span>
+      </span>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="line-comparison">
+      <p class="line-kirjakieli"><span class="register-label">Kirjakieli</span>${escapeHtml(turn.kirjakieli)}</p>
+      <p class="line-english"><span class="register-label">English</span>${escapeHtml(turn.english)}</p>
+    </div>
+    ${chips ? `<div class="chip-list">${chips}</div>` : ''}
+  `;
+}
+
+function renderInteractiveStageBody(dialogue) {
+  const turn = dialogue.turns[currentTurnIndex];
+  const prevPartnerTurn =
+    turn.isLearner && currentTurnIndex > 0 && !dialogue.turns[currentTurnIndex - 1].isLearner
+      ? { turn: dialogue.turns[currentTurnIndex - 1], idx: currentTurnIndex - 1 }
+      : null;
+
+  let partnerHtml = '';
+  if (prevPartnerTurn) {
+    const pTurn = prevPartnerTurn.turn;
+    partnerHtml = `
+      <div class="partner-bubble">
+        <span class="avatar-circle" aria-hidden="true">${escapeHtml(getInitials(pTurn.speaker))}</span>
+        <div class="bubble-content">
+          <div class="bubble-header">
+            <span class="speaker-badge">${escapeHtml(pTurn.speaker)}</span>
+            <div style="display:flex;gap:0.35rem;">
+              <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${prevPartnerTurn.idx}" data-speak-slow="1">
+                0.78× Slow
+              </button>
+              <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${prevPartnerTurn.idx}">
+                🔊 Replay
+              </button>
+            </div>
+          </div>
+          <p class="spoken-headline">${escapeHtml(pTurn.puhekieli)}</p>
+          ${renderComparisonAndChips(pTurn)}
+        </div>
+      </div>
+    `;
+  } else if (!turn.isLearner) {
+    partnerHtml = `
+      <div class="partner-bubble">
+        <span class="avatar-circle" aria-hidden="true">${escapeHtml(getInitials(turn.speaker))}</span>
+        <div class="bubble-content">
+          <div class="bubble-header">
+            <span class="speaker-badge">${escapeHtml(turn.speaker)}</span>
+            <div style="display:flex;gap:0.35rem;">
+              <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${currentTurnIndex}" data-speak-slow="1">
+                0.78× Slow
+              </button>
+              <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${currentTurnIndex}">
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+          <p class="spoken-headline">${escapeHtml(turn.puhekieli)}</p>
+          ${renderComparisonAndChips(turn)}
+        </div>
+      </div>
+    `;
+  }
+
+  let learnerHtml = '';
+  if (turn.isLearner) {
+    const turnKey = `${dialogue.id}:${currentTurnIndex}`;
+    const saved = state.practicedTurns[turnKey];
+    const isRec = activeRecordingKey === turnKey;
+    const selfAudioUrl = lastRecordedAudioUrls[turnKey];
+
+    const tiles = buildSpokenTileBank(turn.puhekieli, turn.kirjakieli);
+    const chosenTiles = selectedTileIds
+      .map((id) => tiles.find((t) => t.id === id))
+      .filter(Boolean);
+
+    const tileSectionHtml = showTileBuilder
+      ? `
+        <div class="tile-builder-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.45rem;">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">
+              Tap the natural PUHEKIELI words in order (watch out for textbook kirjakieli decoys!):
+            </span>
+            <button id="btn-tile-clear" type="button" class="btn btn-sm">Reset Tiles</button>
+          </div>
+          <div id="tile-slot-area" class="tile-slot-area">
+            ${
+              chosenTiles.length
+                ? chosenTiles
+                    .map(
+                      (t) =>
+                        `<button type="button" class="word-tile in-slot" data-remove-tile="${escapeHtml(t.id)}">${escapeHtml(t.text)}</button>`
+                    )
+                    .join('')
+                : '<span style="font-size:0.8rem;color:var(--text-muted);">Tap spoken words below to assemble your Finnish line…</span>'
+            }
+          </div>
+          <div class="tile-bank">
+            ${tiles
+              .map((t) => {
+                const used = selectedTileIds.includes(t.id);
+                return `<button type="button" class="word-tile" data-add-tile="${escapeHtml(t.id)}" ${used ? 'disabled' : ''}>${escapeHtml(t.text)}</button>`;
+              })
+              .join('')}
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.7rem;">
+            <button id="btn-tile-submit" type="button" class="btn btn-primary btn-sm" ${chosenTiles.length === 0 ? 'disabled' : ''}>
+              Check Assembled Line
+            </button>
+          </div>
+        </div>
+      `
+      : '';
+
+    let resultHtml = '';
+    if (saved) {
+      const tokensHtml = (saved.wordResults || [])
+        .map(
+          (w) =>
+            `<span class="word-token ${w.matched ? 'matched' : 'missed'}">${escapeHtml(w.word)}</span>`
+        )
+        .join('');
+      resultHtml = `
+        <div class="speech-result ${saved.passed ? 'is-good' : 'is-retry'}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div>
+              <strong>${saved.score}% Spoken Match</strong> —
+              <em>“${escapeHtml(saved.transcript)}”</em>
+            </div>
+            ${
+              selfAudioUrl
+                ? `<button id="btn-play-self-voice" type="button" class="btn btn-sm btn-pill">▶ Hear Your Voice</button>`
+                : ''
+            }
+          </div>
+          <div style="margin-top:0.25rem;">${escapeHtml(saved.feedback)}</div>
+          <div class="word-diff">${tokensHtml}</div>
+        </div>
+      `;
+    } else if (selfAudioUrl) {
+      resultHtml = `
+        <div class="speech-result">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span><strong>Voice recorded!</strong> Compare your rhythm directly against the native Finnish audio:</span>
+            <div style="display:flex;gap:0.4rem;">
+              <button id="btn-play-self-voice" type="button" class="btn btn-sm btn-pill">▶ Hear Your Voice</button>
+              <button id="btn-self-approve" type="button" class="btn btn-primary btn-sm btn-pill">✓ Sounded Good</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    learnerHtml = `
+      <div class="voice-studio-dock">
+        <div class="bubble-header">
+          <div style="display:flex;align-items:center;gap:0.55rem;">
+            <span class="avatar-circle is-you" aria-hidden="true">YOU</span>
+            <div>
+              <span class="speaker-badge" style="color:var(--accent-spoken);">Your Turn to Speak in Puhekieli</span>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Say in Finnish: “${escapeHtml(turn.english)}”</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+            <button id="btn-blur-toggle" type="button" class="btn btn-sm btn-pill">
+              ${memoryBlur ? '👁 Show Prompt' : '🙈 Memory Mode'}
+            </button>
+            <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${currentTurnIndex}" data-speak-slow="1">
+              0.78× Model
+            </button>
+            <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${currentTurnIndex}">
+              🔊 Hear Native
+            </button>
+          </div>
+        </div>
+
+        <p class="spoken-headline ${memoryBlur ? 'is-blurred' : ''}">${escapeHtml(turn.puhekieli)}</p>
+        ${renderComparisonAndChips(turn)}
+
+        <!-- Primary Microphone Action Bar -->
+        <div class="voice-action-bar">
+          <button
+            id="btn-mic-turn-${currentTurnIndex}"
+            type="button"
+            class="hero-mic-btn ${isRec ? 'is-recording' : ''}"
+            data-mic-turn="${currentTurnIndex}"
+          >
+            ${isRec ? '⏹ Stop & Evaluate' : '🎙️ Tap to Speak (or Space)'}
+          </button>
+
+          <div class="waveform-meter" ${isRec ? '' : 'hidden'} aria-hidden="true">
+            ${renderWaveformBarsHtml('stage-wave')}
+          </div>
+
+          <span id="interim-turn-${currentTurnIndex}" class="live-transcript-preview">
+            ${escapeHtml(liveMicStatusText || (isRec ? 'Listening in Finnish (fi-FI)… speak naturally!' : 'Speak out loud, use Spoken Word Tiles, or type below.'))}
+          </span>
+
+          <button id="btn-toggle-tiles" type="button" class="btn btn-sm">
+            ${showTileBuilder ? 'Hide Word Tiles' : '🧩 Word Tiles'}
+          </button>
+        </div>
+
+        ${tileSectionHtml}
+
+        <form class="manual-practice-form" data-practice-form="${currentTurnIndex}" style="display:flex;gap:0.5rem;">
+          <label for="input-practice-turn-${currentTurnIndex}" class="sr-only">Type spoken Finnish line to check</label>
+          <input
+            id="input-practice-turn-${currentTurnIndex}"
+            type="text"
+            class="text-input"
+            style="font-size:0.86rem;"
+            placeholder="Or type the puhekieli line quickly to check…"
+            value="${saved ? escapeHtml(saved.transcript) : ''}"
+          />
+          <button id="btn-check-turn-${currentTurnIndex}" type="submit" class="btn btn-sm">Check</button>
+        </form>
+
+        ${resultHtml}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="interactive-body">
+      ${partnerHtml}
+      ${learnerHtml}
+    </div>
+  `;
+}
+
+function renderFullScriptBody(dialogue) {
+  const rows = dialogue.turns
+    .map(
+      (turn, idx) => `
+      <article class="turn-row ${turn.isLearner ? 'is-learner' : ''}">
+        <div class="bubble-header">
+          <span class="speaker-badge" style="${turn.isLearner ? 'color:var(--accent-spoken);' : ''}">
+            ${escapeHtml(turn.speaker)}
+          </span>
+          <div style="display:flex;gap:0.35rem;">
+            ${
+              turn.isLearner
+                ? `<button type="button" class="btn btn-sm btn-pill" data-jump-turn="${idx}">🎙️ Practice Turn</button>`
+                : ''
+            }
+            <button type="button" class="btn btn-sm btn-pill" data-speak-turn="${idx}">🔊 Listen</button>
+          </div>
+        </div>
+        <p class="spoken-headline" style="font-size:1.05rem;">${escapeHtml(turn.puhekieli)}</p>
+        ${renderComparisonAndChips(turn)}
+      </article>
+    `
+    )
+    .join('');
+
+  return `<div class="script-stream">${rows}</div>`;
+}
+
+function renderDialogueStage() {
+  const stageEl = document.getElementById('dialogue-stage');
+  if (!stageEl) return;
+
+  const dialogue = getCurrentDialogue();
+  const isCompleted = state.completedDialogues.includes(dialogue.id);
+
+  const stepperHtml =
+    stageMode === 'interactive'
+      ? `
+      <div class="turn-stepper" role="navigation" aria-label="Dialogue turns">
+        ${dialogue.turns
+          .map((t, idx) => {
+            const done = t.isLearner && state.practicedTurns[`${dialogue.id}:${idx}`]?.passed;
+            const isCurrent =
+              idx === currentTurnIndex ||
+              (dialogue.turns[currentTurnIndex]?.isLearner &&
+                idx === currentTurnIndex - 1 &&
+                !t.isLearner);
+            return `
+              <button
+                type="button"
+                class="step-dot ${isCurrent ? 'is-current' : ''} ${done ? 'is-done' : ''} ${t.isLearner ? 'is-learner-step' : ''}"
+                data-step-idx="${idx}"
+                title="Turn ${idx + 1}: ${escapeHtml(t.speaker)}"
+              >
+                ${idx + 1}
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    `
+      : '';
+
+  const footerHtml =
+    stageMode === 'interactive'
+      ? `
+      <div class="stage-footer">
+        <div class="kbd-hint">
+          <span><kbd>Space</kbd> Talk / Stop</span>
+          <span><kbd>R</kbd> Replay Native</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button id="btn-prev-turn" type="button" class="btn btn-sm" ${currentTurnIndex <= 0 ? 'disabled' : ''}>
+            ← Previous
+          </button>
+          <button id="btn-next-turn" type="button" class="btn btn-primary btn-sm" ${currentTurnIndex >= dialogue.turns.length - 1 ? 'disabled' : ''}>
+            Next Exchange →
+          </button>
+        </div>
+      </div>
+    `
+      : '';
+
+  stageEl.innerHTML = `
+    <div class="stage-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+          <span class="cefr-tag">${escapeHtml(dialogue.level)} · ${escapeHtml(dialogue.category)}</span>
+          ${isCompleted ? '<span class="cefr-tag" style="background:var(--accent-success-soft);color:var(--accent-success);">✓ Scenario Mastered</span>' : ''}
+        </div>
+        <h2 class="stage-title">${escapeHtml(dialogue.title)}</h2>
+        <p class="stage-context">${escapeHtml(dialogue.context)}</p>
+      </div>
+
+      <div class="stage-toolbar">
+        <button id="btn-stage-mode" type="button" class="btn btn-sm">
+          ${stageMode === 'interactive' ? '📜 Full Script' : '🎯 Interactive Stage'}
+        </button>
+        <button id="btn-play-all" type="button" class="btn btn-sm">
+          ${isPlayingSequence ? '⏹ Stop Audio' : '▶ Auto-Play All'}
+        </button>
+        <button id="btn-toggle-compare" type="button" class="btn btn-sm">
+          ${state.showComparisons ? 'Hide Kirjakieli' : 'Show Kirjakieli'}
+        </button>
+      </div>
+    </div>
+
+    ${stepperHtml}
+    ${stageMode === 'interactive' ? renderInteractiveStageBody(dialogue) : renderFullScriptBody(dialogue)}
+    ${footerHtml}
+  `;
+
+  wireStageEvents(stageEl, dialogue);
+}
+
+function wireStageEvents(stageEl, dialogue) {
+  document.getElementById('btn-stage-mode')?.addEventListener('click', () => {
+    stopFinnishAudio();
+    stageMode = stageMode === 'interactive' ? 'script' : 'interactive';
+    renderDialogueStage();
+  });
+
+  document.getElementById('btn-play-all')?.addEventListener('click', () => {
+    if (isPlayingSequence) {
+      stopFinnishAudio();
+      isPlayingSequence = false;
+      activeAudioTurn = -1;
+      renderDialogueStage();
+      return;
+    }
+    isPlayingSequence = true;
+    renderDialogueStage();
+    playDialogueSequence(dialogue.turns, {
+      rate: state.speechRate,
+      onTurnStart: (turnIdx) => {
+        activeAudioTurn = turnIdx;
+        if (stageMode === 'interactive') {
+          currentTurnIndex = turnIdx;
+          renderDialogueStage();
+        }
+      },
+      onComplete: () => {
+        isPlayingSequence = false;
+        activeAudioTurn = -1;
+        renderDialogueStage();
+      }
+    });
+  });
+
+  document.getElementById('btn-toggle-compare')?.addEventListener('click', () => {
+    state.showComparisons = !state.showComparisons;
+    saveProgress(state);
+    renderDialogueStage();
+  });
+
+  document.getElementById('btn-blur-toggle')?.addEventListener('click', () => {
+    memoryBlur = !memoryBlur;
+    renderDialogueStage();
+  });
+
+  document.getElementById('btn-toggle-tiles')?.addEventListener('click', () => {
+    showTileBuilder = !showTileBuilder;
+    renderDialogueStage();
+  });
+
+  document.getElementById('btn-prev-turn')?.addEventListener('click', () => stepExchange(-1));
+  document.getElementById('btn-next-turn')?.addEventListener('click', () => stepExchange(1));
+
+  stageEl.querySelectorAll('[data-step-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopFinnishAudio();
+      selectedTileIds = [];
+      currentTurnIndex = Number(btn.getAttribute('data-step-idx'));
+      renderDialogueStage();
+    });
+  });
+
+  stageEl.querySelectorAll('[data-jump-turn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentTurnIndex = Number(btn.getAttribute('data-jump-turn'));
+      stageMode = 'interactive';
+      renderDialogueStage();
+    });
+  });
+
+  stageEl.querySelectorAll('[data-speak-turn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-speak-turn'));
+      const isSlow = btn.getAttribute('data-speak-slow') === '1';
+      speakFinnish(dialogue.turns[idx].puhekieli, {
+        rate: isSlow ? 0.78 : state.speechRate
+      });
+    });
+  });
+
+  // Word Tiles handlers
+  stageEl.querySelectorAll('[data-add-tile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-add-tile');
+      if (id && !selectedTileIds.includes(id)) {
+        selectedTileIds.push(id);
+        renderDialogueStage();
+      }
+    });
+  });
+
+  stageEl.querySelectorAll('[data-remove-tile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-remove-tile');
+      selectedTileIds = selectedTileIds.filter((x) => x !== id);
+      renderDialogueStage();
+    });
+  });
+
+  document.getElementById('btn-tile-clear')?.addEventListener('click', () => {
+    selectedTileIds = [];
+    renderDialogueStage();
+  });
+
+  document.getElementById('btn-tile-submit')?.addEventListener('click', () => {
+    const turn = dialogue.turns[currentTurnIndex];
+    const tiles = buildSpokenTileBank(turn.puhekieli, turn.kirjakieli);
+    const assembled = selectedTileIds
+      .map((id) => tiles.find((t) => t.id === id)?.text || '')
+      .filter(Boolean)
+      .join(' ');
+    if (assembled) {
+      handleTurnEvaluation(dialogue, currentTurnIndex, assembled);
+    }
+  });
+
+  // Self-voice playback & self-approval
+  document.getElementById('btn-play-self-voice')?.addEventListener('click', () => {
+    const url = lastRecordedAudioUrls[`${dialogue.id}:${currentTurnIndex}`];
+    if (url) {
+      const audio = new Audio(url);
+      audio.play().catch(() => {});
+    }
+  });
+
+  document.getElementById('btn-self-approve')?.addEventListener('click', () => {
+    const turn = dialogue.turns[currentTurnIndex];
+    handleTurnEvaluation(dialogue, currentTurnIndex, turn.puhekieli);
+  });
+
+  // Hero Microphone Button
+  stageEl.querySelectorAll('[data-mic-turn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-mic-turn'));
+      toggleStageMic(dialogue, idx);
+    });
+  });
+
+  stageEl.querySelectorAll('[data-practice-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = Number(form.getAttribute('data-practice-form'));
+      const input = document.getElementById(`input-practice-turn-${idx}`);
+      const val = input ? input.value.trim() : '';
+      if (!val) return;
+      handleTurnEvaluation(dialogue, idx, val);
+    });
+  });
+}
+
+async function toggleStageMic(dialogue, idx) {
+  const turnKey = `${dialogue.id}:${idx}`;
+
+  if (activeRecordingKey === turnKey && isVoiceSessionActive()) {
+    await stopVoiceSession();
+    return;
+  }
+
+  activeRecordingKey = turnKey;
+  liveMicStatusText = 'Listening in Finnish (fi-FI)… speak now!';
+  renderDialogueStage();
+
+  await startVoiceSession({
+    onLevel: (bars) => updateWaveformBars('stage-wave', bars),
+    onInterim: (interim) => {
+      liveMicStatusText = `“${interim}…”`;
+      const el = document.getElementById(`interim-turn-${idx}`);
+      if (el) el.textContent = liveMicStatusText;
+    },
+    onComplete: async ({ transcript, audioUrl, audioBase64, audioMimeType }) => {
+      activeRecordingKey = null;
+      if (audioUrl) {
+        lastRecordedAudioUrls[turnKey] = audioUrl;
+      }
+
+      let finalSpeech = transcript;
+      if (!finalSpeech && audioBase64 && (serverHealth.aiConfigured || state.clientAuth?.apiKey)) {
+        liveMicStatusText = 'Transcribing your Finnish voice with Gemini AI…';
+        renderDialogueStage();
+        finalSpeech = await transcribeFinnishAudioBlob({ audioBase64, audioMimeType });
+      }
+
+      if (finalSpeech) {
+        liveMicStatusText = '';
+        handleTurnEvaluation(dialogue, idx, finalSpeech);
+      } else if (audioUrl) {
+        liveMicStatusText =
+          'Voice recorded! Compare your voice with Native Audio below (add a Gemini API key or use Chrome for automatic Finnish word scoring).';
+        renderDialogueStage();
+      } else {
+        liveMicStatusText =
+          'No Finnish words captured — hold closer to the mic or tap 🧩 Word Tiles right here!';
+        showTileBuilder = true;
+        renderDialogueStage();
+      }
+    },
+    onError: (errMsg) => {
+      activeRecordingKey = null;
+      liveMicStatusText = errMsg;
+      showTileBuilder = true;
+      renderDialogueStage();
+    }
+  });
+}
+
+function handleTurnEvaluation(dialogue, turnIdx, userText) {
+  const turn = dialogue.turns[turnIdx];
+  const turnKey = `${dialogue.id}:${turnIdx}`;
+  const evaluation = evaluateSpokenMatch(userText, turn.puhekieli, turn.acceptedAlternates || []);
+
+  state.practicedTurns[turnKey] = {
+    transcript: userText,
+    score: evaluation.score,
+    passed: evaluation.passed,
+    wordResults: evaluation.wordResults,
+    feedback: evaluation.feedback
+  };
+
+  saveProgress(state);
+  updateTopStats();
+  checkAndMarkDialogueCompletion(dialogue);
+  renderDialogueStage();
+}
+
+/* ===========================
+   MODE 2: FREE-FORM AI CONVERSATION
+   =========================== */
+async function refreshAiHealth() {
+  serverHealth = { aiConfigured: false, provider: 'offline', model: '' };
+  renderAiStatusBanner();
+}
+
+function renderAiStatusBanner() {
+  const dotEl = document.getElementById('ai-status-dot');
+  const txtEl = document.getElementById('ai-status-text');
+  if (!dotEl || !txtEl) return;
+
+  const hasBrowserKey = Boolean(state.clientAuth?.apiKey);
+  if (serverHealth.aiConfigured) {
+    dotEl.classList.add('is-live');
+    txtEl.textContent = `Live AI connected (${serverHealth.provider.toUpperCase()} · ${serverHealth.model}) — Voice & free-form puhekieli roleplay active`;
+  } else if (hasBrowserKey) {
+    dotEl.classList.add('is-live');
+    txtEl.textContent = `Browser API key active (${state.clientAuth.provider.toUpperCase()}) — Live free-form puhekieli roleplay ready`;
+  } else {
+    dotEl.classList.remove('is-live');
+    txtEl.textContent =
+      'Built-in Puhekieli Practice Tutor active — Add a Gemini API key for unlimited free-form AI & voice transcription';
+  }
+}
+
+function renderPersonaList() {
+  const listEl = document.getElementById('persona-list');
+  if (!listEl) return;
+
+  listEl.innerHTML = AI_PERSONAS.map((p) => {
+    const isSel = !customScenarioText && selectedPersona.id === p.id;
+    return `
+      <button
+        id="persona-btn-${escapeHtml(p.id)}"
+        type="button"
+        class="scenario-item ${isSel ? 'is-selected' : ''}"
+        data-persona-id="${escapeHtml(p.id)}"
+      >
+        <div class="scenario-item-top">
+          <span class="cefr-tag">${escapeHtml(p.level)}</span>
+          <span class="category-label">${escapeHtml(p.name)}</span>
+        </div>
+        <h3 class="scenario-item-title">${escapeHtml(p.title)}</h3>
+        <p class="scenario-item-sub">${escapeHtml(p.context)}</p>
+      </button>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-persona-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const found = AI_PERSONAS.find((p) => p.id === btn.getAttribute('data-persona-id'));
+      if (!found) return;
+      customScenarioText = '';
+      selectedPersona = found;
+      aiLevel = found.level;
+      const lvlSelect = document.getElementById('ai-target-level');
+      if (lvlSelect) lvlSelect.value = aiLevel;
+      renderPersonaList();
+      initAiConversation();
+    });
+  });
+}
+
+async function initAiConversation() {
+  stopFinnishAudio();
+  aiMessages = [];
+  aiSuggestedReplies = [];
+
+  const badgeEl = document.getElementById('ai-stage-badge');
+  const titleEl = document.getElementById('ai-stage-title');
+  const ctxEl = document.getElementById('ai-stage-context');
+
+  const activeContext = customScenarioText || selectedPersona.context;
+  const activeTitle = customScenarioText
+    ? `Custom Roleplay (${aiLevel})`
+    : `${selectedPersona.name} — ${selectedPersona.title}`;
+
+  if (badgeEl) badgeEl.textContent = `Target ${aiLevel}`;
+  if (titleEl) titleEl.textContent = activeTitle;
+  if (ctxEl) ctxEl.textContent = activeContext;
+
+  renderAiChatLog();
+  await sendAiTurn(null);
+}
+
+async function sendAiTurn(userMessageText) {
+  if (aiIsLoading) return;
+
+  if (userMessageText) {
+    aiMessages.push({ role: 'user', content: userMessageText });
+  }
+  aiIsLoading = true;
+  renderAiChatLog();
+
+  const personaPayload = customScenarioText
+    ? {
+        id: 'cafe',
+        name: 'Suomalainen kumppani',
+        role: 'a friendly native Finnish speaker roleplaying the user’s custom situation',
+        context: customScenarioText
+      }
+    : selectedPersona;
+
+  try {
+    const data = await runStandaloneChat({
+      level: aiLevel,
+      persona: personaPayload,
+      messages: aiMessages.map((m) => ({ role: m.role, content: m.content })),
+      clientAuth: state.clientAuth?.apiKey ? state.clientAuth : undefined
+    });
+
+    aiMessages.push({
+      role: 'assistant',
+      content: data.puhekieli,
+      meta: data
+    });
+    aiSuggestedReplies = Array.isArray(data.suggestedReplies) ? data.suggestedReplies : [];
+
+    if (state.autoSpeakAi && data.puhekieli) {
+      speakFinnish(data.puhekieli, { rate: state.speechRate });
+    }
+  } catch (err) {
+    aiMessages.push({
+      role: 'assistant',
+      content: 'Sori, yhteydessä tuli pieni katkos! Kokeillaanko uudestaan?',
+      meta: {
+        kirjakieli: 'Anteeksi, yhteydessä tuli pieni katkos! Kokeilemmeko uudestaan?',
+        english: 'Sorry, there was a brief connection hiccup! Shall we try again?',
+        feedback: { note: err.message }
+      }
+    });
+  } finally {
+    aiIsLoading = false;
+    renderAiChatLog();
+  }
+}
+
+function renderAiChatLog() {
+  const logEl = document.getElementById('ai-chat-log');
+  const sugEl = document.getElementById('ai-suggested-container');
+  if (!logEl || !sugEl) return;
+
+  const html = aiMessages
+    .map((msg, idx) => {
+      if (msg.role === 'user') {
+        return `
+          <div class="chat-msg from-user">
+            <div class="bubble-header">
+              <span class="speaker-badge" style="color:var(--accent-spoken);">Sinä (You)</span>
+            </div>
+            <p class="spoken-headline" style="font-size:1.05rem;">${escapeHtml(msg.content)}</p>
+          </div>
+        `;
+      }
+
+      const meta = msg.meta || {};
+      const transformationsHtml = (meta.transformations || [])
+        .map(
+          (tr) =>
+            `<span class="transform-chip"><code>${escapeHtml(tr.standard)} → ${escapeHtml(tr.spoken)}</code><span>${escapeHtml(tr.rule)}</span></span>`
+        )
+        .join('');
+
+      const feedback = meta.feedback;
+      const showCoach = idx > 0 && feedback && feedback.note;
+      const coachHtml = showCoach
+        ? `<div class="coach-note">
+            <strong>Puhekieli Coach:</strong> ${escapeHtml(feedback.note)}
+            ${
+              feedback.naturalRewrite && !feedback.isNatural
+                ? `<div style="margin-top:0.28rem;">Native spoken version: <code style="font-family:var(--font-mono);color:var(--accent-spoken);font-weight:700;">${escapeHtml(feedback.naturalRewrite)}</code></div>`
+                : ''
+            }
+          </div>`
+        : '';
+
+      return `
+        <div class="chat-msg from-partner">
+          <div class="bubble-header">
+            <span class="speaker-badge">${escapeHtml(customScenarioText ? 'Kumppani' : selectedPersona.name)}</span>
+            <button
+              id="btn-ai-speak-${idx}"
+              type="button"
+              class="btn btn-sm btn-pill"
+              data-ai-speak="${idx}"
+            >
+              🔊 Listen
+            </button>
+          </div>
+          <p class="spoken-headline" style="font-size:1.1rem;">${escapeHtml(msg.content)}</p>
+          <div class="line-comparison">
+            ${meta.kirjakieli ? `<p class="line-kirjakieli"><span class="register-label">Kirjakieli</span>${escapeHtml(meta.kirjakieli)}</p>` : ''}
+            ${meta.english ? `<p class="line-english"><span class="register-label">English</span>${escapeHtml(meta.english)}</p>` : ''}
+          </div>
+          ${transformationsHtml ? `<div class="chip-list">${transformationsHtml}</div>` : ''}
+          ${coachHtml}
+        </div>
+      `;
+    })
+    .join('');
+
+  logEl.innerHTML =
+    html +
+    (aiIsLoading
+      ? `<div class="chat-msg from-partner" style="opacity:0.75;"><em>Miettii puhekielellä… (Replying in spoken Finnish…)</em></div>`
+      : '');
+
+  logEl.scrollTop = logEl.scrollHeight;
+
+  logEl.querySelectorAll('[data-ai-speak]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-ai-speak'));
+      const text = aiMessages[idx]?.content;
+      if (text) speakFinnish(text, { rate: state.speechRate });
+    });
+  });
+
+  if (aiSuggestedReplies.length > 0 && !aiIsLoading) {
+    sugEl.innerHTML = `
+      <p class="suggested-label">Tap a natural puhekieli response (or speak your own):</p>
+      <div class="suggested-grid">
+        ${aiSuggestedReplies
+          .map(
+            (rep, rIdx) => `
+            <button
+              id="btn-suggest-reply-${rIdx}"
+              type="button"
+              class="suggested-card"
+              data-suggest-idx="${rIdx}"
+            >
+              <span class="suggested-card-fi">${escapeHtml(rep.puhekieli)}</span>
+              <span class="suggested-card-en">${escapeHtml(rep.english)}</span>
+            </button>
+          `
+          )
+          .join('')}
+      </div>
+    `;
+    sugEl.querySelectorAll('[data-suggest-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = aiSuggestedReplies[Number(btn.getAttribute('data-suggest-idx'))];
+        if (chosen?.puhekieli) sendAiTurn(chosen.puhekieli);
+      });
+    });
+  } else {
+    sugEl.innerHTML = '';
+  }
+}
+
+/* ===========================
+   MODE 3: A1–B2 RULES & DRILLS
+   =========================== */
+function renderRulesReference() {
+  const container = document.getElementById('rules-reference-list');
+  if (!container) return;
+
+  container.innerHTML = PUHEKIELI_RULES.map(
+    (section) => `
+      <article class="rule-section">
+        <span class="cefr-tag">${escapeHtml(section.level)}</span>
+        <h2 class="stage-title" style="margin-top:0.4rem;font-size:1.18rem;">${escapeHtml(section.title)}</h2>
+        <p class="stage-context">${escapeHtml(section.summary)}</p>
+
+        <table class="rule-table">
+          <thead>
+            <tr>
+              <th>Kirjakieli</th>
+              <th>Puhekieli</th>
+              <th>Meaning</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${section.examples
+              .map(
+                (ex) => `
+                <tr>
+                  <td>${escapeHtml(ex.standard)}</td>
+                  <td class="spoken-cell">${escapeHtml(ex.spoken)}</td>
+                  <td style="color:var(--text-secondary);">${escapeHtml(ex.english)}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-pill"
+                      data-rule-audio="${escapeHtml(ex.spoken.split('/')[0].trim())}"
+                    >
+                      🔊
+                    </button>
+                  </td>
+                </tr>
+              `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </article>
+    `
+  ).join('');
+
+  container.querySelectorAll('[data-rule-audio]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const phrase = btn.getAttribute('data-rule-audio');
+      if (phrase) speakFinnish(phrase, { rate: state.speechRate });
+    });
+  });
+}
+
+function renderQuickDrill() {
+  const panel = document.getElementById('quick-drill-panel');
+  if (!panel) return;
+
+  const drill = TRANSFORMATION_DRILLS[currentDrillIndex];
+  const solvedCount = state.drillsSolved.length;
+
+  const feedbackHtml = lastDrillResult
+    ? `
+      <div class="speech-result ${lastDrillResult.passed ? 'is-good' : 'is-retry'}" style="margin-top:0.85rem;">
+        <div><strong>${lastDrillResult.score}% match</strong> — ${escapeHtml(lastDrillResult.feedback)}</div>
+        <div style="margin-top:0.35rem;">
+          Target puhekieli: <strong style="color:var(--accent-spoken);font-family:var(--font-mono);">${escapeHtml(drill.puhekieli)}</strong>
+        </div>
+      </div>
+    `
+    : '';
+
+  panel.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span class="cefr-tag">${escapeHtml(drill.level)} · Drill ${currentDrillIndex + 1}/${TRANSFORMATION_DRILLS.length}</span>
+      <span style="font-size:0.78rem;color:var(--text-muted);">${solvedCount}/${TRANSFORMATION_DRILLS.length} mastered</span>
+    </div>
+
+    <h2 class="stage-title" style="font-size:1.22rem;margin-top:0.45rem;">Kirjakieli → Puhekieli</h2>
+    <p class="stage-context">Turn textbook Finnish into natural spoken Finnish:</p>
+
+    <div style="margin-top:0.85rem;padding:0.95rem;border-radius:var(--radius-md);background:var(--bg-kirjakieli);border:1px solid var(--border-subtle);">
+      <div style="font-size:0.73rem;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;">Kirjakieli</div>
+      <p style="margin:0.25rem 0;font-size:1.08rem;font-weight:700;">${escapeHtml(drill.kirjakieli)}</p>
+      <p style="margin:0;font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(drill.english)}</p>
+    </div>
+
+    <p class="helper-note" style="margin-top:0.55rem;">Hint: ${escapeHtml(drill.hint)}</p>
+
+    <form id="form-quick-drill" style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.55rem;">
+      <label for="input-quick-drill" class="sr-only">Your puhekieli rewrite</label>
+      <input
+        id="input-quick-drill"
+        type="text"
+        class="text-input"
+        placeholder="Type in puhekieli…"
+        autocomplete="off"
+      />
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button id="btn-drill-check" type="submit" class="btn btn-primary btn-sm">Check</button>
+        <button id="btn-drill-listen" type="button" class="btn btn-sm">🔊 Hear Answer</button>
+        <button id="btn-drill-next" type="button" class="btn btn-sm">Next →</button>
+      </div>
+    </form>
+
+    ${feedbackHtml}
+  `;
+
+  document.getElementById('form-quick-drill')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('input-quick-drill')?.value.trim() || '';
+    if (!val) return;
+    lastDrillResult = evaluateSpokenMatch(val, drill.puhekieli);
+    if (lastDrillResult.passed && !state.drillsSolved.includes(drill.id)) {
+      state.drillsSolved.push(drill.id);
+      saveProgress(state);
+    }
+    renderQuickDrill();
+  });
+
+  document.getElementById('btn-drill-listen')?.addEventListener('click', () => {
+    speakFinnish(drill.puhekieli, { rate: state.speechRate });
+  });
+
+  document.getElementById('btn-drill-next')?.addEventListener('click', () => {
+    currentDrillIndex = (currentDrillIndex + 1) % TRANSFORMATION_DRILLS.length;
+    lastDrillResult = null;
+    renderQuickDrill();
+  });
+}
+
+/* ===========================
+   GLOBAL EVENTS & SHORTCUTS
+   =========================== */
+function initGlobalEvents() {
+  document.getElementById('tab-dialogues')?.addEventListener('click', () => switchTab('dialogues'));
+  document.getElementById('tab-ai')?.addEventListener('click', () => switchTab('ai'));
+  document.getElementById('tab-rules')?.addEventListener('click', () => switchTab('rules'));
+
+  document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveProgress(state);
+    applyTheme();
+  });
+
+  const rateSelect = document.getElementById('select-speech-rate');
+  if (rateSelect) {
+    rateSelect.value = String(state.speechRate);
+    rateSelect.addEventListener('change', () => {
+      state.speechRate = Number(rateSelect.value) || 1.0;
+      saveProgress(state);
+    });
+  }
+
+  document.querySelectorAll('#dialogue-level-pills .level-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.selectedLevel = pill.getAttribute('data-level') || 'ALL';
+      saveProgress(state);
+      renderLevelPills();
+      renderScenarioSidebar();
+      const first = getFilteredDialogues()[0];
+      if (first) selectScenario(first.id);
+    });
+  });
+
+  // Keyboard shortcuts for fast hands-free speaking flow
+  window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!document.getElementById('modal-settings')?.hidden) return;
+    if (activeTab !== 'dialogues' || stageMode !== 'interactive') return;
+
+    const dialogue = getCurrentDialogue();
+    if (e.code === 'Space') {
+      if (dialogue.turns[currentTurnIndex]?.isLearner) {
+        e.preventDefault();
+        toggleStageMic(dialogue, currentTurnIndex);
+      }
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      speakFinnish(dialogue.turns[currentTurnIndex].puhekieli, { rate: state.speechRate });
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (currentTurnIndex < dialogue.turns.length - 1) stepExchange(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentTurnIndex > 0) stepExchange(-1);
+    }
+  });
+
+  // AI Panel Controls
+  const autoSpeakChk = document.getElementById('chk-auto-speak-ai');
+  if (autoSpeakChk) {
+    autoSpeakChk.checked = Boolean(state.autoSpeakAi);
+    autoSpeakChk.addEventListener('change', () => {
+      state.autoSpeakAi = autoSpeakChk.checked;
+      saveProgress(state);
+    });
+  }
+
+  document.getElementById('ai-target-level')?.addEventListener('change', (e) => {
+    aiLevel = e.target.value;
+    initAiConversation();
+  });
+
+  document.getElementById('btn-ai-reset')?.addEventListener('click', initAiConversation);
+
+  document.getElementById('btn-start-custom-ai')?.addEventListener('click', () => {
+    const val = document.getElementById('input-custom-scenario')?.value.trim() || '';
+    if (!val) return;
+    customScenarioText = val;
+    renderPersonaList();
+    initAiConversation();
+  });
+
+  document.getElementById('form-ai-chat')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('chat-input');
+    const val = input ? input.value.trim() : '';
+    if (!val) return;
+    input.value = '';
+    sendAiTurn(val);
+  });
+
+  // AI Chat Microphone with live waveform + Gemini multimodal audio fallback
+  const aiWaveEl = document.getElementById('ai-waveform');
+  if (aiWaveEl) aiWaveEl.innerHTML = renderWaveformBarsHtml('ai-wave');
+
+  document.getElementById('btn-chat-mic')?.addEventListener('click', async () => {
+    const micBtn = document.getElementById('btn-chat-mic');
+    const chatInput = document.getElementById('chat-input');
+
+    if (aiMicRecording && isVoiceSessionActive()) {
+      await stopVoiceSession();
+      return;
+    }
+
+    aiMicRecording = true;
+    micBtn?.classList.add('is-recording');
+    if (micBtn) micBtn.textContent = '⏹ Stop';
+    if (aiWaveEl) aiWaveEl.hidden = false;
+
+    await startVoiceSession({
+      onLevel: (bars) => updateWaveformBars('ai-wave', bars),
+      onInterim: (interim) => {
+        if (chatInput) chatInput.value = interim;
+      },
+      onComplete: async ({ transcript, audioBase64, audioMimeType }) => {
+        aiMicRecording = false;
+        micBtn?.classList.remove('is-recording');
+        if (micBtn) micBtn.textContent = '🎙️ Speak (fi-FI)';
+        if (aiWaveEl) aiWaveEl.hidden = true;
+
+        let text = transcript;
+        if (!text && audioBase64 && (serverHealth.aiConfigured || state.clientAuth?.apiKey)) {
+          if (chatInput) chatInput.placeholder = 'Transcribing Finnish voice with Gemini AI…';
+          text = await transcribeFinnishAudioBlob({ audioBase64, audioMimeType });
+        }
+
+        if (chatInput) chatInput.value = '';
+        if (text) {
+          sendAiTurn(text);
+        } else if (chatInput) {
+          chatInput.placeholder =
+            'No transcript captured — add a Gemini API key for universal voice transcription or type in Finnish…';
+        }
+      },
+      onError: (msg) => {
+        aiMicRecording = false;
+        micBtn?.classList.remove('is-recording');
+        if (micBtn) micBtn.textContent = '🎙️ Speak (fi-FI)';
+        if (aiWaveEl) aiWaveEl.hidden = true;
+        if (chatInput) chatInput.placeholder = msg;
+      }
+    });
+  });
+
+  // Settings Modal
+  const modal = document.getElementById('modal-settings');
+  const openModal = () => {
+    if (!modal) return;
+    document.getElementById('select-ai-provider').value = state.clientAuth.provider || 'gemini';
+    document.getElementById('input-ai-key').value = state.clientAuth.apiKey || '';
+    modal.hidden = false;
+  };
+  const closeModal = () => {
+    if (modal) modal.hidden = true;
+  };
+
+  document.getElementById('btn-settings-open')?.addEventListener('click', openModal);
+  document.getElementById('btn-ai-configure')?.addEventListener('click', openModal);
+  document.getElementById('btn-settings-close')?.addEventListener('click', closeModal);
+
+  document.getElementById('btn-settings-clear')?.addEventListener('click', () => {
+    state.clientAuth = { provider: 'gemini', apiKey: '' };
+    saveProgress(state);
+    document.getElementById('input-ai-key').value = '';
+    renderAiStatusBanner();
+    closeModal();
+  });
+
+  document.getElementById('btn-settings-save')?.addEventListener('click', () => {
+    const provider = document.getElementById('select-ai-provider').value;
+    const apiKey = document.getElementById('input-ai-key').value.trim();
+    state.clientAuth = { provider, apiKey };
+    saveProgress(state);
+    renderAiStatusBanner();
+    closeModal();
+  });
+}
+
+function bootstrap() {
+  applyTheme();
+  updateTopStats();
+  renderLevelPills();
+  currentTurnIndex = pickInitialInteractiveTurn(DIALOGUES[0]);
+  renderScenarioSidebar();
+  renderDialogueStage();
+  renderPersonaList();
+  renderRulesReference();
+  renderQuickDrill();
+  initGlobalEvents();
+  refreshAiHealth();
+}
+
+bootstrap();
+
+</script>
+</body>
+</html>
