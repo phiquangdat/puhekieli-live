@@ -546,6 +546,71 @@ button {
   text-decoration: underline wavy;
 }
 
+.eval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+}
+
+.metric-pill {
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.contour-compare {
+  margin-top: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.contour-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.contour-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.contour-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+}
+
+.contour-bar {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  opacity: 0.78;
+}
+
+.contour-bar.is-user {
+  background: var(--accent-spoken);
+  opacity: 0.9;
+}
+
 /* Clean Card Footer */
 .card-footer {
   display: flex;
@@ -1758,11 +1823,10 @@ const TRANSFORMATION_DRILLS = [
 ];
 
 /**
- * Authentic Finnish Audio & Voice Studio (v3)
- * - Tier 1: Bundled native Finnish neural MP3s (fi-FI-HarriNeural & fi-FI-NooraNeural) with pitch-preserved speed
- * - Tier 2: Gemini 2.5 Flash Neural Audio TTS (for dynamic AI Free Talk replies when Gemini key is set)
- * - Tier 3: Strict verified fi-FI OS voice check — NEVER falls back to an English/non-Finnish voice!
- * - Contention-free fi-FI SpeechRecognition (Chrome/Edge/Safari) with automatic MediaRecorder fallback (Firefox/Brave).
+ * Authentic Finnish Audio & Real Microphone Recording Engine (v4)
+ * - Playback: Bundled fi-FI-HarriNeural & fi-FI-NooraNeural MP3s -> Gemini Neural TTS -> strict verified fi-FI OS voice
+ * - Capture: Unified MediaRecorder + Web Audio RMS Voice Activity Detection (auto-stops cleanly after speech in every browser)
+ *   producing real audio Blob for Mel-DTW acoustic comparison + in-browser Whisper Finnish ASR!
  */
 
 
@@ -1770,8 +1834,7 @@ let activeAudioEl = null;
 let activeSession = null;
 let sequenceAborted = false;
 let cachedVoices = [];
-let srKnownBroken = false; // Flips true if SpeechRecognition fails with network/service-not-allowed (e.g. Brave)
-const dynamicTtsCache = new Map(); // text -> blobUrl
+const dynamicTtsCache = new Map();
 
 function isBrowserEnv() {
   return typeof window !== 'undefined';
@@ -1784,13 +1847,6 @@ function isSecureMicContext() {
 
 function isSpeechSynthesisSupported() {
   return isBrowserEnv() && 'speechSynthesis' in window;
-}
-
-function isSpeechRecognitionSupported() {
-  return (
-    isBrowserEnv() &&
-    ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)
-  );
 }
 
 function isMediaRecorderSupported() {
@@ -1818,8 +1874,6 @@ if (isSpeechSynthesisSupported()) {
 function pickVerifiedFinnishOsVoice() {
   const voices = refreshVoices();
   if (!voices.length) return null;
-
-  // STRICT filter: must explicitly be a Finnish (fi / fi-FI) voice. NEVER allow en-US or default fallback!
   const fiVoices = voices.filter((v) => /^fi(-|_|$)/i.test(String(v.lang || '').trim()));
   if (!fiVoices.length) return null;
 
@@ -1829,6 +1883,11 @@ function pickVerifiedFinnishOsVoice() {
     if (match) return match;
   }
   return fiVoices.find((v) => v.localService) || fiVoices[0];
+}
+
+function getNativeMp3Url(text = '') {
+  const file = FINNISH_AUDIO_MANIFEST[String(text || '').trim()];
+  return file ? `./audio/${file}` : null;
 }
 
 function stopFinnishAudio() {
@@ -1860,7 +1919,7 @@ function applyPlaybackRate(audio, rate = 1.0) {
 
 function playAudioUrl(url, { rate = 1.0, onStart, onEnd } = {}) {
   return new Promise((resolve) => {
-    if (!isBrowserEnv() || typeof Audio === 'undefined') {
+    if (!isBrowserEnv() || typeof Audio === 'undefined' || !url) {
       if (onEnd) onEnd({ unsupported: true });
       return resolve(false);
     }
@@ -1874,7 +1933,7 @@ function playAudioUrl(url, { rate = 1.0, onStart, onEnd } = {}) {
       if (settled) return;
       settled = true;
       if (activeAudioEl === audio) activeAudioEl = null;
-      if (ok && onEnd) onEnd(info);
+      if (onEnd) onEnd(info);
       resolve(ok);
     };
 
@@ -1893,8 +1952,21 @@ function playAudioUrl(url, { rate = 1.0, onStart, onEnd } = {}) {
 }
 
 /**
- * Convert raw 24kHz 16-bit mono PCM base64 from Gemini TTS into a playable WAV Object URL.
+ * Play Native Finnish neural reference followed immediately by the learner's recorded voice
+ * so the learner can hear vowel length, stress, and rhythm differences back-to-back.
  */
+async function playSideBySideComparison(nativeUrl, userUrl, { rate = 1.0, onDone } = {}) {
+  stopFinnishAudio();
+  if (nativeUrl) {
+    await playAudioUrl(nativeUrl, { rate });
+    await new Promise((r) => setTimeout(r, 260));
+  }
+  if (userUrl) {
+    await playAudioUrl(userUrl, { rate: 1.0 });
+  }
+  if (onDone) onDone();
+}
+
 function pcm16Base64ToWavUrl(base64Pcm, sampleRate = 24000) {
   const binStr = atob(base64Pcm);
   const pcmLen = binStr.length;
@@ -1909,13 +1981,13 @@ function pcm16Base64ToWavUrl(base64Pcm, sampleRate = 24000) {
   view.setUint32(4, 36 + pcmLen, true);
   writeStr(8, 'WAVE');
   writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true); // Subchunk1Size
-  view.setUint16(20, 1, true); // PCM = 1
-  view.setUint16(22, 1, true); // Mono = 1
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
   view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true); // ByteRate
-  view.setUint16(32, 2, true); // BlockAlign
-  view.setUint16(34, 16, true); // BitsPerSample
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
   writeStr(36, 'data');
   view.setUint32(40, pcmLen, true);
 
@@ -1940,17 +2012,11 @@ async function fetchGeminiFinnishTtsUrl(text, apiKey) {
           'x-goog-api-key': apiKey
         },
         body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: `Sano luontevalla suomen kielellä: ${text}` }]
-            }
-          ],
+          contents: [{ parts: [{ text: `Sano luontevalla suomen kielellä: ${text}` }] }],
           generationConfig: {
             responseModalities: ['AUDIO'],
             speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: { voiceName: 'Kore' }
-              }
+              voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } }
             }
           }
         })
@@ -1971,12 +2037,6 @@ async function fetchGeminiFinnishTtsUrl(text, apiKey) {
   }
 }
 
-/**
- * Speaks a Finnish phrase using real native Finnish neural audio:
- * 1) Pre-generated fi-FI-HarriNeural / fi-FI-NooraNeural MP3 from ./audio/
- * 2) Gemini 2.5 Flash Neural TTS (if apiKey is provided for dynamic Free Talk)
- * 3) Verified fi-FI OS voice ONLY (never falls back to an English voice!)
- */
 async function speakFinnish(text, { rate = 1.0, apiKey = '', onStart, onEnd, onNoFinnishVoice } = {}) {
   const trimmed = String(text || '').trim();
   if (!trimmed || !isBrowserEnv()) {
@@ -1986,14 +2046,12 @@ async function speakFinnish(text, { rate = 1.0, apiKey = '', onStart, onEnd, onN
 
   stopFinnishAudio();
 
-  // Tier 1: Pre-rendered native Finnish neural MP3
-  const mp3File = FINNISH_AUDIO_MANIFEST[trimmed];
-  if (mp3File) {
-    const played = await playAudioUrl(`./audio/${mp3File}`, { rate, onStart, onEnd });
+  const mp3Url = getNativeMp3Url(trimmed);
+  if (mp3Url) {
+    const played = await playAudioUrl(mp3Url, { rate, onStart, onEnd });
     if (played) return true;
   }
 
-  // Tier 2: Dynamic Gemini Finnish Neural TTS (for custom live AI Free Talk replies)
   if (apiKey) {
     const geminiWavUrl = await fetchGeminiFinnishTtsUrl(trimmed, apiKey);
     if (geminiWavUrl) {
@@ -2002,7 +2060,6 @@ async function speakFinnish(text, { rate = 1.0, apiKey = '', onStart, onEnd, onN
     }
   }
 
-  // Tier 3: STRICT verified fi-FI OS voice (NEVER allow English fallback!)
   const fiVoice = pickVerifiedFinnishOsVoice();
   if (fiVoice && isSpeechSynthesisSupported()) {
     const utterance = new SpeechSynthesisUtterance(trimmed);
@@ -2028,10 +2085,7 @@ async function speakFinnish(text, { rate = 1.0, apiKey = '', onStart, onEnd, onN
     return true;
   }
 
-  // No Finnish voice available for this dynamic line — refuse to speak in English!
-  if (onNoFinnishVoice) {
-    onNoFinnishVoice();
-  }
+  if (onNoFinnishVoice) onNoFinnishVoice();
   if (onEnd) onEnd({ noFinnishVoice: true });
   return false;
 }
@@ -2067,219 +2121,155 @@ function blobToBase64(blob) {
 }
 
 /**
- * Contention-free Finnish voice capture:
- * - Uses native fi-FI SpeechRecognition directly in Chrome/Edge/Safari without opening a competing getUserMedia stream
- * - Automatically falls back to MediaRecorder + Web Audio waveform in Firefox/Brave or if SpeechRecognition fails
+ * Captures real microphone audio via MediaRecorder + Web Audio AnalyserNode:
+ * - Zero dual-stream contention across Chrome, Brave, Firefox, Safari, Edge
+ * - Real RMS Voice Activity Detection (auto-stops 1.45s after user finishes speaking)
+ * - Returns audioBlob, audioUrl, and audioBase64 for real Whisper Finnish ASR + Mel-DTW acoustic comparison!
  */
 async function startVoiceSession({
   onLevel,
-  onInterim,
+  onVoiceDetected,
   onComplete,
   onError,
-  silenceMs = 1800
+  silenceAfterSpeechMs = 1500,
+  maxDurationMs = 14000
 } = {}) {
   stopFinnishAudio();
   await stopVoiceSession({ silent: true });
 
   if (!isSecureMicContext()) {
     if (onError) {
-      onError('Microphone requires HTTPS or localhost. Use "Type instead" below.');
+      onError('Microphone requires HTTPS or localhost — use "Type instead" below.');
     }
     return null;
   }
 
-  const canTrySR = isSpeechRecognitionSupported() && !srKnownBroken;
-  const hasMR = isMediaRecorderSupported();
-
-  if (!canTrySR && !hasMR) {
+  if (!isMediaRecorderSupported()) {
     if (onError) {
-      onError('Microphone API unavailable in this browser — use "Type instead" below.');
+      onError('Microphone recording is not supported in this browser.');
     }
     return null;
   }
 
   const session = {
     stopped: false,
-    finalTranscript: '',
-    interimTranscript: '',
-    audioUrl: null,
-    audioBase64: null,
-    audioMimeType: '',
+    spokeAtLeastOnce: false,
+    voicedFrames: 0,
+    lastVoiceTs: 0,
+    startedTs: Date.now(),
     stream: null,
     audioCtx: null,
     rafId: null,
-    synthWaveTimer: null,
+    maxTimer: null,
     recorder: null,
-    recognition: null,
-    silenceTimer: null,
+    audioMimeType: '',
     chunks: []
   };
   activeSession = session;
 
-  const resetSilenceTimer = () => {
-    if (session.silenceTimer) clearTimeout(session.silenceTimer);
-    if ((session.finalTranscript + session.interimTranscript).trim().length > 0) {
-      session.silenceTimer = setTimeout(() => {
-        stopVoiceSession();
-      }, silenceMs);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true
+      }
+    });
+
+    if (session.stopped) {
+      stream.getTracks().forEach((t) => t.stop());
+      return null;
     }
-  };
+    session.stream = stream;
 
-  const startMediaRecorderEngine = async () => {
-    if (!hasMR || session.stopped) return false;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      session.audioCtx = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      source.connect(analyser);
+
+      const freqBins = new Uint8Array(analyser.frequencyBinCount);
+      const timeDomain = new Float32Array(analyser.fftSize);
+
+      const monitor = () => {
+        if (session.stopped) return;
+        analyser.getByteFrequencyData(freqBins);
+        analyser.getFloatTimeDomainData(timeDomain);
+
+        // Compute true time-domain RMS for Voice Activity Detection
+        let sumSq = 0;
+        for (let i = 0; i < timeDomain.length; i++) {
+          sumSq += timeDomain[i] * timeDomain[i];
         }
-      });
+        const rms = Math.sqrt(sumSq / timeDomain.length);
 
-      if (session.stopped) {
-        stream.getTracks().forEach((t) => t.stop());
-        return false;
-      }
-      session.stream = stream;
-
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx && onLevel) {
-        const ctx = new AudioCtx();
-        session.audioCtx = ctx;
-        const source = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 64;
-        source.connect(analyser);
-        const bins = new Uint8Array(analyser.frequencyBinCount);
-
-        const pumpLevels = () => {
-          if (session.stopped) return;
-          analyser.getByteFrequencyData(bins);
-          const bars = [];
-          for (let i = 0; i < 10; i++) {
-            bars.push(Math.max(0.14, bins[Math.min(i + 1, bins.length - 1)] / 255));
+        if (rms > 0.018) {
+          session.voicedFrames++;
+          session.lastVoiceTs = Date.now();
+          if (session.voicedFrames >= 4 && !session.spokeAtLeastOnce) {
+            session.spokeAtLeastOnce = true;
+            if (onVoiceDetected) onVoiceDetected();
           }
-          onLevel(bars);
-          session.rafId = requestAnimationFrame(pumpLevels);
-        };
-        pumpLevels();
-      }
-
-      const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-      const chosenMime =
-        preferredTypes.find((t) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t)) ||
-        '';
-      const recorder = chosenMime
-        ? new MediaRecorder(stream, { mimeType: chosenMime })
-        : new MediaRecorder(stream);
-
-      session.audioMimeType = recorder.mimeType || chosenMime || 'audio/webm';
-      session.recorder = recorder;
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) session.chunks.push(e.data);
-      };
-      recorder.start(150);
-      return true;
-    } catch (err) {
-      activeSession = null;
-      const msg =
-        err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError'
-          ? 'Microphone permission blocked — allow microphone access in your browser URL bar, or use "Type instead".'
-          : `Microphone unavailable (${err?.message || 'check audio device'}).`;
-      if (onError) onError(msg);
-      return false;
-    }
-  };
-
-  if (canTrySR) {
-    try {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const rec = new SpeechRec();
-      rec.lang = 'fi-FI';
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.maxAlternatives = 3;
-
-      // Gentle animated activity indicator while SpeechRecognition owns the mic
-      if (onLevel) {
-        let tick = 0;
-        session.synthWaveTimer = setInterval(() => {
-          if (session.stopped) return;
-          tick++;
-          const speakingBoost = (session.finalTranscript + session.interimTranscript).length > 0 ? 0.45 : 0.2;
-          const bars = Array.from({ length: 10 }, (_, i) =>
-            Math.min(0.95, speakingBoost + Math.abs(Math.sin((tick + i * 1.4) * 0.45)) * 0.45)
-          );
-          onLevel(bars);
-        }, 90);
-      }
-
-      rec.onresult = (event) => {
-        let finalChunk = '';
-        let interimChunk = '';
-        for (let i = 0; i < event.results.length; i++) {
-          const res = event.results[i];
-          if (res.isFinal) {
-            finalChunk += res[0].transcript + ' ';
-          } else {
-            interimChunk += res[0].transcript;
-          }
-        }
-        session.finalTranscript = finalChunk.trim();
-        session.interimTranscript = interimChunk.trim();
-        const combined = [session.finalTranscript, session.interimTranscript].filter(Boolean).join(' ').trim();
-        if (combined && onInterim) onInterim(combined);
-        resetSilenceTimer();
-      };
-
-      rec.onerror = async (event) => {
-        const code = event?.error || 'unknown';
-        if (code === 'not-allowed' || code === 'service-not-allowed') {
-          if (code === 'service-not-allowed' && hasMR) {
-            srKnownBroken = true;
-            if (session.synthWaveTimer) clearInterval(session.synthWaveTimer);
-            await startMediaRecorderEngine();
-            return;
-          }
-          await stopVoiceSession({ silent: true });
-          if (onError) {
-            onError('Microphone permission blocked — allow mic access in your browser address bar.');
-          }
+        } else if (
+          session.spokeAtLeastOnce &&
+          Date.now() - session.lastVoiceTs > silenceAfterSpeechMs &&
+          Date.now() - session.startedTs > 900
+        ) {
+          // User finished speaking and paused for 1.5s -> auto-stop cleanly!
+          stopVoiceSession();
           return;
         }
 
-        if ((code === 'network' || code === 'audio-capture') && hasMR) {
-          // Brave or Linux Chromium without Google Speech API key: seamlessly fall back to MediaRecorder!
-          srKnownBroken = code === 'network';
-          if (session.synthWaveTimer) clearInterval(session.synthWaveTimer);
-          await startMediaRecorderEngine();
+        if (onLevel) {
+          const bars = [];
+          for (let i = 0; i < 10; i++) {
+            const val = freqBins[Math.min(i * 3 + 2, freqBins.length - 1)] / 255;
+            bars.push(Math.max(0.14, val));
+          }
+          onLevel(bars);
         }
-      };
 
-      rec.start();
-      session.recognition = rec;
-    } catch {
-      srKnownBroken = true;
-      await startMediaRecorderEngine();
+        session.rafId = requestAnimationFrame(monitor);
+      };
+      monitor();
     }
-  } else {
-    await startMediaRecorderEngine();
+
+    const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    const chosenMime =
+      preferredTypes.find((t) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t)) ||
+      '';
+    const recorder = chosenMime
+      ? new MediaRecorder(stream, { mimeType: chosenMime })
+      : new MediaRecorder(stream);
+
+    session.audioMimeType = recorder.mimeType || chosenMime || 'audio/webm';
+    session.recorder = recorder;
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) session.chunks.push(e.data);
+    };
+    recorder.start(120);
+
+    session.maxTimer = setTimeout(() => {
+      stopVoiceSession();
+    }, maxDurationMs);
+  } catch (err) {
+    activeSession = null;
+    const msg =
+      err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError'
+        ? 'Microphone permission blocked — allow microphone access in your browser address bar.'
+        : `Microphone unavailable (${err?.message || 'check audio input'}).`;
+    if (onError) onError(msg);
+    return null;
   }
 
   session.finalize = async (silent = false) => {
     if (session.stopped) return;
     session.stopped = true;
-    if (session.silenceTimer) clearTimeout(session.silenceTimer);
-    if (session.synthWaveTimer) clearInterval(session.synthWaveTimer);
+    if (session.maxTimer) clearTimeout(session.maxTimer);
     if (session.rafId) cancelAnimationFrame(session.rafId);
-
-    if (session.recognition) {
-      try {
-        session.recognition.stop();
-      } catch {
-        // ignore
-      }
-    }
 
     if (session.recorder && session.recorder.state !== 'inactive') {
       await new Promise((resolve) => {
@@ -2304,28 +2294,27 @@ async function startVoiceSession({
       session.stream.getTracks().forEach((t) => t.stop());
     }
 
+    if (silent) return;
+
+    let audioBlob = null;
+    let audioUrl = null;
+    let audioBase64 = null;
+
     if (session.chunks.length > 0) {
-      const blob = new Blob(session.chunks, { type: session.audioMimeType || 'audio/webm' });
-      session.audioUrl = URL.createObjectURL(blob);
+      audioBlob = new Blob(session.chunks, { type: session.audioMimeType || 'audio/webm' });
+      audioUrl = URL.createObjectURL(audioBlob);
       try {
-        session.audioBase64 = await blobToBase64(blob);
+        audioBase64 = await blobToBase64(audioBlob);
       } catch {
-        session.audioBase64 = null;
+        audioBase64 = null;
       }
     }
 
-    if (silent) return;
-
-    const fullTranscript = [session.finalTranscript, session.interimTranscript]
-      .filter(Boolean)
-      .join(' ')
-      .trim();
-
     if (onComplete) {
       onComplete({
-        transcript: fullTranscript,
-        audioUrl: session.audioUrl,
-        audioBase64: session.audioBase64,
+        audioBlob,
+        audioUrl,
+        audioBase64,
         audioMimeType: session.audioMimeType
       });
     }
@@ -2346,9 +2335,10 @@ function isVoiceSessionActive() {
   return Boolean(activeSession && !activeSession.stopped);
 }
 
-/**
- * Normalize Finnish spoken equivalents & numerals (so "3" matches "kolme", "1" matches "yhen", etc.)
- */
+/* =========================================================
+   SPOKEN FINNISH WORD, COMPOUND & PHONETIC MATCHING
+   ========================================================= */
+
 const EQUIVALENT_GROUPS = [
   ['mä', 'mää', 'mie', 'minä'],
   ['sä', 'sää', 'sie', 'sinä'],
@@ -2396,6 +2386,27 @@ function canonicalWord(word) {
   return clean;
 }
 
+function collapseGeminateSkeleton(word) {
+  // Collapses double vowels/consonants ("kiitti" -> "kiti", "omakassimukana" -> "omakasimukana")
+  // strictly for secondary ASR compound/edit tolerance
+  return word.toLowerCase().replace(/(.)\1+/g, '$1');
+}
+
+function editDistance(a, b) {
+  const m = a.length;
+  const n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Int32Array(n + 1));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
 function tokenizeFinnish(str = '') {
   return String(str)
     .toLowerCase()
@@ -2441,14 +2452,46 @@ function evaluateSpokenMatch(spokenText = '', targetPuhekieli = '', acceptedAlte
       score: 0,
       passed: false,
       wordResults: targetTokens.map((w) => ({ word: w, matched: false })),
-      feedback: 'Tap Speak (or Spacebar) and say the Finnish line out loud!'
+      feedback: 'No Finnish words recognized — try speaking closer to the microphone.'
     };
   }
 
-  const spokenCanonicalSet = new Set(spokenTokens.map(canonicalWord));
+  const spokenCanonical = spokenTokens.map(canonicalWord);
+  const spokenCanonicalSet = new Set(spokenCanonical);
+  const joinedSpokenSkeleton = collapseGeminateSkeleton(spokenTokens.join(''));
+
   const wordResults = targetTokens.map((targetWord) => {
     const canonTarget = canonicalWord(targetWord);
-    return { word: targetWord, matched: spokenCanonicalSet.has(canonTarget) };
+    if (spokenCanonicalSet.has(canonTarget)) {
+      return { word: targetWord, matched: true };
+    }
+
+    const skelTarget = collapseGeminateSkeleton(canonTarget);
+
+    // 1. Check if Whisper merged fast spoken words into one compound ("omakassimukana", "eikitti")
+    if (skelTarget.length >= 3 && joinedSpokenSkeleton.includes(skelTarget)) {
+      return { word: targetWord, matched: true };
+    }
+    if (
+      canonTarget.length === 2 &&
+      spokenCanonical.some((sw) => sw.length >= 5 && sw.startsWith(canonTarget))
+    ) {
+      return { word: targetWord, matched: true };
+    }
+
+    // 2. Check close phonetic edit distance (<=1 edit for words >=3 chars, or <=2 edits for long Finnish words >=7 chars)
+    const maxEdits = canonTarget.length >= 7 ? 2 : canonTarget.length >= 3 ? 1 : 0;
+    if (maxEdits > 0) {
+      const closeHit = spokenCanonical.some(
+        (sw) =>
+          Math.abs(sw.length - canonTarget.length) <= maxEdits &&
+          (editDistance(sw, canonTarget) <= maxEdits ||
+            editDistance(collapseGeminateSkeleton(sw), skelTarget) <= 1)
+      );
+      if (closeHit) return { word: targetWord, matched: true };
+    }
+
+    return { word: targetWord, matched: false };
   });
 
   const matchedCount = wordResults.filter((r) => r.matched).length;
@@ -2464,18 +2507,17 @@ function evaluateSpokenMatch(spokenText = '', targetPuhekieli = '', acceptedAlte
   const usedKirjakieli = /(?<![\p{L}\p{N}])(minä|sinä|yhden|tarvitse|ollut|kanssa|minulla|sinulla)(?![\p{L}\p{N}])/iu.test(
     spokenText
   );
-  const passed = score >= 70;
+  const passed = score >= 68;
 
   let feedback = '';
-  if (score >= 92 && !usedKirjakieli) {
-    feedback = 'Täydellistä puhekieltä! Crisp native contractions and flow.';
-  } else if (score >= 70 && usedKirjakieli) {
-    feedback =
-      'Hyvin ymmärretty! Try swapping textbook forms (minä → mä, yhden → yhen, ollut → ollu) for smoother spoken rhythm.';
-  } else if (score >= 70) {
-    feedback = 'Hyvin meni! Key spoken words landed cleanly.';
+  if (score >= 90 && !usedKirjakieli) {
+    feedback = 'Täydellistä puhekieltä! Words and contractions matched cleanly.';
+  } else if (score >= 68 && usedKirjakieli) {
+    feedback = 'Clear Finnish! Try shortening textbook forms (minä → mä, yhden → yhen, ollut → ollu).';
+  } else if (score >= 68) {
+    feedback = 'Good spoken match! Most words came through clearly.';
   } else {
-    feedback = 'Melkein! Listen once more and focus on the underlined words.';
+    feedback = 'Different words heard — compare your voice with the native audio below and try again.';
   }
 
   return {
@@ -2484,6 +2526,525 @@ function evaluateSpokenMatch(spokenText = '', targetPuhekieli = '', acceptedAlte
     wordResults,
     feedback
   };
+}
+
+/**
+ * Real Acoustic Voice Comparison (Mel-Spectrum DTW + Rhythm Envelope)
+ * & In-Browser Neural Finnish Speech-to-Text (Whisper WebAssembly/WebGPU Worker)
+ */
+
+const SAMPLE_RATE = 16000;
+const FFT_SIZE = 512;
+const FRAME_LEN = 400; // 25ms at 16kHz
+const HOP_LEN = 160; // 10ms at 16kHz
+const NUM_MEL_BINS = 16;
+
+const nativePcmCache = new Map(); // url -> Float32Array
+let whisperWorker = null;
+let whisperReqId = 0;
+const pendingWhisperReqs = new Map();
+
+/* =========================================================
+   1. PURE-JS DSP: VAD SILENCE TRIM, RADIX-2 FFT, MEL-DTW
+   ========================================================= */
+
+function trimVoiceSilence(pcm, sampleRate = SAMPLE_RATE) {
+  if (!pcm || pcm.length < sampleRate * 0.15) {
+    return { hasSpeech: false, trimmed: new Float32Array(0), voicedDurationSec: 0, peakRms: 0 };
+  }
+
+  const win = Math.floor(sampleRate * 0.02); // 20ms
+  const hop = Math.floor(sampleRate * 0.01); // 10ms
+  const rmsList = [];
+  let peakRms = 0;
+
+  for (let start = 0; start + win <= pcm.length; start += hop) {
+    let sumSq = 0;
+    for (let i = 0; i < win; i++) {
+      const s = pcm[start + i];
+      sumSq += s * s;
+    }
+    const rms = Math.sqrt(sumSq / win);
+    rmsList.push(rms);
+    if (rms > peakRms) peakRms = rms;
+  }
+
+  if (rmsList.length === 0 || peakRms < 0.012) {
+    return { hasSpeech: false, trimmed: new Float32Array(0), voicedDurationSec: 0, peakRms };
+  }
+
+  const sorted = [...rmsList].sort((a, b) => a - b);
+  const noiseFloor = sorted[Math.floor(sorted.length * 0.15)] || 0.002;
+  const threshold = Math.max(0.011, Math.min(peakRms * 0.25, noiseFloor * 3.2));
+
+  let firstFrame = -1;
+  let lastFrame = -1;
+  let activeFrames = 0;
+
+  for (let i = 0; i < rmsList.length; i++) {
+    if (rmsList[i] >= threshold) {
+      activeFrames++;
+      if (firstFrame === -1) firstFrame = i;
+      lastFrame = i;
+    }
+  }
+
+  const activeSec = (activeFrames * hop) / sampleRate;
+  if (firstFrame === -1 || activeSec < 0.22) {
+    return { hasSpeech: false, trimmed: new Float32Array(0), voicedDurationSec: activeSec, peakRms };
+  }
+
+  const padFrames = 4;
+  const startSample = Math.max(0, (firstFrame - padFrames) * hop);
+  const endSample = Math.min(pcm.length, (lastFrame + padFrames) * hop + win);
+  const trimmed = pcm.slice(startSample, endSample);
+
+  return {
+    hasSpeech: true,
+    trimmed,
+    voicedDurationSec: trimmed.length / sampleRate,
+    activeSpeechSec: activeSec,
+    peakRms
+  };
+}
+
+function computeEnvelopeBars(pcm, numBars = 32) {
+  if (!pcm || pcm.length === 0) return Array(numBars).fill(0.08);
+  const chunkSize = Math.max(1, Math.floor(pcm.length / numBars));
+  const raw = [];
+  let maxVal = 0.001;
+
+  for (let b = 0; b < numBars; b++) {
+    const start = b * chunkSize;
+    const end = b === numBars - 1 ? pcm.length : Math.min(pcm.length, start + chunkSize);
+    let sumSq = 0;
+    const count = Math.max(1, end - start);
+    for (let i = start; i < end; i++) {
+      sumSq += pcm[i] * pcm[i];
+    }
+    const rms = Math.sqrt(sumSq / count);
+    raw.push(rms);
+    if (rms > maxVal) maxVal = rms;
+  }
+
+  return raw.map((v) => Math.max(0.1, Math.min(1, v / maxVal)));
+}
+
+function radix2Fft(real, imag) {
+  const n = real.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      [real[i], real[j]] = [real[j], real[i]];
+      [imag[i], imag[j]] = [imag[j], imag[i]];
+    }
+  }
+
+  for (let len = 2; len <= n; len <<= 1) {
+    const half = len >> 1;
+    const ang = (-2 * Math.PI) / len;
+    const wCos = Math.cos(ang);
+    const wSin = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let curCos = 1;
+      let curSin = 0;
+      for (let j = 0; j < half; j++) {
+        const uR = real[i + j];
+        const uI = imag[i + j];
+        const vR = real[i + j + half] * curCos - imag[i + j + half] * curSin;
+        const vI = real[i + j + half] * curSin + imag[i + j + half] * curCos;
+        real[i + j] = uR + vR;
+        imag[i + j] = uI + vI;
+        real[i + j + half] = uR - vR;
+        imag[i + j + half] = uI - vI;
+        const nextCos = curCos * wCos - curSin * wSin;
+        curSin = curCos * wSin + curSin * wCos;
+        curCos = nextCos;
+      }
+    }
+  }
+}
+
+function hzToMel(hz) {
+  return 2595 * Math.log10(1 + hz / 700);
+}
+
+function melToHz(mel) {
+  return 700 * (10 ** (mel / 2595) - 1);
+}
+
+let cachedMelFilterbank = null;
+let cachedHamming = null;
+
+function getMelFilterbank() {
+  if (cachedMelFilterbank) return cachedMelFilterbank;
+  const numBins = FFT_SIZE / 2 + 1;
+  const minMel = hzToMel(80);
+  const maxMel = hzToMel(7600);
+  const melPoints = [];
+  for (let i = 0; i < NUM_MEL_BINS + 2; i++) {
+    melPoints.push( minMel + ((maxMel - minMel) * i) / (NUM_MEL_BINS + 1) );
+  }
+  const binPoints = melPoints.map((m) =>
+    Math.floor(((FFT_SIZE + 1) * melToHz(m)) / SAMPLE_RATE)
+  );
+
+  const filters = [];
+  for (let m = 1; m <= NUM_MEL_BINS; m++) {
+    const f = new Float32Array(numBins);
+    const left = binPoints[m - 1];
+    const center = binPoints[m];
+    const right = binPoints[m + 1];
+    for (let k = left; k < center; k++) {
+      if (k >= 0 && k < numBins) f[k] = (k - left) / Math.max(1, center - left);
+    }
+    for (let k = center; k <= right; k++) {
+      if (k >= 0 && k < numBins) f[k] = (right - k) / Math.max(1, right - center);
+    }
+    filters.push(f);
+  }
+  cachedMelFilterbank = filters;
+  return filters;
+}
+
+function getHammingWindow() {
+  if (cachedHamming) return cachedHamming;
+  cachedHamming = new Float32Array(FRAME_LEN);
+  for (let i = 0; i < FRAME_LEN; i++) {
+    cachedHamming[i] = 0.54 - 0.46 * Math.cos((2 * Math.PI * i) / (FRAME_LEN - 1));
+  }
+  return cachedHamming;
+}
+
+function extractCmvnMelFrames(pcm) {
+  const filters = getMelFilterbank();
+  const hamming = getHammingWindow();
+  const frames = [];
+  const real = new Float32Array(FFT_SIZE);
+  const imag = new Float32Array(FFT_SIZE);
+  const power = new Float32Array(FFT_SIZE / 2 + 1);
+
+  // Downsample hop slightly on long clips to keep DTW fast (<12ms)
+  const adaptiveHop = pcm.length > SAMPLE_RATE * 5 ? HOP_LEN * 2 : HOP_LEN;
+
+  for (let start = 0; start + FRAME_LEN <= pcm.length; start += adaptiveHop) {
+    real.fill(0);
+    imag.fill(0);
+    for (let i = 0; i < FRAME_LEN; i++) {
+      const prev = start + i > 0 ? pcm[start + i - 1] : 0;
+      const preEmph = pcm[start + i] - 0.97 * prev;
+      real[i] = preEmph * hamming[i];
+    }
+    radix2Fft(real, imag);
+
+    for (let k = 0; k <= FFT_SIZE / 2; k++) {
+      power[k] = (real[k] * real[k] + imag[k] * imag[k]) / FFT_SIZE;
+    }
+
+    const melVec = new Float32Array(NUM_MEL_BINS);
+    for (let m = 0; m < NUM_MEL_BINS; m++) {
+      let sum = 0;
+      const f = filters[m];
+      for (let k = 0; k <= FFT_SIZE / 2; k++) {
+        if (f[k] > 0) sum += power[k] * f[k];
+      }
+      melVec[m] = Math.log(Math.max(1e-8, sum));
+    }
+    frames.push(melVec);
+  }
+
+  if (frames.length === 0) return frames;
+
+  // Cepstral Mean & Variance Normalization (cancels mic loudness & EQ curve differences)
+  const mean = new Float32Array(NUM_MEL_BINS);
+  const std = new Float32Array(NUM_MEL_BINS);
+
+  for (const vec of frames) {
+    for (let m = 0; m < NUM_MEL_BINS; m++) mean[m] += vec[m];
+  }
+  for (let m = 0; m < NUM_MEL_BINS; m++) mean[m] /= frames.length;
+
+  for (const vec of frames) {
+    for (let m = 0; m < NUM_MEL_BINS; m++) {
+      const d = vec[m] - mean[m];
+      std[m] += d * d;
+    }
+  }
+  for (let m = 0; m < NUM_MEL_BINS; m++) {
+    std[m] = Math.sqrt(std[m] / frames.length) + 1e-5;
+  }
+
+  for (const vec of frames) {
+    let normSq = 0;
+    for (let m = 0; m < NUM_MEL_BINS; m++) {
+      vec[m] = (vec[m] - mean[m]) / std[m];
+      normSq += vec[m] * vec[m];
+    }
+    const norm = Math.sqrt(normSq) + 1e-6;
+    for (let m = 0; m < NUM_MEL_BINS; m++) vec[m] /= norm;
+  }
+
+  return frames;
+}
+
+function computeMelDtwDistance(framesA, framesB) {
+  const n = framesA.length;
+  const m = framesB.length;
+  if (n === 0 || m === 0) return 1.2;
+
+  const band = Math.max(30, Math.abs(n - m) + Math.floor(Math.max(n, m) * 0.28));
+  const INF = 1e9;
+  let prevRow = new Float32Array(m + 1).fill(INF);
+  let currRow = new Float32Array(m + 1).fill(INF);
+  prevRow[0] = 0;
+
+  for (let i = 1; i <= n; i++) {
+    currRow.fill(INF);
+    const centerJ = Math.round((i * m) / n);
+    const jStart = Math.max(1, centerJ - band);
+    const jEnd = Math.min(m, centerJ + band);
+    const vecA = framesA[i - 1];
+
+    for (let j = jStart; j <= jEnd; j++) {
+      const vecB = framesB[j - 1];
+      let dot = 0;
+      for (let k = 0; k < NUM_MEL_BINS; k++) dot += vecA[k] * vecB[k];
+      const dist = 1 - Math.max(-1, Math.min(1, dot)); // 0 (identical) .. 2 (opposite)
+      const bestPrev = Math.min(prevRow[j - 1], prevRow[j], currRow[j - 1]);
+      currRow[j] = dist + bestPrev;
+    }
+    [prevRow, currRow] = [currRow, prevRow];
+  }
+
+  const rawTotal = prevRow[m];
+  if (rawTotal >= INF / 2) return 1.1;
+  // Approximate average step cost along warped path
+  return rawTotal / ((n + m) * 0.58);
+}
+
+/**
+ * Compare user's 16kHz PCM recording against the native Finnish 16kHz PCM reference.
+ * Pure, deterministic acoustic comparison — zero fake values.
+ */
+function comparePcmAcoustics(userPcm, nativePcm, sampleRate = SAMPLE_RATE) {
+  const userTrim = trimVoiceSilence(userPcm, sampleRate);
+  const nativeTrim = trimVoiceSilence(nativePcm, sampleRate);
+
+  if (!userTrim.hasSpeech) {
+    return {
+      hasSpeech: false,
+      acousticScore: 0,
+      paceRatio: 0,
+      paceLabel: 'No speech detected',
+      userBars: Array(32).fill(0.08),
+      nativeBars: computeEnvelopeBars(nativeTrim.trimmed, 32)
+    };
+  }
+
+  const userBars = computeEnvelopeBars(userTrim.trimmed, 32);
+  const nativeBars = computeEnvelopeBars(nativeTrim.trimmed, 32);
+
+  const userMel = extractCmvnMelFrames(userTrim.trimmed);
+  const nativeMel = extractCmvnMelFrames(nativeTrim.trimmed);
+  const avgDist = computeMelDtwDistance(userMel, nativeMel);
+
+  // Convert normalized cosine DTW distance (~0.05 identical .. ~0.48 same phrase different speaker .. ~0.85+ unrelated)
+  const spectralSim = Math.max(0, Math.min(100, Math.round((0.94 - avgDist) * 116)));
+
+  // Envelope rhythm correlation (0..100)
+  let dotEnv = 0;
+  let normU = 0;
+  let normN = 0;
+  for (let i = 0; i < 32; i++) {
+    dotEnv += userBars[i] * nativeBars[i];
+    normU += userBars[i] * userBars[i];
+    normN += nativeBars[i] * nativeBars[i];
+  }
+  const envCorr = dotEnv / (Math.sqrt(normU * normN) + 1e-6);
+  const rhythmSim = Math.max(0, Math.min(100, Math.round(envCorr * 100)));
+
+  // Duration / pace check so saying a 0.3s 1-word fragment for a 3.0s sentence gets penalized honestly
+  const paceRatio = Number(
+    (userTrim.voicedDurationSec / Math.max(0.35, nativeTrim.voicedDurationSec)).toFixed(2)
+  );
+  let durationFactor = 1.0;
+  if (paceRatio < 0.52) {
+    durationFactor = Math.max(0.3, paceRatio / 0.52);
+  } else if (paceRatio > 1.95) {
+    durationFactor = Math.max(0.55, 1.95 / paceRatio);
+  }
+
+  const acousticScore = Math.round((spectralSim * 0.72 + rhythmSim * 0.28) * durationFactor);
+
+  let paceLabel = `${paceRatio}× native pace`;
+  if (paceRatio >= 0.8 && paceRatio <= 1.25) paceLabel = `${paceRatio}× pace (natural)`;
+  else if (paceRatio < 0.55) paceLabel = `${paceRatio}× pace (too short)`;
+  else if (paceRatio < 0.8) paceLabel = `${paceRatio}× pace (fast)`;
+  else paceLabel = `${paceRatio}× pace (slow)`;
+
+  return {
+    hasSpeech: true,
+    acousticScore: Math.max(0, Math.min(100, acousticScore)),
+    paceRatio,
+    paceLabel,
+    userBars,
+    nativeBars
+  };
+}
+
+/* =========================================================
+   2. BROWSER AUDIO DECODER -> 16kHz MONO PCM
+   ========================================================= */
+
+async function arrayBufferTo16kMono(arrayBuffer) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  try {
+    const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0));
+    const targetLen = Math.max(1, Math.ceil(decoded.duration * SAMPLE_RATE));
+    const offline = new OfflineAudioContext(1, targetLen, SAMPLE_RATE);
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offline.destination);
+    src.start(0);
+    const rendered = await offline.startRendering();
+    return new Float32Array(rendered.getChannelData(0));
+  } finally {
+    try {
+      await ctx.close();
+    } catch {
+      // ignore
+    }
+  }
+}
+
+async function decodeAudioBlobTo16k(blob) {
+  if (!blob) return new Float32Array(0);
+  const buf = await blob.arrayBuffer();
+  return arrayBufferTo16kMono(buf);
+}
+
+async function fetchAndDecodeNative16k(mp3Url) {
+  if (!mp3Url) return new Float32Array(0);
+  if (nativePcmCache.has(mp3Url)) return nativePcmCache.get(mp3Url);
+  const res = await fetch(mp3Url);
+  if (!res.ok) throw new Error(`Failed to load reference audio (${res.status})`);
+  const buf = await res.arrayBuffer();
+  const pcm = await arrayBufferTo16kMono(buf);
+  nativePcmCache.set(mp3Url, pcm);
+  return pcm;
+}
+
+/* =========================================================
+   3. IN-BROWSER WHISPER FINNISH ASR WEB WORKER (ZERO API KEY)
+   ========================================================= */
+
+const WORKER_SOURCE = `
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0';
+
+env.allowLocalModels = false;
+let transcriberPromise = null;
+
+async function getTranscriber(postProgress) {
+  if (!transcriberPromise) {
+    transcriberPromise = pipeline(
+      'automatic-speech-recognition',
+      'onnx-community/whisper-base',
+      {
+        dtype: 'q8',
+        progress_callback: (info) => {
+          if (info && info.status === 'progress' && typeof info.progress === 'number') {
+            postProgress(Math.round(info.progress));
+          }
+        }
+      }
+    ).catch((err) => {
+      transcriberPromise = null;
+      throw err;
+    });
+  }
+  return transcriberPromise;
+}
+
+self.onmessage = async (event) => {
+  const { id, type, pcm } = event.data || {};
+  try {
+    const transcriber = await getTranscriber((pct) => {
+      self.postMessage({ id, type: 'progress', pct });
+    });
+    if (type === 'preload') {
+      self.postMessage({ id, type: 'ready' });
+      return;
+    }
+    const out = await transcriber(pcm, {
+      language: 'finnish',
+      task: 'transcribe'
+    });
+    self.postMessage({ id, type: 'result', text: (out && out.text) ? out.text.trim() : '' });
+  } catch (err) {
+    self.postMessage({ id, type: 'error', error: err ? err.message : 'ASR failed' });
+  }
+};
+`;
+
+function ensureWhisperWorker() {
+  if (whisperWorker || typeof window === 'undefined' || typeof Worker === 'undefined') {
+    return whisperWorker;
+  }
+  const blob = new Blob([WORKER_SOURCE], { type: 'application/javascript' });
+  const workerUrl = URL.createObjectURL(blob);
+  whisperWorker = new Worker(workerUrl, { type: 'module' });
+
+  whisperWorker.onmessage = (event) => {
+    const { id, type, text, pct, error } = event.data || {};
+    const entry = pendingWhisperReqs.get(id);
+    if (!entry) return;
+    if (type === 'progress') {
+      if (entry.onProgress) entry.onProgress(pct);
+      return;
+    }
+    pendingWhisperReqs.delete(id);
+    if (type === 'error') {
+      entry.reject(new Error(error || 'Finnish ASR worker error'));
+    } else {
+      entry.resolve(text || '');
+    }
+  };
+
+  whisperWorker.onerror = (err) => {
+    for (const [, entry] of pendingWhisperReqs) {
+      entry.reject(new Error(err?.message || 'Worker load failed'));
+    }
+    pendingWhisperReqs.clear();
+  };
+
+  return whisperWorker;
+}
+
+function preloadBrowserWhisper() {
+  try {
+    const worker = ensureWhisperWorker();
+    if (!worker) return;
+    const id = ++whisperReqId;
+    pendingWhisperReqs.set(id, { resolve: () => {}, reject: () => {} });
+    worker.postMessage({ id, type: 'preload' });
+  } catch {
+    // ignore preload failures
+  }
+}
+
+function transcribePcmWithBrowserWhisper(pcm16k, { onProgress } = {}) {
+  return new Promise((resolve, reject) => {
+    const worker = ensureWhisperWorker();
+    if (!worker) return reject(new Error('Web Worker unavailable'));
+    const id = ++whisperReqId;
+    pendingWhisperReqs.set(id, { resolve, reject, onProgress });
+    // Clone Float32Array so caller keeps its buffer for acoustic DTW comparison
+    const copy = new Float32Array(pcm16k);
+    worker.postMessage({ id, type: 'transcribe', pcm: copy }, [copy.buffer]);
+  });
 }
 
 const STORAGE_KEY = 'puhekieli_studio_v1';
@@ -3064,6 +3625,7 @@ async function runStandaloneChat({ level, persona, messages, clientAuth }) {
 
 
 
+
 const state = loadProgress();
 
 let activeTab = 'dialogues';
@@ -3072,6 +3634,7 @@ let exchangeIndex = 0;
 let showTypeFallback = false;
 
 let activeRecordingKey = null;
+let isAnalyzingVoice = false;
 let lastRecordedAudioUrls = {};
 let liveMicStatusText = '';
 
@@ -3096,20 +3659,13 @@ function getCurrentDialogue() {
   return DIALOGUES.find((d) => d.id === selectedDialogueId) || DIALOGUES[0];
 }
 
-function playFinnishLine(text, { onMissingVoice } = {}) {
+function playFinnishLine(text) {
   return speakFinnish(text, {
     rate: state.speechRate,
-    apiKey: state.clientAuth?.apiKey || '',
-    onNoFinnishVoice: () => {
-      if (onMissingVoice) onMissingVoice();
-    }
+    apiKey: state.clientAuth?.apiKey || ''
   });
 }
 
-/**
- * Group a dialogue's turns into clean conversational exchanges where each step has one clear learner speaking turn
- * (paired with the partner prompt right before it, or any closing partner reply right after).
- */
 function buildExchanges(dialogue) {
   const turns = dialogue.turns || [];
   const exchanges = [];
@@ -3117,12 +3673,7 @@ function buildExchanges(dialogue) {
 
   turns.forEach((turn, idx) => {
     if (!turn.isLearner) {
-      if (pendingPartner) {
-        // Two consecutive partner lines: attach previous to last exchange or push standalone
-        pendingPartner = { turn, idx };
-      } else {
-        pendingPartner = { turn, idx };
-      }
+      pendingPartner = { turn, idx };
     } else {
       exchanges.push({
         partner: pendingPartner,
@@ -3133,7 +3684,6 @@ function buildExchanges(dialogue) {
     }
   });
 
-  // If the dialogue ends with a closing partner line (like "Loistavaa, nähdään!"), attach it to the final exchange
   if (pendingPartner && exchanges.length > 0) {
     exchanges[exchanges.length - 1].closingPartner = pendingPartner;
   }
@@ -3147,18 +3697,35 @@ function applyTheme() {
   if (lbl) lbl.textContent = state.theme === 'dark' ? 'Dark (Kaamos)' : 'Light';
 }
 
-async function transcribeFinnishAudioBlob({ audioBase64, audioMimeType }) {
-  if (!audioBase64 || !state.clientAuth?.apiKey) return '';
-  try {
-    const res = await transcribeFinnishAudioWithGemini({
-      apiKey: state.clientAuth.apiKey,
-      audioBase64,
-      mimeType: audioMimeType || 'audio/webm'
-    });
-    return String(res.transcript || '').trim();
-  } catch {
-    return '';
+/**
+ * Transcribe real recorded Finnish audio using:
+ * 1) Gemini 2.5 Flash multimodal audio (if user configured a Gemini API key)
+ * 2) In-browser Whisper Multilingual Finnish ASR Web Worker (100% local, zero API key needed!)
+ */
+async function transcribeRecordedFinnish({ pcm16k, audioBase64, audioMimeType, onStatus }) {
+  if (audioBase64 && state.clientAuth?.apiKey) {
+    if (onStatus) onStatus('Transcribing Finnish speech with Gemini…');
+    try {
+      const res = await transcribeFinnishAudioWithGemini({
+        apiKey: state.clientAuth.apiKey,
+        audioBase64,
+        mimeType: audioMimeType || 'audio/webm'
+      });
+      if (res?.transcript) return String(res.transcript).trim();
+    } catch {
+      // fall through to local Whisper Finnish worker
+    }
   }
+
+  if (onStatus) onStatus('Analyzing Finnish speech…');
+  const whisperText = await transcribePcmWithBrowserWhisper(pcm16k, {
+    onProgress: (pct) => {
+      if (onStatus) {
+        onStatus('Loading Finnish speech model (one-time browser cache): ' + pct + '%…');
+      }
+    }
+  });
+  return String(whisperText || '').trim();
 }
 
 /* ===========================
@@ -3191,6 +3758,7 @@ function selectScenario(id, { autoSpeak = false } = {}) {
   stopFinnishAudio();
   stopVoiceSession({ silent: true });
   activeRecordingKey = null;
+  isAnalyzingVoice = false;
   liveMicStatusText = '';
   showTypeFallback = false;
   selectedDialogueId = id;
@@ -3235,6 +3803,15 @@ function updateWaveformBars(prefix, levels = []) {
   }
 }
 
+function renderContourTrack(bars = [], isUser = false) {
+  return bars
+    .map((v) => {
+      const h = Math.round(Math.max(0.12, Math.min(1, v)) * 100);
+      return `<span class="contour-bar ${isUser ? 'is-user' : ''}" style="height:${h}%;"></span>`;
+    })
+    .join('');
+}
+
 function renderDialogueStage() {
   const stageEl = document.getElementById('dialogue-stage');
   if (!stageEl) return;
@@ -3251,6 +3828,7 @@ function renderDialogueStage() {
   const saved = state.practicedTurns[turnKey];
   const isRec = activeRecordingKey === turnKey;
   const selfAudioUrl = lastRecordedAudioUrls[turnKey];
+  const nativeMp3Url = getNativeMp3Url(lTurn.puhekieli);
 
   const partnerHtml = current.partner
     ? `
@@ -3284,6 +3862,33 @@ function renderDialogueStage() {
       )
       .join('');
 
+    const hasAcoustics = typeof saved.acousticScore === 'number';
+    const metricsHtml = hasAcoustics
+      ? `
+        <div class="eval-metrics">
+          <span class="metric-pill">Words: ${saved.wordScore ?? saved.score}%</span>
+          <span class="metric-pill">Voice &amp; Rhythm: ${saved.acousticScore}%</span>
+          ${saved.paceLabel ? `<span class="metric-pill">${escapeHtml(saved.paceLabel)}</span>` : ''}
+        </div>
+      `
+      : '';
+
+    const contourHtml =
+      hasAcoustics && saved.nativeBars?.length && saved.userBars?.length
+        ? `
+        <div class="contour-compare" aria-label="Voice energy contour comparison">
+          <div class="contour-row">
+            <span class="contour-label">Native</span>
+            <div class="contour-bars">${renderContourTrack(saved.nativeBars, false)}</div>
+          </div>
+          <div class="contour-row">
+            <span class="contour-label">You</span>
+            <div class="contour-bars">${renderContourTrack(saved.userBars, true)}</div>
+          </div>
+        </div>
+      `
+        : '';
+
     const closingHtml =
       saved.passed && current.closingPartner
         ? `
@@ -3301,25 +3906,28 @@ function renderDialogueStage() {
     evalHtml = `
       <div class="eval-card ${saved.passed ? 'is-good' : ''}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-          <span><strong>${saved.score}% Match</strong> — “${escapeHtml(saved.transcript)}”</span>
-          ${
-            selfAudioUrl
-              ? `<button id="btn-play-self" type="button" class="pill-btn">▶ Your voice</button>`
-              : ''
-          }
+          <span>
+            <strong>${saved.score}% Overall</strong> —
+            ${saved.transcript ? `Heard: <em>“${escapeHtml(saved.transcript)}”</em>` : '<em>No clear words recognized</em>'}
+          </span>
+          <div style="display:flex;gap:0.35rem;">
+            ${
+              selfAudioUrl && nativeMp3Url
+                ? `<button id="btn-compare-voices" type="button" class="pill-btn">▶ Compare voices</button>`
+                : ''
+            }
+            ${
+              selfAudioUrl
+                ? `<button id="btn-play-self" type="button" class="pill-btn">▶ Your voice</button>`
+                : ''
+            }
+          </div>
         </div>
+        ${metricsHtml}
+        <div style="margin-top:0.35rem;font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(saved.feedback || '')}</div>
         <div class="word-diff">${tokensHtml}</div>
+        ${contourHtml}
         ${closingHtml}
-      </div>
-    `;
-  } else if (selfAudioUrl) {
-    evalHtml = `
-      <div class="eval-card" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-        <span>Voice recorded — compare with the example audio:</span>
-        <div style="display:flex;gap:0.4rem;">
-          <button id="btn-play-self" type="button" class="pill-btn">▶ Your voice</button>
-          <button id="btn-self-ok" type="button" class="pill-btn">✓ Mark good</button>
-        </div>
       </div>
     `;
   }
@@ -3368,8 +3976,9 @@ function renderDialogueStage() {
             id="btn-stage-mic"
             type="button"
             class="primary-mic-btn ${isRec ? 'is-recording' : ''}"
+            ${isAnalyzingVoice ? 'disabled' : ''}
           >
-            ${isRec ? '⏹ Stop' : '🎙️ Speak in Finnish'}
+            ${isRec ? '⏹ Stop & Compare' : isAnalyzingVoice ? 'Analyzing voice…' : '🎙️ Speak in Finnish'}
           </button>
 
           <div class="waveform-meter" ${isRec ? '' : 'hidden'} aria-hidden="true">
@@ -3379,7 +3988,9 @@ function renderDialogueStage() {
           <p id="mic-live-caption" class="mic-caption">
             ${escapeHtml(
               liveMicStatusText ||
-                (isRec ? 'Listening in Finnish…' : 'Tap button or press Space to speak')
+                (isRec
+                  ? 'Speak now — auto-stops when you pause'
+                  : 'Tap button or press Space to record & compare your voice')
             )}
           </p>
 
@@ -3394,7 +4005,7 @@ function renderDialogueStage() {
               type="text"
               class="text-input"
               placeholder="Type the spoken Finnish line…"
-              value="${saved ? escapeHtml(saved.transcript) : ''}"
+              value="${saved && saved.source === 'typed' ? escapeHtml(saved.transcript) : ''}"
               autocomplete="off"
             />
             <button type="submit" class="btn">Check</button>
@@ -3423,6 +4034,7 @@ function renderDialogueStage() {
 function wireStageHandlers(stageEl, dialogue, exchanges, current) {
   const lIdx = current.learner.idx;
   const turnKey = `${dialogue.id}:${lIdx}`;
+  const nativeMp3Url = getNativeMp3Url(current.learner.turn.puhekieli);
 
   document.getElementById('btn-open-scenarios')?.addEventListener('click', () => {
     renderScenarioPickerList();
@@ -3445,6 +4057,7 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
   });
 
   document.getElementById('btn-stage-mic')?.addEventListener('click', () => {
+    preloadBrowserWhisper();
     toggleStageMic(dialogue, current);
   });
 
@@ -3460,7 +4073,7 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
     e.preventDefault();
     const val = document.getElementById('input-type-fallback')?.value.trim() || '';
     if (!val) return;
-    evaluateLearnerTurn(dialogue, current, val);
+    evaluateTypedTurn(dialogue, current, val);
   });
 
   document.getElementById('btn-play-self')?.addEventListener('click', () => {
@@ -3468,14 +4081,25 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
     if (url) new Audio(url).play().catch(() => {});
   });
 
-  document.getElementById('btn-self-ok')?.addEventListener('click', () => {
-    evaluateLearnerTurn(dialogue, current, current.learner.turn.puhekieli);
+  document.getElementById('btn-compare-voices')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const url = lastRecordedAudioUrls[turnKey];
+    if (!url) return;
+    const orig = btn.textContent;
+    btn.textContent = '🔊 Comparing…';
+    playSideBySideComparison(nativeMp3Url, url, {
+      rate: state.speechRate,
+      onDone: () => {
+        btn.textContent = orig;
+      }
+    });
   });
 
   document.getElementById('btn-prev-step')?.addEventListener('click', () => {
     stopFinnishAudio();
     stopVoiceSession({ silent: true });
     activeRecordingKey = null;
+    isAnalyzingVoice = false;
     liveMicStatusText = '';
     exchangeIndex = Math.max(0, exchangeIndex - 1);
     renderDialogueStage();
@@ -3485,6 +4109,7 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
     stopFinnishAudio();
     stopVoiceSession({ silent: true });
     activeRecordingKey = null;
+    isAnalyzingVoice = false;
     liveMicStatusText = '';
     exchangeIndex = Math.min(exchanges.length - 1, exchangeIndex + 1);
     renderDialogueStage();
@@ -3502,6 +4127,7 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
 }
 
 async function toggleStageMic(dialogue, current) {
+  const lTurn = current.learner.turn;
   const lIdx = current.learner.idx;
   const turnKey = `${dialogue.id}:${lIdx}`;
 
@@ -3511,40 +4137,116 @@ async function toggleStageMic(dialogue, current) {
   }
 
   activeRecordingKey = turnKey;
-  liveMicStatusText = 'Listening in Finnish…';
+  liveMicStatusText = 'Listening… speak the Finnish line out loud';
   renderDialogueStage();
 
   await startVoiceSession({
     onLevel: (bars) => updateWaveformBars('stage-wave', bars),
-    onInterim: (interim) => {
-      liveMicStatusText = `“${interim}…”`;
+    onVoiceDetected: () => {
       const cap = document.getElementById('mic-live-caption');
-      if (cap) cap.textContent = liveMicStatusText;
+      if (cap) cap.textContent = 'Voice detected — keep speaking (auto-stops when you pause)…';
     },
-    onComplete: async ({ transcript, audioUrl, audioBase64, audioMimeType }) => {
+    onComplete: async ({ audioBlob, audioUrl, audioBase64, audioMimeType }) => {
       activeRecordingKey = null;
-      if (audioUrl) lastRecordedAudioUrls[turnKey] = audioUrl;
-
-      let text = transcript;
-      if (!text && audioBase64 && (serverHealth.aiConfigured || state.clientAuth?.apiKey)) {
-        liveMicStatusText = 'Transcribing Finnish audio…';
+      if (!audioBlob) {
+        liveMicStatusText = 'No audio captured — check your microphone and try again.';
         renderDialogueStage();
-        text = await transcribeFinnishAudioBlob({ audioBase64, audioMimeType });
+        return;
       }
 
-      if (text) {
+      if (audioUrl) lastRecordedAudioUrls[turnKey] = audioUrl;
+      isAnalyzingVoice = true;
+      liveMicStatusText = 'Comparing your voice against native Finnish audio…';
+      renderDialogueStage();
+
+      try {
+        const nativeUrl = getNativeMp3Url(lTurn.puhekieli);
+        const [userPcm, nativePcm] = await Promise.all([
+          decodeAudioBlobTo16k(audioBlob),
+          nativeUrl ? fetchAndDecodeNative16k(nativeUrl) : Promise.resolve(new Float32Array(0))
+        ]);
+
+        const acoustics = comparePcmAcoustics(userPcm, nativePcm);
+
+        if (!acoustics.hasSpeech) {
+          // Real silence / room noise guard — NEVER fake a match!
+          state.practicedTurns[turnKey] = {
+            source: 'voice',
+            transcript: '',
+            score: 0,
+            wordScore: 0,
+            acousticScore: 0,
+            paceLabel: acoustics.paceLabel,
+            passed: false,
+            wordResults: evaluateSpokenMatch('', lTurn.puhekieli).wordResults,
+            feedback: 'No clear speech detected — speak a little louder or closer to your microphone.',
+            userBars: acoustics.userBars,
+            nativeBars: acoustics.nativeBars
+          };
+          isAnalyzingVoice = false;
+          liveMicStatusText = '';
+          saveProgress(state);
+          renderDialogueStage();
+          return;
+        }
+
+        // Real Finnish speech-to-text on the user's actual spoken audio
+        const transcript = await transcribeRecordedFinnish({
+          pcm16k: userPcm,
+          audioBase64,
+          audioMimeType,
+          onStatus: (msg) => {
+            liveMicStatusText = msg;
+            const cap = document.getElementById('mic-live-caption');
+            if (cap) cap.textContent = msg;
+          }
+        });
+
+        const wordEval = evaluateSpokenMatch(
+          transcript,
+          lTurn.puhekieli,
+          lTurn.acceptedAlternates || []
+        );
+
+        // Combine 70% actual spoken word accuracy + 30% Mel-DTW acoustic pronunciation & rhythm
+        const combinedScore =
+          nativePcm.length > 0
+            ? Math.round(wordEval.score * 0.7 + acoustics.acousticScore * 0.3)
+            : wordEval.score;
+        const passed = wordEval.score >= 65 && combinedScore >= 65;
+
+        state.practicedTurns[turnKey] = {
+          source: 'voice',
+          transcript,
+          score: combinedScore,
+          wordScore: wordEval.score,
+          acousticScore: acoustics.acousticScore,
+          paceLabel: acoustics.paceLabel,
+          passed,
+          wordResults: wordEval.wordResults,
+          feedback: wordEval.feedback,
+          userBars: acoustics.userBars,
+          nativeBars: acoustics.nativeBars
+        };
+
+        isAnalyzingVoice = false;
         liveMicStatusText = '';
-        evaluateLearnerTurn(dialogue, current, text);
-      } else if (audioUrl) {
-        liveMicStatusText = 'Voice recorded! Compare with example audio below.';
+        saveProgress(state);
+        checkAndMarkCompletion(dialogue);
         renderDialogueStage();
-      } else {
-        liveMicStatusText = 'No speech detected — tap again or use "Type instead".';
+
+        if (passed && current.closingPartner) {
+          playFinnishLine(current.closingPartner.turn.puhekieli);
+        }
+      } catch (err) {
+        isAnalyzingVoice = false;
+        liveMicStatusText = `Voice analysis error: ${err.message || 'please retry'}`;
         renderDialogueStage();
       }
     },
     onError: (msg) => {
       activeRecordingKey = null;
+      isAnalyzingVoice = false;
       liveMicStatusText = msg;
       showTypeFallback = true;
       renderDialogueStage();
@@ -3552,15 +4254,17 @@ async function toggleStageMic(dialogue, current) {
   });
 }
 
-function evaluateLearnerTurn(dialogue, current, spokenText) {
+function evaluateTypedTurn(dialogue, current, typedText) {
   const lTurn = current.learner.turn;
   const lIdx = current.learner.idx;
   const turnKey = `${dialogue.id}:${lIdx}`;
-  const result = evaluateSpokenMatch(spokenText, lTurn.puhekieli, lTurn.acceptedAlternates || []);
+  const result = evaluateSpokenMatch(typedText, lTurn.puhekieli, lTurn.acceptedAlternates || []);
 
   state.practicedTurns[turnKey] = {
-    transcript: spokenText,
+    source: 'typed',
+    transcript: typedText,
     score: result.score,
+    wordScore: result.score,
     passed: result.passed,
     wordResults: result.wordResults,
     feedback: result.feedback
@@ -3625,7 +4329,8 @@ function renderSettingsAiNote() {
   if (serverHealth.aiConfigured || state.clientAuth?.apiKey) {
     txtEl.textContent = 'Live Gemini AI partner & Finnish neural voice active.';
   } else {
-    txtEl.textContent = 'Using built-in Finnish voice partner. Add a Gemini key for open-ended AI conversations & live neural voice.';
+    txtEl.textContent =
+      'Using built-in Finnish voice partner & local Whisper speech recognition. Add a Gemini key for open-ended AI conversations.';
   }
 }
 
@@ -3670,8 +4375,13 @@ async function sendAiTurn(userMessageText) {
       clientAuth: state.clientAuth?.apiKey ? state.clientAuth : undefined
     });
 
-    // Attach concise puhekieli coaching directly onto the user's previous bubble if their Finnish was kirjakieli
-    if (userMessageText && aiMessages.length > 0 && data.feedback && !data.feedback.isNatural && data.feedback.naturalRewrite) {
+    if (
+      userMessageText &&
+      aiMessages.length > 0 &&
+      data.feedback &&
+      !data.feedback.isNatural &&
+      data.feedback.naturalRewrite
+    ) {
       const prevUser = [...aiMessages].reverse().find((m) => m.role === 'user');
       if (prevUser) prevUser.spokenTip = data.feedback.naturalRewrite;
     }
@@ -3731,9 +4441,7 @@ function renderAiChatLog() {
         `;
       })
       .join('') +
-    (aiIsLoading
-      ? `<div class="chat-bubble" style="opacity:0.65;"><em>…</em></div>`
-      : '');
+    (aiIsLoading ? `<div class="chat-bubble" style="opacity:0.65;"><em>…</em></div>` : '');
 
   logEl.scrollTop = logEl.scrollHeight;
 
@@ -3782,7 +4490,6 @@ function initGlobalEvents() {
   document.getElementById('tab-dialogues')?.addEventListener('click', () => switchTab('dialogues'));
   document.getElementById('tab-ai')?.addEventListener('click', () => switchTab('ai'));
 
-  // Scenario modal close
   const scenModal = document.getElementById('modal-scenarios');
   document.getElementById('btn-scenarios-close')?.addEventListener('click', () => {
     scenModal.hidden = true;
@@ -3791,7 +4498,6 @@ function initGlobalEvents() {
     if (e.target === scenModal) scenModal.hidden = true;
   });
 
-  // Settings modal
   const setModal = document.getElementById('modal-settings');
   document.getElementById('btn-settings-open')?.addEventListener('click', () => {
     document.getElementById('input-ai-key').value = state.clientAuth?.apiKey || '';
@@ -3835,20 +4541,19 @@ function initGlobalEvents() {
     setModal.hidden = true;
   });
 
-  // Spacebar to speak in Situations
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!scenModal.hidden || !setModal.hidden) return;
-    if (activeTab === 'dialogues' && e.code === 'Space') {
+    if (activeTab === 'dialogues' && e.code === 'Space' && !isAnalyzingVoice) {
       e.preventDefault();
+      preloadBrowserWhisper();
       const dialogue = getCurrentDialogue();
       const exchanges = buildExchanges(dialogue);
       toggleStageMic(dialogue, exchanges[exchangeIndex]);
     }
   });
 
-  // Free Talk handlers
   document.getElementById('btn-ai-reset')?.addEventListener('click', initAiConversation);
 
   document.getElementById('form-ai-chat')?.addEventListener('submit', (e) => {
@@ -3863,6 +4568,7 @@ function initGlobalEvents() {
   document.getElementById('btn-chat-mic')?.addEventListener('click', async () => {
     const micBtn = document.getElementById('btn-chat-mic');
     const chatInput = document.getElementById('chat-input');
+    preloadBrowserWhisper();
 
     if (aiMicRecording && isVoiceSessionActive()) {
       await stopVoiceSession();
@@ -3871,26 +4577,35 @@ function initGlobalEvents() {
 
     aiMicRecording = true;
     micBtn?.classList.add('is-recording');
+    if (chatInput) chatInput.placeholder = 'Speak in Finnish…';
 
     await startVoiceSession({
-      onInterim: (interim) => {
-        if (chatInput) chatInput.value = interim;
-      },
-      onComplete: async ({ transcript, audioBase64, audioMimeType }) => {
+      onComplete: async ({ audioBlob, audioBase64, audioMimeType }) => {
         aiMicRecording = false;
         micBtn?.classList.remove('is-recording');
-
-        let text = transcript;
-        if (!text && audioBase64 && (serverHealth.aiConfigured || state.clientAuth?.apiKey)) {
-          if (chatInput) chatInput.placeholder = 'Transcribing…';
-          text = await transcribeFinnishAudioBlob({ audioBase64, audioMimeType });
+        if (!audioBlob) {
+          if (chatInput) chatInput.placeholder = 'Reply in Finnish…';
+          return;
         }
 
-        if (chatInput) {
-          chatInput.value = '';
-          chatInput.placeholder = 'Reply in Finnish…';
+        try {
+          const pcm16k = await decodeAudioBlobTo16k(audioBlob);
+          const text = await transcribeRecordedFinnish({
+            pcm16k,
+            audioBase64,
+            audioMimeType,
+            onStatus: (msg) => {
+              if (chatInput) chatInput.placeholder = msg;
+            }
+          });
+          if (chatInput) {
+            chatInput.value = '';
+            chatInput.placeholder = 'Reply in Finnish…';
+          }
+          if (text) sendAiTurn(text);
+        } catch {
+          if (chatInput) chatInput.placeholder = 'Reply in Finnish…';
         }
-        if (text) sendAiTurn(text);
       },
       onError: (msg) => {
         aiMicRecording = false;
@@ -3907,6 +4622,8 @@ function bootstrap() {
   renderDialogueStage();
   initGlobalEvents();
   refreshAiHealth();
+  // Warm up in-browser Whisper Finnish worker quietly after first paint
+  setTimeout(() => preloadBrowserWhisper(), 1200);
 }
 
 bootstrap();
