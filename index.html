@@ -125,9 +125,14 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-page);
+  background-image: radial-gradient(circle at 50% 0%, hsla(210, 40%, 98%, 0.7), transparent 65%);
   color: var(--text-primary);
-  line-height: 1.55;
+  line-height: 1.5;
   min-height: 100vh;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(circle at 50% 0%, hsla(210, 32%, 15%, 0.55), transparent 65%);
 }
 
 button,
@@ -143,39 +148,42 @@ button {
   cursor: pointer;
 }
 
-/* Centered Single-Focus Shell */
+/* =========================================================
+   APP SHELL & SINGLE-ROW BALANCED TOPBAR
+   ========================================================= */
+
 .app-shell {
-  max-width: 780px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 1.2rem 1.1rem 3.5rem;
+  padding: 0.8rem 1rem 2rem;
 }
 
-/* Clean Top Bar */
 .topbar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.55rem;
-  margin-bottom: 1.35rem;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
 .streak-pill {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.7rem;
   font-weight: 600;
   padding: 0.14rem 0.5rem;
@@ -184,6 +192,7 @@ button {
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   white-space: nowrap;
+  box-shadow: var(--shadow-xs);
 }
 
 .mode-nav {
@@ -192,15 +201,14 @@ button {
   gap: 0.15rem;
   padding: 0.2rem;
   background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
-  overflow-x: auto;
-  max-width: 100%;
 }
 
 .mode-tab {
   border: none;
   background: transparent;
-  padding: 0.38rem 0.74rem;
+  padding: 0.36rem 0.78rem;
   border-radius: var(--radius-pill);
   font-size: 0.82rem;
   font-weight: 650;
@@ -219,9 +227,25 @@ button {
   box-shadow: var(--shadow-xs);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.speed-pill {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.62rem;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
 .icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -229,8 +253,10 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 0.96rem;
+  box-shadow: var(--shadow-xs);
   transition: all var(--transition-fast);
+  flex-shrink: 0;
 }
 
 .icon-btn:hover {
@@ -238,62 +264,193 @@ button {
   color: var(--text-primary);
 }
 
-/* Studio Card */
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.55rem;
+  }
+
+  .mode-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+
+  .mode-tab {
+    text-align: center;
+    padding: 0.4rem 0.35rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* =========================================================
+   STUDIO CARD & INTERACTIVE HEADER BAR
+   (overflow: visible so sticky bottom dock pins to viewport!)
+   ========================================================= */
+
 .studio-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  overflow: hidden;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Scenario Header Bar */
 .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.95rem 1.35rem;
+  padding: 0.72rem 1.15rem;
   border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--bg-surface);
+  flex-wrap: wrap;
+}
+
+.scene-switcher-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .picker-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   border: 1px solid var(--border-subtle);
   background: var(--bg-stage-dock);
-  padding: 0.42rem 0.85rem;
+  padding: 0.36rem 0.78rem;
   border-radius: var(--radius-pill);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 650;
   color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .picker-trigger:hover {
   border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.scene-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 290px;
+}
+
+@media (max-width: 640px) {
+  .scene-subtitle {
+    display: none;
+  }
 }
 
 .cefr-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.1rem 0.45rem;
+  padding: 0.08rem 0.44rem;
   border-radius: var(--radius-pill);
   background: var(--accent-primary-soft);
   color: var(--accent-primary);
 }
 
+/* Interactive Header Step Stepper (Top Prev / Dots / Next) */
+.header-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.step-nav-mini {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-stage-dock);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.step-nav-mini:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.step-nav-mini:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.15rem;
+}
+
+.step-dot {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 0.38rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.step-dot:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.step-dot.is-current {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.step-dot.is-done:not(.is-current) {
+  background: var(--accent-success-soft);
+  border-color: hsla(152, 48%, 35%, 0.3);
+  color: var(--accent-success);
+}
+
 .step-counter {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
-/* Thin Progress Line */
 .progress-track {
-  height: 3px;
+  height: 2.5px;
   width: 100%;
   background: var(--bg-subtle);
 }
@@ -304,26 +461,31 @@ button {
   transition: width var(--transition-smooth);
 }
 
-/* Focused Exchange Body */
+/* =========================================================
+   CONVERSATION EXCHANGE BODY (COMPACT ABOVE-THE-FOLD FLOW)
+   ========================================================= */
+
 .exchange-body {
-  padding: 1.5rem 1.5rem 1.65rem;
+  padding: 1rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.85rem;
 }
 
 @media (max-width: 560px) {
   .card-header,
   .exchange-body {
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
   }
 }
 
-/* Partner Prompt Section */
+/* Partner Conversational Prompt Bubble */
 .partner-section {
-  padding-bottom: 1.35rem;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-stage-dock);
+  border: 1px solid var(--border-subtle);
 }
 
 .section-topline {
@@ -331,14 +493,41 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.topline-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.speaker-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-size: 0.7rem;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.speaker-avatar.is-you {
+  background: var(--accent-spoken-soft);
+  color: var(--accent-spoken);
 }
 
 .role-label {
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
@@ -349,103 +538,191 @@ button {
 .audio-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  padding: 0.28rem 0.7rem;
+  padding: 0.24rem 0.64rem;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: all var(--transition-fast);
 }
 
-.pill-btn:hover {
+.pill-btn:hover:not(:disabled) {
   border-color: var(--border-strong);
   color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .partner-fi {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.08rem;
   font-weight: 650;
-  line-height: 1.42;
+  line-height: 1.38;
   color: var(--text-primary);
 }
 
 .translation-line {
-  margin: 0.3rem 0 0;
-  font-size: 0.88rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
-/* Learner Focal Section */
+/* Learner Focal Reply Card */
 .learner-section {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.75rem;
+}
+
+.learner-prompt-box {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
 }
 
 .target-fi {
-  margin: 0;
-  font-size: clamp(1.28rem, 2.5vw, 1.52rem);
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.22rem, 2.3vw, 1.44rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.36;
   letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
-.register-compare {
-  margin-top: 0.5rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-stage-dock);
-  font-size: 0.83rem;
+.tap-word-hint {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+/* Slim Spoken vs Written Comparison Bar */
+.register-strip {
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.79rem;
   color: var(--text-secondary);
+}
+
+.shift-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.shift-chip {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: var(--bg-puhekieli);
+  color: var(--accent-spoken);
+}
+
+.kirjakieli-inline {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.kirjakieli-inline strong {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   STICKY UNIFIED BOTTOM CONTROL DOCK
+   (Back | Speak in Finnish + Live Meter | Continue / Next →)
+   ========================================================= */
+
+.action-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  padding: 0.75rem 1.15rem;
+  background: var(--bg-stage-dock);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 -6px 18px -10px hsla(212, 38%, 12%, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
-.register-compare code {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-spoken);
-  font-weight: 600;
+.dock-main-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.65rem;
 }
 
-/* Primary Centered Mic CTA */
-.mic-centerpiece {
+.dock-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dock-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
-  padding: 1.15rem 1rem 0.6rem;
+  gap: 0.28rem;
+}
+
+.dock-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
 }
 
 .primary-mic-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-width: 220px;
-  padding: 0.9rem 1.75rem;
+  gap: 0.5rem;
+  min-width: 210px;
+  padding: 0.68rem 1.4rem;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--accent-spoken);
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.94rem;
   font-weight: 700;
   box-shadow: var(--shadow-mic);
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
-.primary-mic-btn:hover {
+.primary-mic-btn:hover:not(:disabled) {
   background: var(--accent-spoken-hover);
   transform: translateY(-1px);
+}
+
+.primary-mic-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .primary-mic-btn.is-recording {
@@ -458,15 +735,23 @@ button {
     box-shadow: 0 0 0 0 hsla(0, 78%, 52%, 0.42);
   }
   50% {
-    box-shadow: 0 0 0 12px hsla(0, 78%, 52%, 0);
+    box-shadow: 0 0 0 10px hsla(0, 78%, 52%, 0);
   }
+}
+
+.dock-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 18px;
 }
 
 .waveform-meter {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  height: 24px;
+  gap: 2.5px;
+  height: 18px;
 }
 
 .waveform-meter[hidden] {
@@ -474,9 +759,9 @@ button {
 }
 
 .wave-bar {
-  width: 3.5px;
+  width: 3px;
   height: 22%;
-  min-height: 4px;
+  min-height: 3px;
   border-radius: 3px;
   background: var(--accent-spoken);
   transition: height 75ms linear;
@@ -484,31 +769,57 @@ button {
 
 .mic-caption {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
   text-align: center;
+  max-width: 520px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.text-link-btn {
-  border: none;
-  background: none;
-  padding: 0.2rem 0.4rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 640px) {
+  .action-dock {
+    padding: 0.65rem 0.85rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .dock-main-row {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.5rem;
+  }
+
+  .dock-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  .primary-mic-btn {
+    width: 100%;
+  }
+
+  .dock-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .dock-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .mic-caption {
+    white-space: normal;
+  }
 }
 
-.text-link-btn:hover {
-  color: var(--text-primary);
-}
-
-/* Optional Tucked-Away Typing Input */
+/* Optional Inline Typing Bar inside Dock */
 .fallback-type-form {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   width: 100%;
-  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--border-subtle);
 }
 
 .fallback-type-form[hidden] {
@@ -518,11 +829,12 @@ button {
 .text-input {
   flex: 1;
   min-width: 0;
-  padding: 0.6rem 0.9rem;
+  padding: 0.52rem 0.82rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   color: var(--text-primary);
+  font-size: 0.88rem;
 }
 
 .text-input:focus {
@@ -530,131 +842,21 @@ button {
   border-color: var(--accent-primary);
 }
 
-/* Evaluation Result */
-.eval-card {
-  padding: 0.95rem 1.05rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-stage-dock);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.88rem;
-}
-
-.eval-card.is-good {
-  background: var(--accent-success-soft);
-  border-color: hsla(152, 48%, 35%, 0.28);
-}
-
-.word-diff {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.45rem;
-}
-
-.word-token {
-  padding: 0.12rem 0.45rem;
-  border-radius: 5px;
-  font-weight: 650;
-  font-size: 0.82rem;
-  background: var(--bg-surface);
-}
-
-.word-token.matched {
-  color: var(--accent-success);
-}
-
-.word-token.missed {
-  color: var(--accent-spoken);
-  text-decoration: underline wavy;
-}
-
-.eval-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.35rem;
-  font-size: 0.79rem;
-  color: var(--text-secondary);
-}
-
-.metric-pill {
-  padding: 0.14rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-}
-
-.contour-compare {
-  margin-top: 0.7rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  display: grid;
-  gap: 0.4rem;
-}
-
-.contour-row {
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.contour-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.contour-bars {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 22px;
-}
-
-.contour-bar {
-  flex: 1;
-  min-width: 2px;
-  border-radius: 2px;
-  background: var(--accent-primary);
-  opacity: 0.78;
-}
-
-.contour-bar.is-user {
-  background: var(--accent-spoken);
-  opacity: 0.9;
-}
-
-/* Clean Card Footer */
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.9rem 1.35rem;
-  background: var(--bg-stage-dock);
-  border-top: 1px solid var(--border-subtle);
-}
-
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  padding: 0.52rem 1rem;
+  padding: 0.52rem 0.95rem;
   border-radius: var(--radius-sm);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 650;
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
   transition: all var(--transition-fast);
 }
 
@@ -679,19 +881,396 @@ button {
   border-color: var(--accent-primary-hover);
 }
 
-/* Free Talk Chat */
+.btn-success {
+  background: var(--accent-success);
+  border-color: var(--accent-success);
+  color: #fff;
+}
+
+.btn-success:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+
+.btn-ghost {
+  padding: 0.48rem 0.72rem;
+  color: var(--text-secondary);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.15rem;
+  background: var(--bg-stage-dock);
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+/* =========================================================
+   EVALUATION RESULT & COMPACT ACOUSTIC COMPARISON
+   ========================================================= */
+
+.eval-card {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-stage-dock);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.eval-card.is-good {
+  background: var(--accent-success-soft);
+  border-color: hsla(152, 48%, 35%, 0.28);
+}
+
+.eval-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-warning-soft);
+  color: var(--accent-warning);
+}
+
+.eval-card.is-good .score-badge {
+  background: var(--bg-surface);
+  color: var(--accent-success);
+}
+
+.word-diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.word-token {
+  padding: 0.14rem 0.48rem;
+  border-radius: 6px;
+  font-weight: 650;
+  font-size: 0.8rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.word-token:hover {
+  border-color: var(--border-strong);
+}
+
+.word-token.matched {
+  color: var(--accent-success);
+}
+
+.word-token.missed {
+  color: var(--accent-spoken);
+  text-decoration: underline wavy;
+}
+
+.eval-telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.eval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.metric-pill {
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Compact Side-by-Side Native vs Learner Contour Strip */
+.contour-compare {
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+@media (max-width: 560px) {
+  .contour-compare {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}
+
+.contour-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contour-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.contour-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+
+.contour-bar {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+  opacity: 0.78;
+}
+
+.contour-bar.is-user {
+  background: var(--accent-spoken);
+  opacity: 0.9;
+}
+
+/* =========================================================
+   INTERACTIVE TAPPABLE WORDS & COMPACT WORD INSPECTOR
+   ========================================================= */
+
+.fi-word {
+  display: inline;
+  padding: 0.05rem 0.18rem;
+  margin: 0 -0.05rem;
+  border-radius: 5px;
+  border-bottom: 1.5px dotted hsla(211, 50%, 45%, 0.45);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.fi-word:hover,
+.fi-word.is-inspected {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.word-inspector {
+  margin-top: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-stage-dock);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.inspector-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.inspector-word-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.inspector-syllables {
+  font-size: 1.06rem;
+  font-weight: 750;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.inspector-ipa {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-spoken);
+  font-weight: 600;
+}
+
+.inspector-respell {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.inspector-gloss {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.inspector-tips {
+  margin: 0;
+  padding-left: 1.05rem;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  display: grid;
+  gap: 0.18rem;
+}
+
+/* Word-by-Word Pronunciation Coach */
+.pron-coach-box {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pron-coach-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+}
+
+.pron-fix-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.8rem;
+}
+
+.pron-fix-item:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.pron-fix-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+/* =========================================================
+   PRONUNCIATION LAB (VISIBLE CLINIC TABS + 2-COL GRID)
+   ========================================================= */
+
+.clinic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.clinic-tab {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-stage-dock);
+  color: var(--text-secondary);
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition: all var(--transition-fast);
+}
+
+.clinic-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.clinic-tab.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.lab-tip-banner {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-stage-dock);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.lab-word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 560px) {
+  .lab-word-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-word-row {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-stage-dock);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.lab-word-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* =========================================================
+   FREE TALK CHAT & REVIEW FLASHCARDS
+   ========================================================= */
+
 .chat-log {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 1.35rem;
-  min-height: 320px;
-  max-height: 460px;
+  gap: 0.7rem;
+  padding: 1rem 1.15rem;
+  height: clamp(240px, 44vh, 380px);
   overflow-y: auto;
 }
 
 .chat-bubble {
-  padding: 0.9rem 1.05rem;
+  padding: 0.75rem 0.95rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-stage-dock);
@@ -704,10 +1283,10 @@ button {
 }
 
 .coach-tip {
-  margin-top: 0.5rem;
-  padding-top: 0.45rem;
+  margin-top: 0.4rem;
+  padding-top: 0.38rem;
   border-top: 1px dashed var(--border-subtle);
-  font-size: 0.81rem;
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
 
@@ -720,42 +1299,44 @@ button {
 .reply-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  padding: 0 1.35rem 0.9rem;
+  gap: 0.4rem;
+  padding: 0 1.15rem 0.75rem;
 }
 
 .reply-chip {
   text-align: left;
-  padding: 0.48rem 0.8rem;
+  padding: 0.42rem 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-stage-dock);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .reply-chip:hover {
   border-color: var(--accent-primary);
+  background: var(--bg-subtle);
 }
 
 .chat-composer {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.9rem 1.35rem;
+  padding: 0.75rem 1.15rem;
   border-top: 1px solid var(--border-subtle);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   background: var(--bg-stage-dock);
 }
 
 .mic-round-btn {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
   background: var(--accent-spoken);
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.98rem;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -767,7 +1348,17 @@ button {
   animation: pulse-ring 1.25s infinite ease-in-out;
 }
 
-/* Modals (Scenario Picker & Settings) */
+.review-inline-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* =========================================================
+   MODALS (SCENARIO PICKER & SETTINGS)
+   ========================================================= */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -785,39 +1376,39 @@ button {
 }
 
 .modal-dialog {
-  width: min(100%, 480px);
-  max-height: 82vh;
+  width: min(100%, 500px);
+  max-height: 84vh;
   overflow-y: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  padding: 1.3rem;
+  padding: 1.2rem;
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .modal-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
 }
 
 .picker-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .picker-option {
   width: 100%;
   text-align: left;
-  padding: 0.75rem 0.9rem;
+  padding: 0.7rem 0.88rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
@@ -825,11 +1416,12 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .picker-option:hover {
   border-color: var(--border-strong);
+  background: var(--bg-stage-dock);
 }
 
 .picker-option.is-active {
@@ -841,7 +1433,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  margin-top: 0.95rem;
+  margin-top: 0.9rem;
 }
 
 .form-field label {
@@ -852,185 +1444,7 @@ button {
 
 .helper-note {
   margin: 0.2rem 0 0;
-  font-size: 0.77rem;
-  color: var(--text-muted);
-}
-
-/* Interactive Tappable Finnish Words */
-.fi-word {
-  display: inline;
-  padding: 0.04rem 0.16rem;
-  margin: 0 -0.06rem;
-  border-radius: 5px;
-  border-bottom: 1.5px dotted hsla(211, 50%, 45%, 0.42);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.fi-word:hover,
-.fi-word.is-inspected {
-  background: var(--accent-primary-soft);
-  color: var(--accent-primary);
-  border-bottom-color: var(--accent-primary);
-}
-
-.tap-word-hint {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  margin-top: 0.22rem;
-}
-
-/* Word Pronunciation Inspector Drawer */
-.word-inspector {
-  margin-top: 0.75rem;
-  padding: 0.95rem 1.05rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-stage-dock);
-  border: 1px solid var(--accent-primary);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.inspector-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.inspector-word-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.55rem;
-}
-
-.inspector-syllables {
-  font-size: 1.12rem;
-  font-weight: 750;
-  color: var(--text-primary);
-  letter-spacing: 0.01em;
-}
-
-.inspector-ipa {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  color: var(--accent-spoken);
-  font-weight: 600;
-}
-
-.inspector-respell {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.inspector-gloss {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-.inspector-tips {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.81rem;
-  color: var(--text-secondary);
-  display: grid;
-  gap: 0.25rem;
-}
-
-/* Word-by-Word AI / Phonetic Pronunciation Coaching Cards */
-.pron-coach-box {
-  margin-top: 0.75rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.pron-coach-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent-primary);
-}
-
-.pron-fix-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  padding-top: 0.45rem;
-  border-top: 1px dashed var(--border-subtle);
-  font-size: 0.82rem;
-}
-
-.pron-fix-item:first-of-type {
-  padding-top: 0;
-  border-top: none;
-}
-
-.pron-fix-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-}
-
-/* Pronunciation Lab & Review Deck */
-.lab-word-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.lab-word-row {
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-stage-dock);
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.lab-word-main {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.review-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
-}
-
-.review-stat-box {
-  padding: 0.75rem 0.85rem;
-  border-radius: var(--radius-md);
-  background: var(--bg-stage-dock);
-  border: 1px solid var(--border-subtle);
-  text-align: center;
-}
-
-.review-stat-num {
-  display: block;
-  font-size: 1.25rem;
-  font-weight: 750;
-  color: var(--text-primary);
-}
-
-.review-stat-lbl {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
@@ -1099,15 +1513,26 @@ button {
         </button>
       </nav>
 
-      <button
-        id="btn-settings-open"
-        type="button"
-        class="icon-btn"
-        aria-label="Audio speed, theme, and AI key settings"
-        title="Settings"
-      >
-        ⚙
-      </button>
+      <div class="topbar-actions">
+        <button
+          id="btn-speed-cycle"
+          type="button"
+          class="pill-btn speed-pill"
+          aria-label="Cycle Finnish voice playback speed"
+          title="Click to switch between Normal (1.0×) and Slow (0.78×) Finnish audio"
+        >
+          1.0×
+        </button>
+        <button
+          id="btn-settings-open"
+          type="button"
+          class="icon-btn"
+          aria-label="Audio speed, microphone mode, theme, and AI key settings"
+          title="Settings"
+        >
+          ⚙
+        </button>
+      </div>
     </header>
 
     <main id="app-main">
@@ -5518,7 +5943,8 @@ function updateTopProgressBadge() {
   if (!pill) return;
   const doneCount = state.completedDialogues.length;
   const masteredCount = state.masteredWords.length;
-  pill.textContent = `${doneCount}/${DIALOGUES.length} scenes · ${masteredCount} words`;
+  pill.textContent = `${doneCount}/${DIALOGUES.length} · ${masteredCount}w`;
+  pill.title = `${doneCount} of ${DIALOGUES.length} situations completed · ${masteredCount} Finnish words mastered`;
 }
 
 function buildExchanges(dialogue) {
@@ -5989,14 +6415,26 @@ function renderDialogueStage() {
   const selfAudioUrl = lastRecordedAudioUrls[turnKey];
   const nativeMp3Url = getNativeMp3Url(lTurn.puhekieli);
 
+  const partnerInitial = current.partner
+    ? (current.partner.turn.speaker.match(/\(([A-Za-zÅÄÖåäö])/)?.[1] || current.partner.turn.speaker[0] || 'P').toUpperCase()
+    : 'P';
+
   const partnerHtml = current.partner
     ? `
       <div class="partner-section">
         <div class="section-topline">
-          <span class="role-label">${escapeHtml(current.partner.turn.speaker)}</span>
-          <button type="button" class="pill-btn" data-speak-idx="${current.partner.idx}">
-            🔊 Listen
-          </button>
+          <div class="topline-left">
+            <span class="speaker-avatar" aria-hidden="true">${escapeHtml(partnerInitial)}</span>
+            <span class="role-label">${escapeHtml(current.partner.turn.speaker)}</span>
+          </div>
+          <div class="audio-controls">
+            <button type="button" class="pill-btn" data-speak-idx="${current.partner.idx}" data-speak-rate="1">
+              🔊 Listen
+            </button>
+            <button type="button" class="pill-btn" data-speak-idx="${current.partner.idx}" data-speak-rate="0.75" title="Listen slowly">
+              🐢 0.75×
+            </button>
+          </div>
         </div>
         <p class="partner-fi">${renderInteractiveWords(current.partner.turn.puhekieli, 'partner')}</p>
         <p class="translation-line">${escapeHtml(current.partner.turn.english)}</p>
@@ -6005,16 +6443,16 @@ function renderDialogueStage() {
     `
     : '';
 
-  const shiftsInline = (lTurn.transformations || [])
-    .map((tr) => `${escapeHtml(tr.standard)} → ${escapeHtml(tr.spoken)}`)
-    .join('  ·  ');
+  const shiftChipsHtml = (lTurn.transformations || [])
+    .map((tr) => `<span class="shift-chip">${escapeHtml(tr.standard)} → ${escapeHtml(tr.spoken)}</span>`)
+    .join('');
 
   let evalHtml = '';
   if (saved) {
     const tokensHtml = (saved.wordResults || [])
       .map((w) => {
         const cleanW = cleanWordToken(w.word);
-        return `<span class="word-token ${w.matched ? 'matched' : 'missed'}" role="button" tabindex="0" data-word-chip="${escapeHtml(cleanW)}" title="Tap to hear '${escapeHtml(w.word)}'">${escapeHtml(w.word)} 🔊</span>`;
+        return `<span class="word-token ${w.matched ? 'matched' : 'missed'}" role="button" tabindex="0" data-word-chip="${escapeHtml(cleanW)}" title="Tap to hear &amp; inspect '${escapeHtml(w.word)}'">${escapeHtml(w.word)} 🔊</span>`;
       })
       .join('');
 
@@ -6022,8 +6460,8 @@ function renderDialogueStage() {
     const metricsHtml = hasAcoustics
       ? `
         <div class="eval-metrics">
-          <span class="metric-pill">Words: ${saved.wordScore ?? saved.score}%</span>
-          <span class="metric-pill">Voice &amp; Rhythm: ${saved.acousticScore}%</span>
+          <span class="metric-pill">Words ${saved.wordScore ?? saved.score}%</span>
+          <span class="metric-pill">Rhythm ${saved.acousticScore}%</span>
           ${saved.durationSec ? `<span class="metric-pill">Captured ${saved.durationSec}s</span>` : ''}
           ${saved.paceLabel ? `<span class="metric-pill">${escapeHtml(saved.paceLabel)}</span>` : ''}
         </div>
@@ -6051,7 +6489,7 @@ function renderDialogueStage() {
       ? `
         <div class="pron-coach-box">
           <div class="pron-coach-title">
-            ${saved.usedAiCoach ? 'AI Pronunciation Coach — How to Pronounce Cleanly' : 'Pronunciation Coach — How to Pronounce Cleanly'}
+            ${saved.usedAiCoach ? 'AI Pronunciation Coach — How to Improve' : 'Pronunciation Guide — How to Improve'}
           </div>
           ${fixes
             .map((fx) => {
@@ -6063,7 +6501,7 @@ function renderDialogueStage() {
                       <strong>${escapeHtml(wInfo.stressedSyllables || fx.word)}</strong>
                       <code style="font-family:var(--font-mono);color:var(--accent-spoken);margin-left:0.35rem;">${escapeHtml(wInfo.ipa)}</code>
                     </div>
-                    <div style="display:flex;gap:0.3rem;">
+                    <div style="display:flex;gap:0.28rem;">
                       <button type="button" class="pill-btn" data-fix-play="${escapeHtml(wInfo.clean)}" data-fix-rate="1">🔊 Hear</button>
                       <button type="button" class="pill-btn" data-fix-play="${escapeHtml(wInfo.clean)}" data-fix-rate="0.72">🐢 0.7×</button>
                     </div>
@@ -6080,25 +6518,25 @@ function renderDialogueStage() {
     const closingHtml =
       saved.passed && current.closingPartner
         ? `
-        <div style="margin-top:0.75rem;padding-top:0.7rem;border-top:1px solid var(--border-subtle);">
-          <div class="section-topline" style="margin-bottom:0.2rem;">
+        <div style="padding-top:0.45rem;border-top:1px solid var(--border-subtle);">
+          <div class="section-topline" style="margin-bottom:0.15rem;">
             <span class="role-label">${escapeHtml(current.closingPartner.turn.speaker)}</span>
             <button type="button" class="pill-btn" data-speak-idx="${current.closingPartner.idx}">🔊</button>
           </div>
           <div style="font-weight:650;">${escapeHtml(current.closingPartner.turn.puhekieli)}</div>
-          <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(current.closingPartner.turn.english)}</div>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(current.closingPartner.turn.english)}</div>
         </div>
       `
         : '';
 
     evalHtml = `
       <div class="eval-card ${saved.passed ? 'is-good' : ''}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-          <span>
-            <strong>${saved.score}% Overall</strong> —
-            ${saved.transcript ? `Heard: <em>“${escapeHtml(saved.transcript)}”</em>` : '<em>No clear words recognized</em>'}
+        <div class="eval-head">
+          <span style="display:inline-flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span class="score-badge">${saved.score}%</span>
+            <span>${saved.transcript ? `Heard: <em>“${escapeHtml(saved.transcript)}”</em>` : '<em>No clear words recognized</em>'}</span>
           </span>
-          <div style="display:flex;gap:0.35rem;">
+          <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
             ${
               selfAudioUrl && nativeMp3Url
                 ? `<button id="btn-compare-voices" type="button" class="pill-btn">▶ Compare voices</button>`
@@ -6112,10 +6550,10 @@ function renderDialogueStage() {
           </div>
         </div>
         ${metricsHtml}
-        <div style="margin-top:0.35rem;font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(saved.feedback || '')}</div>
+        <div style="font-size:0.81rem;color:var(--text-secondary);">${escapeHtml(saved.feedback || '')}</div>
         <div class="word-diff">${tokensHtml}</div>
-        ${pronCoachHtml}
         ${contourHtml}
+        ${pronCoachHtml}
         ${closingHtml}
       </div>
     `;
@@ -6125,14 +6563,30 @@ function renderDialogueStage() {
   const nextDialogue =
     DIALOGUES[(DIALOGUES.findIndex((d) => d.id === dialogue.id) + 1) % DIALOGUES.length];
 
+  const stepDotsHtml = exchanges
+    .map((ex, idx) => {
+      const done = state.practicedTurns[`${dialogue.id}:${ex.learner.idx}`]?.passed;
+      const isCur = idx === exchangeIndex;
+      return `<button type="button" class="step-dot ${isCur ? 'is-current' : ''} ${done ? 'is-done' : ''}" data-jump-step="${idx}" title="Jump to turn ${idx + 1} of ${exchanges.length}">${idx + 1}${done && !isCur ? '✓' : ''}</button>`;
+    })
+    .join('');
+
   stageEl.innerHTML = `
     <div class="card-header">
-      <button id="btn-open-scenarios" type="button" class="picker-trigger" aria-haspopup="dialog">
-        <span class="cefr-badge">${escapeHtml(dialogue.level)}</span>
-        <span>${escapeHtml(dialogue.title)}</span>
-        <span aria-hidden="true" style="color:var(--text-muted);">▾</span>
-      </button>
-      <span class="step-counter">${exchangeIndex + 1} / ${exchanges.length}</span>
+      <div class="scene-switcher-wrap">
+        <button id="btn-open-scenarios" type="button" class="picker-trigger" aria-haspopup="dialog" title="Switch between 8 real-life Finnish situations">
+          <span class="cefr-badge">${escapeHtml(dialogue.level)}</span>
+          <span>${escapeHtml(dialogue.title)}</span>
+          <span aria-hidden="true" style="color:var(--text-muted);">▾</span>
+        </button>
+        ${dialogue.subtitle ? `<span class="scene-subtitle">${escapeHtml(dialogue.subtitle)}</span>` : ''}
+      </div>
+
+      <div class="header-stepper" aria-label="Turn navigation">
+        <button id="btn-top-prev" type="button" class="step-nav-mini" title="Previous turn (←)" aria-label="Previous turn" ${exchangeIndex <= 0 ? 'disabled' : ''}>‹</button>
+        <div class="step-dots">${stepDotsHtml}</div>
+        <button id="btn-top-next" type="button" class="step-nav-mini" title="${isLastStep ? `Next situation: ${escapeHtml(nextDialogue.title)}` : 'Next turn (→)'}" aria-label="${isLastStep ? 'Next situation' : 'Next turn'}">›</button>
+      </div>
     </div>
 
     <div class="progress-track" aria-hidden="true">
@@ -6143,27 +6597,49 @@ function renderDialogueStage() {
       ${partnerHtml}
 
       <div class="learner-section">
-        <div>
+        <div class="learner-prompt-box">
           <div class="section-topline">
-            <span class="role-label is-you">Your Reply (Puhekieli)</span>
-            <button type="button" class="pill-btn" data-speak-idx="${lIdx}">
-              🔊 Full sentence
-            </button>
+            <div class="topline-left">
+              <span class="speaker-avatar is-you" aria-hidden="true">S</span>
+              <span class="role-label is-you">Your Reply</span>
+              <span class="tap-word-hint">· Tap any word for IPA &amp; mouth guide</span>
+            </div>
+            <div class="audio-controls">
+              <button type="button" class="pill-btn" data-speak-idx="${lIdx}" data-speak-rate="1">
+                🔊 Normal
+              </button>
+              <button type="button" class="pill-btn" data-speak-idx="${lIdx}" data-speak-rate="0.74" title="Hear whole sentence slowly">
+                🐢 0.74×
+              </button>
+            </div>
           </div>
 
           <p class="target-fi">${renderInteractiveWords(lTurn.puhekieli, 'learner')}</p>
-          <div class="tap-word-hint">Tap any underlined word for isolated pronunciation, IPA, &amp; mouth position</div>
+          <p class="translation-line">${escapeHtml(lTurn.english)}</p>
           ${renderWordInspectorCard('learner')}
 
-          <p class="translation-line">${escapeHtml(lTurn.english)}</p>
-
-          <div class="register-compare">
-            <span>Written Finnish: ${escapeHtml(lTurn.kirjakieli)}</span>
-            ${shiftsInline ? `<code>${shiftsInline}</code>` : ''}
+          <div class="register-strip">
+            ${shiftChipsHtml ? `<div class="shift-chips">${shiftChipsHtml}</div>` : ''}
+            <span class="kirjakieli-inline"><strong>Written:</strong> ${escapeHtml(lTurn.kirjakieli)}</span>
           </div>
         </div>
 
-        <div class="mic-centerpiece">
+        ${evalHtml}
+      </div>
+    </div>
+
+    <div class="action-dock">
+      <div class="dock-main-row">
+        <div class="dock-left">
+          <button id="btn-prev-step" type="button" class="btn btn-ghost" ${exchangeIndex <= 0 ? 'disabled' : ''}>
+            ← Back
+          </button>
+          <button id="btn-toggle-type" type="button" class="btn btn-ghost" title="Type your Finnish reply with keyboard">
+            ${showTypeFallback ? '✕ Keyboard' : '⌨ Type'}
+          </button>
+        </div>
+
+        <div class="dock-center">
           <button
             id="btn-stage-mic"
             type="button"
@@ -6176,60 +6652,64 @@ function renderDialogueStage() {
                 : isRec
                 ? '⏹ Done Speaking'
                 : isAnalyzingVoice
-                ? 'Analyzing full recording…'
+                ? 'Analyzing recording…'
+                : saved
+                ? '🎙️ Speak Again'
                 : '🎙️ Speak in Finnish'
             }
           </button>
 
-          <div class="waveform-meter" ${isRec ? '' : 'hidden'} aria-hidden="true">
-            ${renderWaveformBarsHtml('stage-wave')}
+          <div class="dock-status-row">
+            <div class="waveform-meter" ${isRec ? '' : 'hidden'} aria-hidden="true">
+              ${renderWaveformBarsHtml('stage-wave')}
+            </div>
+            <p id="mic-live-caption" class="mic-caption">
+              ${escapeHtml(
+                liveMicStatusText ||
+                  (isRec
+                    ? '● Recording — pauses preserved, tap Done Speaking when finished'
+                    : 'Press Space or tap to speak · → for next turn')
+              )}
+            </p>
           </div>
-
-          <p id="mic-live-caption" class="mic-caption">
-            ${escapeHtml(
-              liveMicStatusText ||
-                (isRec
-                  ? '● Recording — speak the whole line at your own pace, then tap Done Speaking'
-                  : 'Tap button or press Space to record — pauses between sentences are preserved')
-            )}
-          </p>
-
-          <button id="btn-toggle-type" type="button" class="text-link-btn">
-            ${showTypeFallback ? 'Hide keyboard input' : "Can't use mic? Type instead"}
-          </button>
-
-          <form id="form-type-fallback" class="fallback-type-form" ${showTypeFallback ? '' : 'hidden'}>
-            <label for="input-type-fallback" class="sr-only">Type spoken Finnish line</label>
-            <input
-              id="input-type-fallback"
-              type="text"
-              class="text-input"
-              placeholder="Type the spoken Finnish line…"
-              value="${saved && saved.source === 'typed' ? escapeHtml(saved.transcript) : ''}"
-              autocomplete="off"
-            />
-            <button type="submit" class="btn">Check</button>
-          </form>
         </div>
 
-        ${evalHtml}
+        <div class="dock-right">
+          ${
+            isLastStep
+              ? `<button id="btn-next-scenario" type="button" class="btn ${saved?.passed ? 'btn-success' : 'btn-primary'}" title="Next: ${escapeHtml(nextDialogue.title)}">Next Scene →</button>`
+              : `<button id="btn-next-step" type="button" class="btn ${saved?.passed ? 'btn-success' : 'btn-primary'}">${saved?.passed ? 'Continue →' : 'Next →'}</button>`
+          }
+        </div>
       </div>
-    </div>
 
-    <div class="card-footer">
-      <button id="btn-prev-step" type="button" class="btn" ${exchangeIndex <= 0 ? 'disabled' : ''}>
-        ← Back
-      </button>
-      ${
-        isLastStep
-          ? `<button id="btn-next-scenario" type="button" class="btn btn-primary">Next Situation: ${escapeHtml(nextDialogue.title)} →</button>`
-          : `<button id="btn-next-step" type="button" class="btn btn-primary">Continue →</button>`
-      }
+      <form id="form-type-fallback" class="fallback-type-form" ${showTypeFallback ? '' : 'hidden'}>
+        <label for="input-type-fallback" class="sr-only">Type spoken Finnish line</label>
+        <input
+          id="input-type-fallback"
+          type="text"
+          class="text-input"
+          placeholder="Type the spoken Finnish line and press Enter…"
+          value="${saved && saved.source === 'typed' ? escapeHtml(saved.transcript) : ''}"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Check</button>
+      </form>
     </div>
   `;
 
   wireWordInspectorEvents(stageEl, renderDialogueStage);
   wireStageHandlers(stageEl, dialogue, exchanges, current);
+}
+
+function resetStageVoiceUi() {
+  stopFinnishAudio();
+  stopVoiceSession({ silent: true });
+  activeRecordingKey = null;
+  isOpeningMic = false;
+  isAnalyzingVoice = false;
+  liveMicStatusText = '';
+  inspectedWord = null;
 }
 
 function wireStageHandlers(stageEl, dialogue, exchanges, current) {
@@ -6245,10 +6725,12 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
   stageEl.querySelectorAll('[data-speak-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.getAttribute('data-speak-idx'));
+      const customRate = Number(btn.getAttribute('data-speak-rate'));
+      const playRate = customRate && customRate < 0.95 ? customRate : state.speechRate;
       const orig = btn.textContent.trim();
-      btn.textContent = '🔊 Playing…';
+      btn.textContent = '🔊…';
       speakFinnish(dialogue.turns[idx].puhekieli, {
-        rate: state.speechRate,
+        rate: playRate,
         apiKey: state.clientAuth?.apiKey || '',
         onEnd: () => {
           btn.textContent = orig;
@@ -6273,6 +6755,17 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
       const w = btn.getAttribute('data-fix-play');
       const r = Number(btn.getAttribute('data-fix-rate')) || 1.0;
       if (w) playFinnishAudio(w, r);
+    });
+  });
+
+  stageEl.querySelectorAll('[data-jump-step]').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-jump-step'));
+      if (Number.isFinite(idx) && idx >= 0 && idx < exchanges.length) {
+        resetStageVoiceUi();
+        exchangeIndex = idx;
+        renderDialogueStage();
+      }
     });
   });
 
@@ -6315,38 +6808,37 @@ function wireStageHandlers(stageEl, dialogue, exchanges, current) {
     });
   });
 
-  document.getElementById('btn-prev-step')?.addEventListener('click', () => {
-    stopFinnishAudio();
-    stopVoiceSession({ silent: true });
-    activeRecordingKey = null;
-    isOpeningMic = false;
-    isAnalyzingVoice = false;
-    liveMicStatusText = '';
-    inspectedWord = null;
+  const goPrev = () => {
+    if (exchangeIndex <= 0) return;
+    resetStageVoiceUi();
     exchangeIndex = Math.max(0, exchangeIndex - 1);
     renderDialogueStage();
-  });
+  };
 
-  document.getElementById('btn-next-step')?.addEventListener('click', () => {
-    stopFinnishAudio();
-    stopVoiceSession({ silent: true });
-    activeRecordingKey = null;
-    isOpeningMic = false;
-    isAnalyzingVoice = false;
-    liveMicStatusText = '';
-    inspectedWord = null;
+  const goNextStep = () => {
+    resetStageVoiceUi();
     exchangeIndex = Math.min(exchanges.length - 1, exchangeIndex + 1);
     renderDialogueStage();
     const nextPartner = exchanges[exchangeIndex]?.partner;
     if (nextPartner) {
       playFinnishAudio(nextPartner.turn.puhekieli);
     }
-  });
+  };
 
-  document.getElementById('btn-next-scenario')?.addEventListener('click', () => {
+  const goNextScenario = () => {
     const curIdx = DIALOGUES.findIndex((d) => d.id === dialogue.id);
     const next = DIALOGUES[(curIdx + 1) % DIALOGUES.length];
     selectScenario(next.id, { autoSpeak: true });
+  };
+
+  document.getElementById('btn-prev-step')?.addEventListener('click', goPrev);
+  document.getElementById('btn-top-prev')?.addEventListener('click', goPrev);
+
+  document.getElementById('btn-next-step')?.addEventListener('click', goNextStep);
+  document.getElementById('btn-next-scenario')?.addEventListener('click', goNextScenario);
+  document.getElementById('btn-top-next')?.addEventListener('click', () => {
+    if (exchangeIndex >= exchanges.length - 1) goNextScenario();
+    else goNextStep();
   });
 }
 
@@ -6523,6 +7015,7 @@ async function toggleStageMic(dialogue, current) {
 
         isAnalyzingVoice = false;
         liveMicStatusText = '';
+        inspectedWord = null;
         saveProgress(state);
         checkAndMarkCompletion(dialogue);
         renderDialogueStage();
@@ -6573,6 +7066,8 @@ function evaluateTypedTurn(dialogue, current, typedText) {
     feedback: result.feedback
   };
 
+  inspectedWord = null;
+  if (result.passed) showTypeFallback = false;
   saveProgress(state);
   checkAndMarkCompletion(dialogue);
   renderDialogueStage();
@@ -6626,13 +7121,30 @@ function renderPronunciationLab() {
   const stageEl = document.getElementById('lab-stage');
   if (!stageEl) return;
 
-  const mod =
-    PRONUNCIATION_LAB_MODULES.find((m) => m.id === selectedLabModuleId) ||
-    PRONUNCIATION_LAB_MODULES[0];
+  const modIdx = Math.max(
+    0,
+    PRONUNCIATION_LAB_MODULES.findIndex((m) => m.id === selectedLabModuleId)
+  );
+  const mod = PRONUNCIATION_LAB_MODULES[modIdx] || PRONUNCIATION_LAB_MODULES[0];
 
-  const optionsHtml = PRONUNCIATION_LAB_MODULES.map(
-    (m) =>
-      `<option value="${escapeHtml(m.id)}" ${m.id === mod.id ? 'selected' : ''}>${escapeHtml(m.title)}</option>`
+  const shortLabels = {
+    'front-vowels': '1. Y · Ä · Ö',
+    'double-consonants': '2. Double KK/PP/TT',
+    'long-vowels': '3. Long Vowels',
+    'rolled-r-unaspirated': '4. Rolled R & P/T/K',
+    'fused-questions': '5. Questions (-tsä/-ks)'
+  };
+
+  const clinicTabsHtml = PRONUNCIATION_LAB_MODULES.map(
+    (m) => `
+      <button
+        type="button"
+        class="clinic-tab ${m.id === mod.id ? 'is-active' : ''}"
+        data-clinic-id="${escapeHtml(m.id)}"
+      >
+        ${escapeHtml(shortLabels[m.id] || m.title)}
+      </button>
+    `
   ).join('');
 
   const wordsHtml = mod.words
@@ -6646,21 +7158,21 @@ function renderPronunciationLab() {
         <div class="lab-word-row">
           <div class="lab-word-main">
             <div>
-              <div style="display:flex;align-items:baseline;gap:0.55rem;flex-wrap:wrap;">
+              <div style="display:flex;align-items:baseline;gap:0.45rem;flex-wrap:wrap;">
                 <span class="inspector-syllables">${escapeHtml(info.stressedSyllables)}</span>
                 <span class="inspector-ipa">${escapeHtml(info.ipa)}</span>
-                <span style="font-size:0.83rem;color:var(--text-secondary);">— ${escapeHtml(item.gloss)}</span>
+                <span style="font-size:0.81rem;color:var(--text-secondary);">“${escapeHtml(item.gloss)}”</span>
               </div>
-              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.15rem;">
+              <div style="font-size:0.77rem;color:var(--text-muted);margin-top:0.15rem;">
                 ${escapeHtml(item.focus)}
               </div>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;">
-              <button type="button" class="pill-btn" data-lab-play="${escapeHtml(info.clean)}" data-lab-rate="1">
-                🔊 Normal
+            <div style="display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center;">
+              <button type="button" class="pill-btn" data-lab-play="${escapeHtml(info.clean)}" data-lab-rate="1" title="Listen normal speed">
+                🔊
               </button>
-              <button type="button" class="pill-btn" data-lab-play="${escapeHtml(info.clean)}" data-lab-rate="0.72">
+              <button type="button" class="pill-btn" data-lab-play="${escapeHtml(info.clean)}" data-lab-rate="0.72" title="Listen slow 0.7×">
                 🐢 0.7×
               </button>
               <button
@@ -6670,14 +7182,14 @@ function renderPronunciationLab() {
                 data-lab-mic="${escapeHtml(info.clean)}"
                 ${isAnalyzing ? 'disabled' : ''}
               >
-                ${isRec ? '⏹ Stop' : isAnalyzing ? 'Checking…' : '🎙️ Practice'}
+                ${isRec ? '⏹ Done' : isAnalyzing ? 'Checking…' : '🎙️ Try'}
               </button>
             </div>
           </div>
 
           ${
             savedScore
-              ? `<div style="font-size:0.81rem;padding:0.45rem 0.65rem;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border-subtle);">
+              ? `<div style="font-size:0.79rem;padding:0.38rem 0.6rem;border-radius:var(--radius-sm);background:var(--bg-surface);border:1px solid var(--border-subtle);">
                   <strong style="color:${savedScore.score >= 75 ? 'var(--accent-success)' : 'var(--accent-spoken)'};">${savedScore.score}%</strong>
                   ${savedScore.heard ? ` · Heard: <em>“${escapeHtml(savedScore.heard)}”</em>` : ''}
                   — ${escapeHtml(savedScore.tip)}
@@ -6691,28 +7203,47 @@ function renderPronunciationLab() {
 
   stageEl.innerHTML = `
     <div class="card-header">
-      <label for="select-lab-module" class="sr-only">Choose Finnish sound module</label>
-      <select id="select-lab-module" class="picker-trigger" style="max-width:100%;">
-        ${optionsHtml}
-      </select>
+      <div class="clinic-tabs" role="tablist" aria-label="Finnish sound clinics">
+        ${clinicTabsHtml}
+      </div>
     </div>
 
-    <div class="exchange-body" style="gap:1.1rem;">
-      <div>
-        <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(mod.subtitle)}</div>
-        <div class="register-compare" style="margin-top:0.5rem;">
-          <span><strong>Mouth &amp; Tongue Position:</strong> ${escapeHtml(mod.tip)}</span>
-        </div>
+    <div class="exchange-body">
+      <div class="lab-tip-banner">
+        <div style="font-weight:700;color:var(--text-primary);margin-bottom:0.18rem;">${escapeHtml(mod.subtitle)}</div>
+        <div><strong>Mouth &amp; Tongue:</strong> ${escapeHtml(mod.tip)}</div>
       </div>
 
       <div class="lab-word-list">
         ${wordsHtml}
       </div>
     </div>
+
+    <div class="card-footer">
+      <button id="btn-lab-prev" type="button" class="btn btn-ghost" ${modIdx <= 0 ? 'disabled' : ''}>← Previous Clinic</button>
+      <span class="step-counter">Clinic ${modIdx + 1} / ${PRONUNCIATION_LAB_MODULES.length}</span>
+      <button id="btn-lab-next" type="button" class="btn btn-primary">
+        ${modIdx >= PRONUNCIATION_LAB_MODULES.length - 1 ? 'First Clinic ↺' : 'Next Clinic →'}
+      </button>
+    </div>
   `;
 
-  document.getElementById('select-lab-module')?.addEventListener('change', (e) => {
-    selectedLabModuleId = e.target.value;
+  stageEl.querySelectorAll('[data-clinic-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedLabModuleId = btn.getAttribute('data-clinic-id');
+      renderPronunciationLab();
+    });
+  });
+
+  document.getElementById('btn-lab-prev')?.addEventListener('click', () => {
+    if (modIdx > 0) {
+      selectedLabModuleId = PRONUNCIATION_LAB_MODULES[modIdx - 1].id;
+      renderPronunciationLab();
+    }
+  });
+
+  document.getElementById('btn-lab-next')?.addEventListener('click', () => {
+    selectedLabModuleId = PRONUNCIATION_LAB_MODULES[(modIdx + 1) % PRONUNCIATION_LAB_MODULES.length].id;
     renderPronunciationLab();
   });
 
@@ -7022,40 +7553,42 @@ function renderReviewStage() {
 
   stageEl.innerHTML = `
     <div class="card-header">
-      <span style="font-weight:700;font-size:0.92rem;">Vocabulary &amp; Pronunciation Review</span>
+      <div class="scene-switcher-wrap">
+        <span style="font-weight:700;font-size:0.9rem;">Saved &amp; Missed Words</span>
+        <div class="review-inline-stats">
+          <span class="metric-pill">${state.streakDays || 1}d streak</span>
+          <span class="metric-pill">${state.completedDialogues.length}/${DIALOGUES.length} scenes</span>
+          <span class="metric-pill">${state.masteredWords.length} mastered</span>
+        </div>
+      </div>
       <span class="step-counter">Word ${reviewIndex + 1} / ${words.length}</span>
     </div>
 
-    <div class="exchange-body" style="gap:1.25rem;">
-      <div class="review-stats-row">
-        <div class="review-stat-box">
-          <span class="review-stat-num">${state.streakDays || 1}</span>
-          <span class="review-stat-lbl">Day Streak</span>
-        </div>
-        <div class="review-stat-box">
-          <span class="review-stat-num">${state.completedDialogues.length} / ${DIALOGUES.length}</span>
-          <span class="review-stat-lbl">Situations</span>
-        </div>
-        <div class="review-stat-box">
-          <span class="review-stat-num">${state.masteredWords.length}</span>
-          <span class="review-stat-lbl">Words Mastered</span>
-        </div>
+    <div class="exchange-body">
+      <div style="display:flex;flex-wrap:wrap;gap:0.32rem;">
+        ${words
+          .map((w, idx) => {
+            const done = state.masteredWords.includes(w);
+            return `<button type="button" class="pill-btn" style="${idx === reviewIndex ? 'background:var(--accent-primary-soft);border-color:var(--accent-primary);color:var(--accent-primary);' : ''}" data-rev-jump="${idx}">${escapeHtml(w)}${done ? ' ✓' : ''}</button>`;
+          })
+          .join('')}
       </div>
 
-      <div class="word-inspector" style="margin-top:0;">
+      <div class="learner-prompt-box">
         <div class="inspector-top">
           <div class="inspector-word-group">
             <span class="inspector-syllables" style="font-size:1.45rem;">${escapeHtml(info.stressedSyllables)}</span>
             <span class="inspector-ipa" style="font-size:0.95rem;">${escapeHtml(info.ipa)}</span>
+            <span class="inspector-respell">(${escapeHtml(info.respelling)})</span>
             ${isMastered ? '<span class="cefr-badge" style="background:var(--accent-success-soft);color:var(--accent-success);">✓ Mastered</span>' : ''}
           </div>
-          <div style="display:flex;gap:0.35rem;">
+          <div class="audio-controls">
             <button id="btn-rev-play" type="button" class="pill-btn">🔊 Normal</button>
             <button id="btn-rev-slow" type="button" class="pill-btn">🐢 0.7× Slow</button>
           </div>
         </div>
 
-        <div class="inspector-gloss">
+        <div class="inspector-gloss" style="margin-top:0.35rem;">
           ${info.gloss ? `<strong>“${escapeHtml(info.gloss)}”</strong>` : ''}
           ${info.kirjakieli && info.kirjakieli !== info.clean ? ` · written Finnish: <code>${escapeHtml(info.kirjakieli)}</code>` : ''}
           ${info.note ? ` · ${escapeHtml(info.note)}` : ''}
@@ -7063,45 +7596,45 @@ function renderReviewStage() {
 
         ${
           info.tips.length
-            ? `<ul class="inspector-tips">${info.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`
+            ? `<ul class="inspector-tips" style="margin-top:0.45rem;">${info.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`
             : ''
         }
+      </div>
 
-        <div class="mic-centerpiece" style="padding:0.7rem 0 0.2rem;">
+      ${
+        reviewLastResult
+          ? `<div class="eval-card ${reviewLastResult.score >= 75 ? 'is-good' : ''}">
+              <div class="eval-head">
+                <span>
+                  <span class="score-badge">${reviewLastResult.score}%</span>
+                  ${reviewLastResult.heard ? ` <span style="margin-left:0.35rem;">Heard: <em>“${escapeHtml(reviewLastResult.heard)}”</em></span>` : ''}
+                </span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">${escapeHtml(reviewLastResult.tip)}</div>
+            </div>`
+          : ''
+      }
+    </div>
+
+    <div class="action-dock">
+      <div class="dock-main-row">
+        <div class="dock-left">
+          <button id="btn-rev-prev" type="button" class="btn btn-ghost" ${reviewIndex <= 0 ? 'disabled' : ''}>← Previous</button>
+        </div>
+        <div class="dock-center">
           <button
             id="btn-rev-mic"
             type="button"
             class="primary-mic-btn ${reviewRecording ? 'is-recording' : ''}"
             ${reviewAnalyzing ? 'disabled' : ''}
           >
-            ${reviewRecording ? '⏹ Stop' : reviewAnalyzing ? 'Checking…' : `🎙️ Pronounce “${escapeHtml(info.clean)}”`}
+            ${reviewRecording ? '⏹ Done' : reviewAnalyzing ? 'Checking…' : `🎙️ Pronounce “${escapeHtml(info.clean)}”`}
           </button>
         </div>
-
-        ${
-          reviewLastResult
-            ? `<div class="eval-card ${reviewLastResult.score >= 75 ? 'is-good' : ''}" style="margin-top:0.4rem;">
-                <strong>${reviewLastResult.score}%</strong>
-                ${reviewLastResult.heard ? ` — Heard: <em>“${escapeHtml(reviewLastResult.heard)}”</em>` : ''}
-                <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.2rem;">${escapeHtml(reviewLastResult.tip)}</div>
-              </div>`
-            : ''
-        }
+        <div class="dock-right">
+          <button id="btn-rev-next" type="button" class="btn btn-primary">Next Word →</button>
+        </div>
       </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:0.38rem;">
-        ${words
-          .map((w, idx) => {
-            const done = state.masteredWords.includes(w);
-            return `<button type="button" class="pill-btn" style="${idx === reviewIndex ? 'border-color:var(--accent-primary);color:var(--accent-primary);' : ''}" data-rev-jump="${idx}">${escapeHtml(w)}${done ? ' ✓' : ''}</button>`;
-          })
-          .join('')}
-      </div>
-    </div>
-
-    <div class="card-footer">
-      <button id="btn-rev-prev" type="button" class="btn" ${reviewIndex <= 0 ? 'disabled' : ''}>← Previous</button>
-      <button id="btn-rev-next" type="button" class="btn btn-primary">Next Word →</button>
     </div>
   `;
 
@@ -7257,13 +7790,35 @@ function initGlobalEvents() {
   });
 
   const rateSelect = document.getElementById('select-speech-rate');
+  const speedCycleBtn = document.getElementById('btn-speed-cycle');
+  const syncSpeedUi = () => {
+    if (rateSelect) rateSelect.value = String(state.speechRate);
+    if (speedCycleBtn) {
+      speedCycleBtn.textContent =
+        state.speechRate < 0.9
+          ? `🐢 ${state.speechRate}×`
+          : state.speechRate > 1.05
+          ? `⚡ ${state.speechRate}×`
+          : '1.0×';
+    }
+  };
+  syncSpeedUi();
+
   if (rateSelect) {
-    rateSelect.value = String(state.speechRate);
     rateSelect.addEventListener('change', () => {
       state.speechRate = Number(rateSelect.value) || 1.0;
       saveProgress(state);
+      syncSpeedUi();
     });
   }
+
+  speedCycleBtn?.addEventListener('click', () => {
+    const cycle = [1, 0.78, 1.15];
+    const idx = cycle.findIndex((r) => Math.abs(r - Number(state.speechRate)) < 0.04);
+    state.speechRate = cycle[(idx + 1) % cycle.length];
+    saveProgress(state);
+    syncSpeedUi();
+  });
 
   const micStopSelect = document.getElementById('select-mic-stop');
   if (micStopSelect) {
@@ -7290,16 +7845,56 @@ function initGlobalEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!scenModal.hidden) {
+        scenModal.hidden = true;
+        return;
+      }
+      if (!setModal.hidden) {
+        setModal.hidden = true;
+        return;
+      }
+      if (inspectedWord) {
+        inspectedWord = null;
+        if (activeTab === 'dialogues') renderDialogueStage();
+        else if (activeTab === 'ai') renderAiChatLog();
+        return;
+      }
+    }
+
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (document.activeElement?.classList?.contains('fi-word')) return;
     if (!scenModal.hidden || !setModal.hidden) return;
-    if (activeTab === 'dialogues' && e.code === 'Space' && !isAnalyzingVoice && !isOpeningMic) {
-      e.preventDefault();
-      preloadBrowserWhisper();
-      const dialogue = getCurrentDialogue();
-      const exchanges = buildExchanges(dialogue);
-      toggleStageMic(dialogue, exchanges[exchangeIndex]);
+
+    if (activeTab === 'dialogues' && !isAnalyzingVoice && !isOpeningMic) {
+      if (e.code === 'Space' && tag !== 'BUTTON' && !document.activeElement?.classList?.contains('fi-word')) {
+        e.preventDefault();
+        preloadBrowserWhisper();
+        const dialogue = getCurrentDialogue();
+        const exchanges = buildExchanges(dialogue);
+        toggleStageMic(dialogue, exchanges[exchangeIndex]);
+        return;
+      }
+      if (!isVoiceSessionActive() && e.key === 'ArrowRight') {
+        e.preventDefault();
+        (document.getElementById('btn-next-step') || document.getElementById('btn-next-scenario'))?.click();
+        return;
+      }
+      if (!isVoiceSessionActive() && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        document.getElementById('btn-prev-step')?.click();
+        return;
+      }
+    }
+
+    if (activeTab === 'review' && !reviewRecording && !reviewAnalyzing) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        document.getElementById('btn-rev-next')?.click();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        document.getElementById('btn-rev-prev')?.click();
+      }
     }
   });
 
