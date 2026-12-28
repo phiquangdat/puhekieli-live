@@ -1,0 +1,5 @@
+:HL["/puhekieli-live/_next/static/chunks/1nj_f9kjq98xf.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"6ypeVwvulUYY_TYCegsCJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
